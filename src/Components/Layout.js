@@ -1,8 +1,9 @@
 import {React, useState } from 'react';
-import { Button, Dropdown, Layout, Menu } from 'antd';
+import { Dropdown, Layout, Menu } from 'antd';
 import { BookOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
 
 const { Header, Footer, Sider, Content } = Layout;
 
@@ -18,14 +19,21 @@ const profile = (
 
 export default function BasicLayout(props) {
     const [collapse, setCollapse] = useState(false);
+    const navigate = useNavigate();
     
     return (
       <Layout>
-        <Sider theme='light'  collapsible collapsed={collapse} width={256} style={{ minHeight: '100vh' }} onCollapse={() => setCollapse(!collapse)}>
-          <div style={{ height: '64px'}} />
+        <Sider 
+          theme='light'  
+          collapsible 
+          collapsed={collapse} 
+          width={256} 
+          style={{ minHeight: '100vh' }} 
+          onCollapse={() => setCollapse(!collapse)}>
+          <div style={{ height: '64px', textAlign:'center'}}> <h2>SMS</h2> </div>
           <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
 
-            <Menu.Item key='1'>
+            <Menu.Item key='1' onClick={() => navigate('/')}>
                 <DashboardOutlined />
                 <span>Dashboard</span>
             </Menu.Item>
@@ -74,7 +82,7 @@ export default function BasicLayout(props) {
                 <span>Classes</span>
               </span>}
             >
-                <Menu.Item key='8'>All Classes</Menu.Item>
+                <Menu.Item key='8' onClick={() => navigate('/classes')}>All Classes</Menu.Item>
                 <Menu.Item key='9'>Add Class</Menu.Item>
             </SubMenu>
 

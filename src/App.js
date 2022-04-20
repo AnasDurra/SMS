@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Button } from 'antd';
 import 'antd/dist/antd.less'; 
 import Layout from "./Components/Layout";
-import BasicLayout from "./Components/Layout";
+import Classes from "./Pages/Classes";
 
 function App() {
   return (
@@ -13,6 +13,9 @@ function App() {
         <Routes>
           <Route exact path="/hey"
             element={<Button>Pressed</Button>}
+          />
+          <Route exact path="/classes" 
+            element={<Classes />}
           />
         </Routes>
       </Layout>
