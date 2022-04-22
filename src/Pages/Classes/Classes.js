@@ -71,7 +71,7 @@ export default function Classes() {
   const [dataSource, setDataSource] = useState(dummy);
 
   const toDetails = (record) => {
-    navigate('/classes/' + record.key, { state: record });
+    navigate('/classes/' + record.id, { state: record });
   }
 
   const onCreate = (values) => {
