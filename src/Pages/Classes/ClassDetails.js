@@ -16,7 +16,7 @@ const allSubjects = [
   },
   {
     id: '3',
-    name: 'english',
+    name: 'English',
   },
 ];
 
