@@ -1,6 +1,8 @@
-import { React, useState } from "react";
+import { React, useState, useEffect } from "react";
+import { connect } from "react-redux";
+import * as actions from '../../redux/classes/actions';
 
-import { Table, Button, Typography, Divider, Modal, Form, Input } from "antd";
+import { Table, Button, Typography, Divider } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 
@@ -64,7 +66,14 @@ const columns = [
 ];
 
 
-export default function Classes() {
+function Classes(props) {
+
+  useEffect(() => {
+    props.getClasses();
+    // eslint-disable-next-line
+  }, []);
+  console.log(props.classes.data);
+
 
   const navigate = useNavigate();
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -113,3 +122,24 @@ export default function Classes() {
     </div>
   );
 }
+
+const mapStateToProps = state => {
+  return {
+    classes: state.classesReducer.classes,
+    // loading: state.GuardsReducer.loading,
+
+  }
+}
+
+const mapDispatchToProps = dispatch => {
+  return {
+    getClasses: () => {
+      dispatch(
+        actions.getClasses()
+      )
+    },
+  }
+
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Classes);
