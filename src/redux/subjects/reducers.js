@@ -11,7 +11,7 @@ const subjectsReducer = (state = initialState, action) => {
         case actionTypes.GET_SUBJECTS:
             return {...state, loading: true};
         case actionTypes.GET_SUBJECTS_SUCCESS:
-            return {...state, loading: false, subjects: action.payload.subjects};
+            return {...state, loading: false, subjects: action.payload.subjects.data};
         case actionTypes.GET_SUBJECTS_FAILED:
             return {...state, loading: false, error: action.message};
         default:

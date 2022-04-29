@@ -26,9 +26,10 @@ export default function NewClassModal({ visible, onCreate, onCancel }) {
                 form={form}
                 layout="vertical"
                 name="addClass"
+                requiredMark={false}
             >
                 <Form.Item
-                    name="className"
+                    name="name"
                     label="Class Name"
                     rules={[
                         {

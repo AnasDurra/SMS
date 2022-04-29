@@ -2,38 +2,24 @@ import React from "react";
 import { Table, Typography, Divider, Modal, Button, Select } from "antd";
 import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { DeleteOutlined } from "@ant-design/icons";
-import * as actions from '../../redux/subjects/actions';
+import { useNavigate } from "react-router-dom";
+import { DeleteOutlined, EditOutlined, HighlightOutlined } from "@ant-design/icons";
+import * as subjectActions from '../../redux/subjects/actions';
+import * as classActions from './../../redux/classes/actions';
 import {connect} from "react-redux";
-
-// const allSubjects = [
-//   {
-//     id: '1',
-//     name: 'Math',
-//   },
-//   {
-//     id: '2',
-//     name: 'Physics',
-//   },
-//   {
-//     id: '3',
-//     name: 'English',
-//   },
-// ];
-
-
 
 function ClassDetails(props) {
 
   useEffect(() => {
     props.getSubjects();
-    // eslint-disable-next-line
+    props.getClasses();
   }, []);
+
+  const navigate = useNavigate();
 
   let allSubjects = [];
   if(props.subjects.data) {
-    console.log(props.subjects.data[0]);
-    allSubjects = props.subjects.data;
+    allSubjects = props.subjects;
   }
 
   const location = useLocation();
@@ -41,7 +27,19 @@ function ClassDetails(props) {
   const [newSubject, setNewSubject] = useState('');
   const [addAbleSubjects, setAddAbleSubjects] = useState(allSubjects.filter(a => subjects.every(b => b.id !== a.id)));
   const [isModalVisible, setIsModalVisible] = useState(false);
- 
+
+  const changeName = (name) => {
+      props.updateClassName({id: location.state.id, name: name});
+  };
+
+  const classes = props.classes;
+  let currentClass = null;
+  console.log(classes);
+
+  if(classes) {
+    currentClass =  classes.map(c => (c.id == location.state.id));
+  }
+
 
   const columns = [
     {
@@ -91,9 +89,25 @@ function ClassDetails(props) {
     setNewSubject(value);
   }
 
+  const deleteClassHandler = () => {
+    console.log('deleted');
+    props.deleteClass({id: location.state.id});
+    navigate('/classes');
+  }
+
   return (
     <div>
-      <Typography style={{ fontSize: '40px' }}>{location.state.name}</Typography>
+      <Typography.Title 
+        editable={{
+          onChange: changeName,
+          // onEnd: () => changeName(editableStr),
+          tooltip: 'click to edit class name',
+          icon: <EditOutlined style={{fontSize: '25px'}}/>
+        }} 
+        style={{ fontSize: '40px' }}
+      >
+        {location.state.name}
+      </Typography.Title>
       <Divider />
       <Table
         rowKey="id"
@@ -103,8 +117,11 @@ function ClassDetails(props) {
       />
 
       <div style={{ height: '100px' }}></div>
-      <Button style={{ position: 'absolute', right: '60px' }} disabled={addAbleSubjects.length === 0} type="primary" onClick={showModal}>
+      <Button style={{ position: 'absolute', right: '150px' }} disabled={addAbleSubjects.length === 0} type="primary" onClick={showModal}>
         Add New Subject
+      </Button>
+      <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor:'#ff4c4c' }} type="primary" onClick={deleteClassHandler}>
+        Delete
       </Button>
       <div style={{ height: '100px' }}></div>
 
@@ -124,8 +141,7 @@ function ClassDetails(props) {
 const mapStateToProps = state => {
   return {
     subjects: state.subjectsReducer.subjects,
-    // loading: state.GuardsReducer.loading,
-
+    classes: state.classesReducer.classes,
   }
 }
 
@@ -133,9 +149,25 @@ const mapDispatchToProps = dispatch => {
   return {
     getSubjects: () => {
       dispatch(
-        actions.getSubjects()
+        subjectActions.getSubjects()
       )
     },
+    deleteClass: (payload) => {
+      dispatch(
+        classActions.deleteClass(payload)
+      )
+    },
+    updateClassName: (payload) => {
+      dispatch(
+        classActions.updateClassName(payload)
+      )
+    },
+    getClasses: () => {
+      dispatch(
+        classActions.getClasses()
+      )
+    }
+
   }
 
 }

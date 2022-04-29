@@ -7,6 +7,18 @@ const getClasses = () => {
     return axios.get('http://127.0.0.1:8000/api/classes/all');
 }
 
+const deleteClass = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/classes/delete', payload)
+}
+
+const addClass = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/classes/add', payload);
+}
+
+const updateClassName = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/classes/update', payload);
+}
+
 function* getClassesSaga () {
     try {
         const response = yield call(getClasses);
@@ -21,13 +33,74 @@ function* getClassesSaga () {
     }
 }
 
+function* deleteClassSaga ({payload}) {
+    try {
+        console.log(payload);
+        const response = yield call(deleteClass, payload);
+        yield put(actions.deleteClassSuccess({
+            id: payload.id,
+            message: response.message
+        }));
+    }
+    catch(error) {
+        yield put(actions.deleteClassFailed({
+            error: error
+        }))
+    }
+}
+
+function* addClassSaga ({payload}) {
+    try {
+        const response = yield call(addClass, payload);
+        yield put(actions.addClassSuccess({
+            class: response.data.data,
+            message: response.message
+        }));
+    }
+    catch(error) {
+        yield put(actions.addClassFailed({
+            error: error
+        }))
+    }
+}
+
+function* updateClassNameSaga ({payload}) {
+    try {
+        const response = yield call(updateClassName, payload);
+        yield put(actions.updateClassNameSuccess({
+            class: response.data.data,
+            message: response.data.message
+        }))
+    }
+    catch(error) {
+        yield put(actions.updateClassNameFailed({
+            error: error
+        }))
+    }
+}
+
 function* watchGetClasses() {
     yield takeEvery(actionTypes.GET_CLASSES, getClassesSaga);
+}
+
+function* watchDeleteClass() {
+    yield takeEvery(actionTypes.DELETE_CLASS, deleteClassSaga);
+}
+
+function* watchAddClass() {
+    yield takeEvery(actionTypes.ADD_CLASS, addClassSaga);
+}
+
+function* watchUpdateClassName() {
+    yield takeEvery(actionTypes.UPDATE_CLASS_NAME, updateClassNameSaga);
 }
 
 function* ClassesSaga() {
     yield all([
         fork(watchGetClasses),
+        fork(watchDeleteClass),
+        fork(watchAddClass),
+        fork(watchUpdateClassName),
     ]);
 }
 

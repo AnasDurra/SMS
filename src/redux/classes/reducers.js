@@ -11,12 +11,52 @@ const classesReducer = (state = initialState, action) => {
         case actionTypes.GET_CLASSES:
             return {...state, loading: true};
         case actionTypes.GET_CLASSES_SUCCESS:
-            return {...state, loading: false, classes: action.payload.classes};
+            return {...state, loading: false, classes: action.payload.classes.data};
         case actionTypes.GET_CLASSES_FAILED:
             return {...state, loading: false, error: action.message};
+
+
+        case actionTypes.DELETE_CLASS:
+            return {...state, loading: true};
+        case actionTypes.DELETE_CLASS_SUCCESS:
+            const newClasses = state.classes.filter(c => c.id != action.payload.id);
+            return {...state, loading: false, classes: newClasses};
+        case actionTypes.DELETE_CLASS_FAILED:
+            return {...state, loading: false, error: action.payload.error};   
+
+        case actionTypes.ADD_CLASS:
+            return {...state, loading: true};
+        case actionTypes.ADD_CLASS_SUCCESS:
+            const newClass = action.payload.class[0];
+            return {...state, 
+                classes: state.classes.concat(newClass),
+                loading: false, 
+            };
+        case actionTypes.ADD_CLASS_FAILED:
+            return {...state, loading: false, error: action.payload.message}; 
+        
+        
+        case actionTypes.UPDATE_CLASS_NAME:
+            return {...state, loading: true};
+        case actionTypes.UPDATE_CLASS_NAME_SUCCESS:
+            const updatedClass = action.payload.class;
+            return {
+                    ...state,
+                    classes: state.classes.map(
+                        c => (
+                            c.id == updatedClass.id ? 
+                                    {...c, name: updatedClass.name, updated_at: updatedClass.updated_at} 
+                                    : c)
+                            ),
+                    loading: false,
+                };
+        case actionTypes.UPDATE_CLASS_NAME_FAILED:
+            return {...state, loading: false, error: action.payload.message};
+            
         default:
             return state;
     }
 }
+
 
 export default classesReducer;
