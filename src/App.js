@@ -5,16 +5,18 @@ import 'antd/dist/antd.less';
 import Layout from "./Components/Layout";
 import Classes from "./Pages/Classes/Classes";
 import ClassDetails from "./Pages/Classes/ClassDetails";
+import Students from "./Pages/Students/Students";
+import StudentDetails from "./Pages/Students/StudentDetails";
 
 function App() {
   return (
     <Router>
       <Layout>
         <Routes>
-          <Route exact path="/classes" 
-            element={<Classes />}
-          />
+          <Route exact path="/classes" element={<Classes />} />
           <Route exact path="/classes/:id" element={<ClassDetails />}/>
+          <Route exact path="/students" element={<Students />}/>
+          <Route exact path="/students/:id" element={<StudentDetails />}/>
         </Routes>
       </Layout>
     </Router>

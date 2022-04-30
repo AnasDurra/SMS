@@ -10,36 +10,29 @@ import {connect} from "react-redux";
 
 function ClassDetails(props) {
 
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [subjectsIds, setSubjectsIds] = useState([]);
+  const [warning, setWarning] = useState('');
+
   useEffect(() => {
     props.getSubjects();
     props.getClasses();
   }, []);
 
-  const navigate = useNavigate();
-
   let allSubjects = [];
-  if(props.subjects.data) {
+  if(props.subjects) {
     allSubjects = props.subjects;
   }
 
-  const location = useLocation();
-  const [subjects, setSubjects] = useState(location.state.subjects); //class subjects
-  const [newSubject, setNewSubject] = useState('');
-  const [addAbleSubjects, setAddAbleSubjects] = useState(allSubjects.filter(a => subjects.every(b => b.id !== a.id)));
-  const [isModalVisible, setIsModalVisible] = useState(false);
-
+  const classes = props.classes;
+  let currentClass = null;
+  currentClass =  classes.find(c => c.id == location.state.id);
+  
   const changeName = (name) => {
       props.updateClassName({id: location.state.id, name: name});
   };
-
-  const classes = props.classes;
-  let currentClass = null;
-  console.log(classes);
-
-  if(classes) {
-    currentClass =  classes.map(c => (c.id == location.state.id));
-  }
-
 
   const columns = [
     {
@@ -60,8 +53,11 @@ function ClassDetails(props) {
   ];
 
   const deleteSubject = (record) => {
-    setSubjects(subjects.filter(s => s.id != record.id));
-    setAddAbleSubjects([...addAbleSubjects, record]);
+    console.log(record);
+    props.deleteClassSubject({
+      class_id: currentClass.id,
+      subject_ids: [record.id]
+    })
   }
 
   const showModal = () => {
@@ -69,74 +65,123 @@ function ClassDetails(props) {
   };
 
   const handleOk = () => {
-    setIsModalVisible(false);
-
-    const obj1 = allSubjects.filter(a => a.name === newSubject);
-    const obj = obj1[0];
-    setSubjects([...subjects, obj]);
-    setAddAbleSubjects(addAbleSubjects.filter(a => a.id !== obj.id));
-    setNewSubject('');
+    if(subjectsIds.length !== 0) {
+      props.addSubjectsToClass({
+        class_id: currentClass.id,
+        subject_ids: subjectsIds
+      })
+      setIsModalVisible(false);
+      setWarning('');
+      setSubjectsIds([]);
+    }
+    else {
+      setWarning('error');
+    }
   };
 
   const handleCancel = () => {
+    setWarning('');
     setIsModalVisible(false);
   };
 
   const { Option } = Select;
 
-  function handleChange(value) {
-    console.log(`selected ${value}`);
-    setNewSubject(value);
+  function selectId(value) {
+    setSubjectsIds(subjectsIds.concat(value));
+  }
+
+  function deSelectId(value) {
+    setSubjectsIds(subjectsIds.filter(s => s !== value));
   }
 
   const deleteClassHandler = () => {
-    console.log('deleted');
     props.deleteClass({id: location.state.id});
     navigate('/classes');
   }
 
+  let addAbleSubjects = [];
+  if(currentClass){
+    addAbleSubjects = allSubjects.filter(a => currentClass.subjects.every(b => b.id !== a.id));
+    // currentClass.subjects.map(s => s['children'] = s['subfields']);
+    // console.log(currentClass);
+  }
+
+
+  const expandedRowRender = () => {
+    const columns = [
+      { title: 'Subfield', dataIndex: 'name', key: 'subfieldName' },
+    ];
+    return <Table columns={columns} dataSource={currentClass.subjects.subfields} pagination={false} />;
+  };
+
+  const subColumns = [
+    {  dataIndex: 'name', key: 'subfieldName' },
+  ];
   return (
+    (currentClass ? 
     <div>
       <Typography.Title 
         editable={{
           onChange: changeName,
-          // onEnd: () => changeName(editableStr),
           tooltip: 'click to edit class name',
           icon: <EditOutlined style={{fontSize: '25px'}}/>
         }} 
         style={{ fontSize: '40px' }}
       >
-        {location.state.name}
+        {currentClass.name}
       </Typography.Title>
       <Divider />
       <Table
         rowKey="id"
-        dataSource={subjects}
+        dataSource={currentClass.subjects}
         columns={columns}
         pagination={false}
+        expandable={{
+          expandedRowRender: record => (<Table rowKey="id" size="middle" columns={subColumns} dataSource={record.subfields} pagination={false}/>),
+          // expandedRowRender: record => (record.subfields.map(s => <div key={s.id} style={{marginLeft: '80px'}}>{s.name}</div>)),
+          rowExpandable: record => record.subfields.length !== 0,
+          }
+        }
       />
 
       <div style={{ height: '100px' }}></div>
-      <Button style={{ position: 'absolute', right: '150px' }} disabled={addAbleSubjects.length === 0} type="primary" onClick={showModal}>
+      <Button 
+        style={{ position: 'absolute', right: '180px' }}  
+        type="primary" 
+        onClick={showModal}
+        disabled={addAbleSubjects.length === 0}
+      >
         Add New Subject
       </Button>
       <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor:'#ff4c4c' }} type="primary" onClick={deleteClassHandler}>
-        Delete
+        Delete Class
       </Button>
       <div style={{ height: '100px' }}></div>
 
       <Modal title="Select Subject" visible={isModalVisible} onOk={handleOk} onCancel={handleCancel}>
-        <Select value={newSubject} style={{ width: 400 }} onChange={handleChange}>
+        <Select
+          showArrow
+          status={warning}
+          placeholder='Select Subject'
+          mode="multiple"
+          allowClear
+          style={{ width: 400 }} 
+          onSelect={selectId}
+          onDeselect={deSelectId}
+        >
           {addAbleSubjects.map(sub => {
             return (
-              <Option key={sub.id} value={sub.name}>{sub.name}</Option>
+              <Option key={sub.id} value={sub.id}>{sub.name}</Option>
             );
           })}
         </Select>
       </Modal>
-    </div>
+    </div> : null)
   );
 }
+
+
+
 
 const mapStateToProps = state => {
   return {
@@ -166,10 +211,18 @@ const mapDispatchToProps = dispatch => {
       dispatch(
         classActions.getClasses()
       )
-    }
-
+    },
+    addSubjectsToClass: (payload) => {
+      dispatch(
+        classActions.addSubjectsToClass(payload)
+      )
+    },
+    deleteClassSubject: (payload) => {
+      dispatch(
+        classActions.deleteClassSubject(payload)
+      )
+    },
   }
-
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(ClassDetails);

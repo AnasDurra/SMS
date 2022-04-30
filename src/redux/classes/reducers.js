@@ -27,7 +27,7 @@ const classesReducer = (state = initialState, action) => {
         case actionTypes.ADD_CLASS:
             return {...state, loading: true};
         case actionTypes.ADD_CLASS_SUCCESS:
-            const newClass = action.payload.class[0];
+            const newClass = action.payload.class;
             return {...state, 
                 classes: state.classes.concat(newClass),
                 loading: false, 
@@ -46,13 +46,47 @@ const classesReducer = (state = initialState, action) => {
                         c => (
                             c.id == updatedClass.id ? 
                                     {...c, name: updatedClass.name, updated_at: updatedClass.updated_at} 
-                                    : c)
+                                    : c )
                             ),
                     loading: false,
                 };
         case actionTypes.UPDATE_CLASS_NAME_FAILED:
             return {...state, loading: false, error: action.payload.message};
-            
+
+        
+        case actionTypes.ADD_SUBJECTS_TO_CLASS:
+            return {...state, loading: true};
+        case actionTypes.ADD_SUBJECTS_TO_CLASS_SUCCESS:
+            const classNewSubjects = action.payload.class;
+            return {
+                ...state,
+                classes: state.classes.map(
+                    c => (
+                        c.id == classNewSubjects.id ?
+                        classNewSubjects
+                        : c )      
+                ),
+                 loading: false}
+        case actionTypes.ADD_SUBJECTS_TO_CLASS_FAILED:
+            return {...state, loading: false, error: action.payload.error};
+
+        
+        case actionTypes.DELETE_CLASS_SUBJECT:
+            return {...state, loading: true};
+        case actionTypes.DELETE_CLASS_SUBJECT_SUCCESS:
+            const classAfterDeleteSubjects = action.payload.class;
+            return {
+                ...state,
+                classes: state.classes.map(
+                    c => (
+                        c.id == classAfterDeleteSubjects.id ?
+                        classAfterDeleteSubjects
+                        : c )      
+                ),
+                 loading: false}
+        case actionTypes.DELETE_CLASS_SUBJECT_FAILED:
+            return {...state, loading: false, error: action.payload.error};
+
         default:
             return state;
     }

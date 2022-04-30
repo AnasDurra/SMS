@@ -19,6 +19,14 @@ const updateClassName = (payload) => {
     return axios.post('http://127.0.0.1:8000/api/classes/update', payload);
 }
 
+const addSubjectsToClass = (payload)  => {
+    return axios.post('http://127.0.0.1:8000/api/classes/subjects/add', payload);
+}
+
+const deleteClassSubject = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/classes/subjects/delete', payload);
+}
+
 function* getClassesSaga () {
     try {
         const response = yield call(getClasses);
@@ -79,6 +87,36 @@ function* updateClassNameSaga ({payload}) {
     }
 }
 
+function* addSubjectsToClassSaga ({payload}) {
+    try {
+        const response = yield call(addSubjectsToClass, payload);
+        yield put(actions.addSubjectsToClassSuccess({
+            class: response.data.data,
+            message: response.data.message
+        }))
+    }
+    catch(error) {
+        yield put(actions.addSubjectsToClassFailed({
+            error: error
+        }))
+    }
+}
+
+function* deleteClassSubjectSaga ({payload}) {
+    try {
+        const response = yield call(deleteClassSubject, payload);
+        yield put(actions.deleteClassSubjectSuccess({
+            class: response.data.data,
+            message: response.data.message
+        }))
+    }
+    catch(error) {
+        yield put(actions.deleteClassSubjectFailed({
+            error: error
+        }))
+    }
+}
+
 function* watchGetClasses() {
     yield takeEvery(actionTypes.GET_CLASSES, getClassesSaga);
 }
@@ -95,12 +133,22 @@ function* watchUpdateClassName() {
     yield takeEvery(actionTypes.UPDATE_CLASS_NAME, updateClassNameSaga);
 }
 
+function* watchAddSubjectsToClass() {
+    yield takeEvery(actionTypes.ADD_SUBJECTS_TO_CLASS, addSubjectsToClassSaga);
+}
+
+function* watchDeleteClassSubject() {
+    yield takeEvery(actionTypes.DELETE_CLASS_SUBJECT, deleteClassSubjectSaga);
+}
+
 function* ClassesSaga() {
     yield all([
         fork(watchGetClasses),
         fork(watchDeleteClass),
         fork(watchAddClass),
         fork(watchUpdateClassName),
+        fork(watchAddSubjectsToClass),
+        fork(watchDeleteClassSubject),
     ]);
 }
 

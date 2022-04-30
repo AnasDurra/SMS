@@ -58,3 +58,33 @@ export const updateClassNameFailed = (payload) => ({
     type: actionTypes.UPDATE_CLASS_NAME_FAILED,
     payload: payload
 });
+
+export const addSubjectsToClass = (payload) => ({
+    type: actionTypes.ADD_SUBJECTS_TO_CLASS,
+    payload: payload
+})
+
+export const addSubjectsToClassSuccess = (payload) => ({
+    type: actionTypes.ADD_SUBJECTS_TO_CLASS_SUCCESS,
+    payload: payload
+})
+
+export const addSubjectsToClassFailed = (payload) => ({
+    type: actionTypes.ADD_SUBJECTS_TO_CLASS_FAILED,
+    payload: payload
+})
+
+export const deleteClassSubject = (payload) => ({
+    type: actionTypes.DELETE_CLASS_SUBJECT,
+    payload: payload
+})
+
+export const deleteClassSubjectSuccess = (payload) => ({
+    type: actionTypes.DELETE_CLASS_SUBJECT_SUCCESS,
+    payload: payload
+})
+
+export const deleteClassSubjectFailed = (payload) => ({
+    type: actionTypes.DELETE_CLASS_SUBJECT_FAILED,
+    payload: payload
+})

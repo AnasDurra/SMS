@@ -88,7 +88,7 @@ export default function BasicLayout(props) {
                 <span>Students</span>
               </span>}
           >
-            <Menu.Item key='10'>All Students</Menu.Item>
+            <Menu.Item key='10' onClick={() => navigate('/students')}>All Students</Menu.Item>
             <Menu.Item key='11'>Add Student</Menu.Item>
           </SubMenu>
 

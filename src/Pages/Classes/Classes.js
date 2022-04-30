@@ -5,6 +5,7 @@ import * as actions from '../../redux/classes/actions';
 import { Table, Button, Typography, Divider } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
+import PageLabel from "../../Components/PageLabel";
 
 const columns = [
   {
@@ -44,8 +45,9 @@ function Classes(props) {
   const classes = props.classes
   return (
     <div>
-      <Typography style={{ fontSize: '40px' }}>All Classes</Typography>
-      <Divider />
+      {/* <Typography style={{ fontSize: '40px' }}>All Classes</Typography>
+      <Divider /> */}
+      <PageLabel name='All Classes' />
       <Table
         rowKey='id'
         dataSource={classes ?? []}
@@ -77,7 +79,6 @@ function Classes(props) {
 const mapStateToProps = state => {
   return {
     classes: state.classesReducer.classes,
-    // loading: state.GuardsReducer.loading,
   }
 }
 
