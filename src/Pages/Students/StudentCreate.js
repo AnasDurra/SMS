@@ -1,0 +1,227 @@
+import React, { useEffect, useState } from "react";
+import { Form, Input, Button, Select, Typography, Divider } from 'antd';
+import { Row, Col, Radio } from 'antd';
+import { connect } from "react-redux";
+import * as classActions from './../../redux/classes/actions';
+import * as studentActions from './../../redux/Students/actions';
+import { useNavigate } from "react-router-dom";
+
+function StudentCreate(props) {
+    const navigate = useNavigate();
+    const [form] = Form.useForm();
+    const [radioValue, setRadioValue] = useState(2);
+    const { Option } = Select;
+
+    useEffect(() => {
+        props.getClasses();
+    }, [])
+
+    let classes = props.classes;
+
+    const changeRadio = (e) => {
+        setRadioValue(e.target.value);
+    }
+
+    const onCreate = (values) => {
+        console.log(values);
+        props.addStudent(values);
+        navigate(-1);
+    }
+    return (
+        (classes.length !== 0 ?
+            <Form
+                form={form}
+                layout="vertical"
+                name="addStudent"
+                requiredMark={false}
+                wrapperCol={{
+                    span: 20
+                }}
+            >
+                <Typography style={{ fontSize: '30px' }}>Student Data : </Typography>
+                {/* <div style={{height: '20px'}}></div> */}
+                <Divider />
+                <Form.Item
+                    name="name"
+                    label="Name : "
+                    rules={[
+                        {
+                            required: true,
+                            message: 'The name is required',
+                        },
+                        {
+                            pattern: /^[a-zA-Z\s]+$/,
+                            message: 'Name can only include letters.',
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+                <Form.Item
+                    name="address"
+                    label="Address : "
+                    rules={[
+                        {
+                            required: true,
+                            message: 'The Address is required.',
+                        },
+                        {
+                            pattern: /^[a-zA-Z0-9\s]+$/,
+                            message: 'Address can only include letters.',
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+                <Form.Item
+                    name="phone_num"
+                    label="Phone Number : "
+                    rules={[
+                        {
+                            required: true,
+                            message: 'The Phone Number is Required',
+                        },
+                        {
+                            pattern: /^[0-9]+$/,
+                            message: 'Phone Number can only include numbers.',
+                        },
+                    ]}
+                >
+                    <Input />
+                </Form.Item>
+                <Form.Item
+                    name="class_id"
+                    label="Class : "
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Please Select a Class',
+                        },
+                    ]}
+                >
+                    <Select>
+                        {classes.map(c => {
+                            return (
+                                <Option key={c.id} value={c.id}>{c.name}</Option>
+                            );
+                        })}
+                    </Select>
+                </Form.Item>
+                <Typography style={{ fontSize: '30px' }}>Parent Data : </Typography>
+                {/* <div style={{height: '20px'}}></div> */}
+                <Divider />
+                <Radio.Group size="large" onChange={changeRadio} value={radioValue}>
+                    <Radio style={{fontSize: '18px'}} value={2} >Exist</Radio>
+                    <Radio style={{fontSize: '18px'}} value={1} >Doesn't Exist</Radio>
+                </Radio.Group>
+                <div style={{ height: '20px' }}></div>
+                {radioValue === 1 ?
+                    <Row>
+                        <Col span={12}>
+                            <Form.Item
+                                wrapperCol={{
+                                    span: 12
+                                }}
+                                name="parent_name"
+                                label="Name : "
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'The name is Required',
+                                    },
+                                    {
+                                        pattern: /^[a-zA-Z\s]+$/,
+                                        message: 'Name can only include letters.',
+                                      },
+                                ]}
+                            >
+                                <Input />
+                            </Form.Item>
+                        </Col>
+                        <Col span={12} pull={4}>
+                            <Form.Item
+                                wrapperCol={{
+                                    span: 12,
+                                }}
+                                name="parent_phone_num"
+                                label="Phone Number : "
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'The Phone Number is Required',
+                                    },
+                                    {
+                                        pattern: /^[0-9]+$/,
+                                        message: 'Phone Number can only include numbers.',
+                                    },
+                                ]}
+                            >
+                                <Input />
+                            </Form.Item>
+                        </Col>
+                    </Row> :
+                    <Form.Item
+                        wrapperCol={{
+                            span: 12
+                        }}
+                        name="parent_username"
+                        label="UserName : "
+                        rules={[
+                            {
+                                required: true,
+                                message: 'The UserName is Required',
+                            },
+                        ]}
+                    >
+                        <Input />
+                    </Form.Item>
+                }
+                <div style={{height: '20px'}}></div>
+                <Button
+                type="primary"
+                    style={{ 
+                        position: 'absolute', 
+                        right: '170px', 
+                        width: '110px'
+                    }}
+                    onClick={() => {
+                        form
+                            .validateFields()
+                            .then((values) => {
+                                form.resetFields();
+                                onCreate(values);
+                            })
+                            .catch((info) => {
+                                console.log('Validate Failed:', info);
+                            });
+                    }}
+                >Submit</Button>
+                <div style={{height: '60px'}}></div>
+            </Form>
+            : null)
+    );
+}
+
+const mapStateToProps = state => {
+    return {
+        classes: state.classesReducer.classes,
+    }
+}
+
+const mapDispatchToProps = dispatch => {
+    return {
+        getClasses: () => {
+            dispatch(
+                classActions.getClasses()
+            )
+        },
+        addStudent: (paylaod) => {
+            dispatch(
+                studentActions.addStudent(paylaod)
+            )
+        }
+    }
+
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(StudentCreate);

@@ -21,6 +21,18 @@ export default function BasicLayout(props) {
   const [collapse, setCollapse] = useState(false);
   const navigate = useNavigate();
 
+  let contentStyle = {};
+  if(!collapse) {
+    contentStyle = {
+      marginLeft: '270px'
+    }
+  }
+  else {
+    contentStyle = {
+      marginLeft: '100px'
+    }
+  }
+
   return (
     <Layout>
       <Sider
@@ -28,7 +40,7 @@ export default function BasicLayout(props) {
         collapsible
         collapsed={collapse}
         width={256}
-        style={{ minHeight: '100vh' }}
+        style={{ minHeight: '100vh', position:'fixed' }}
         onCollapse={() => setCollapse(!collapse)}>
         <div style={{ height: '64px', textAlign: 'center' }}> <h2 style={{ padding: '20px' }}>SMS</h2> </div>
         <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
@@ -89,7 +101,7 @@ export default function BasicLayout(props) {
               </span>}
           >
             <Menu.Item key='10' onClick={() => navigate('/students')}>All Students</Menu.Item>
-            <Menu.Item key='11'>Add Student</Menu.Item>
+            <Menu.Item key='11' onClick={() => navigate('/student/create')} >Add Student</Menu.Item>
           </SubMenu>
 
           <Menu.Item key='12'>
@@ -118,7 +130,7 @@ export default function BasicLayout(props) {
             <Avatar style={{ position: 'absolute', right: '10px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
         </Header>
-        <Content>
+        <Content style={contentStyle}>
           <div style={{ padding: 24 }}>{props.children}</div>
           {/* {props.children} */}
         </Content>

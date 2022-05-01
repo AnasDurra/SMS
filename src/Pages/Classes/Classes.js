@@ -2,7 +2,7 @@ import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/classes/actions';
 
-import { Table, Button, Typography, Divider } from "antd";
+import { Table, Button } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 import PageLabel from "../../Components/PageLabel";
@@ -52,14 +52,16 @@ function Classes(props) {
         rowKey='id'
         dataSource={classes ?? []}
         columns={columns}
-        pagination={false}
+        pagination={{
+          defaultPageSize: 4,
+        }}
         onRow={(record, rowIndex) => {
           return {
             onClick: event => toDetails(record)
           };
         }}
       />
-      <div style={{ height: '100px' }}></div>
+      <div style={{ height: '60px' }}></div>
       <Button
         style={{ position: 'absolute', right: '60px' }}
         type="primary"

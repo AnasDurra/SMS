@@ -102,8 +102,6 @@ function ClassDetails(props) {
   let addAbleSubjects = [];
   if(currentClass){
     addAbleSubjects = allSubjects.filter(a => currentClass.subjects.every(b => b.id !== a.id));
-    // currentClass.subjects.map(s => s['children'] = s['subfields']);
-    // console.log(currentClass);
   }
 
 
