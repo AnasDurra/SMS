@@ -8,11 +8,14 @@ function StudentDetails(props) {
 
     const location = useLocation();
     const navigate = useNavigate();
-    let currentStudent = location.state;
-    const allStudents = props.students;
-    if(allStudents.length !== 0) {
-        currentStudent = allStudents.find(s => s.id == currentStudent.id);
+    
+    let allStudents = [];
+    if(props.students) {
+        allStudents = props.students;
     }
+
+    let currentStudent = null;
+    currentStudent = allStudents.find(s => s.id === location.state.id);
     console.log(currentStudent);
 
     const handleDelete = (id) => {
@@ -24,40 +27,42 @@ function StudentDetails(props) {
     }
 
     return (
-        <div>
-            <Descriptions title="Student Info : " layout="vertical" bordered>
-                <Descriptions.Item span={4} label="Student Name">{currentStudent.name}</Descriptions.Item>
-                <Descriptions.Item span={4} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
-                <Descriptions.Item span={4} label="Address">{currentStudent.address}</Descriptions.Item>
-                <Descriptions.Item span={4} label="Phone Number">{currentStudent.phone_num}</Descriptions.Item>
-            </Descriptions>
+        (currentStudent ?
+            <div>
+                <Descriptions title="Student Info : " layout="vertical" bordered>
+                    <Descriptions.Item span={3} label="Student Name">{currentStudent.name}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Address">{currentStudent.address}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Phone Number">{currentStudent.phone_num}</Descriptions.Item>
+                </Descriptions>
 
-            <div style={{ height: '30px' }}></div>
-            <Button
-                style={{ position: 'absolute', right: '240px', width:'80px' }}
-                type="primary"
-                onClick={() => 
-                    navigate('/student/' + currentStudent.id + '/edit', 
-                    {state: currentStudent}
-                    )
-                }
-            >
-                Edit
-            </Button>
-            <Button
-                style={{ 
-                    position: 'absolute', 
-                    right: '100px',
-                    background: '#ff4c4c', 
-                    borderColor:'#ff4c4c', 
-                }}
-                type="primary"
-                onClick={() => handleDelete(currentStudent.id)}
-            >
-                Delete Student
-            </Button>
-            <div style={{ height: '50px' }}></div>
-        </div>
+                <div style={{ height: '30px' }}></div>
+                <Button
+                    style={{ position: 'absolute', right: '240px', width:'80px' }}
+                    type="primary"
+                    onClick={() => 
+                        navigate('/student/' + currentStudent.id + '/edit', 
+                        {state: currentStudent}
+                        )
+                    }
+                >
+                    Edit
+                </Button>
+                <Button
+                    style={{ 
+                        position: 'absolute', 
+                        right: '100px',
+                        background: '#ff4c4c', 
+                        borderColor:'#ff4c4c', 
+                    }}
+                    type="primary"
+                    onClick={() => handleDelete(currentStudent.id)}
+                >
+                    Delete Student
+                </Button>
+                <div style={{ height: '50px' }}></div>
+            </div> 
+        : null)
     );
 }
 
