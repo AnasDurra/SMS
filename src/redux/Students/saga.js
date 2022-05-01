@@ -69,6 +69,7 @@ function* editStudentSaga ({payload}) {
         }))
     }
     catch(error) {
+        console.log(error);
         yield put(actions.editStudentFailed({
             error: error
         }))

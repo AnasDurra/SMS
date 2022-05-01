@@ -1,0 +1,58 @@
+import {all, fork, takeEvery, call, put} from "redux-saga/effects";
+import * as actionTypes from './constants';
+import * as actions from './actions';
+import axios from "axios";
+
+const getParents = () => {
+    return axios.get('http://127.0.0.1:8000/api/parents/all');
+}
+
+const updateParent = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/parents/update', payload);
+}
+
+function* getParentsSaga () {
+    try {
+        const response = yield call(getParents);
+        yield put(actions.getParentsSuccess({
+            parents: response.data,
+        }));
+    }
+    catch(error) {
+        yield put(actions.getParentsFailed({
+            error: error
+        }));
+    }
+}
+
+function* updateParentSaga ({payload}) {
+    try {
+        const response = yield call(updateParent, payload);
+        console.log(response.data.data);
+        yield put(actions.updateParentSuccess({
+            parent: response.data.data,
+        }));
+    }
+    catch(error) {
+        yield put(actions.updateParentFailed({
+            error: error
+        }));
+    }
+}
+
+function* watchGetParents () {
+    yield takeEvery(actionTypes.GET_PARENTS, getParentsSaga);
+}
+
+function* watchUpdateParent () {
+    yield takeEvery(actionTypes.UPDATE_PARENT, updateParentSaga);
+}
+
+function* ParentsSaga() {
+    yield all([
+        fork(watchGetParents),
+        fork(watchUpdateParent),
+    ]);
+}
+
+export default ParentsSaga;
