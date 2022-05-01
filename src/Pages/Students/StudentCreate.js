@@ -38,7 +38,7 @@ function StudentCreate(props) {
                     span: 20
                 }}
             >
-                <Typography style={{ fontSize: '30px' }}>Student Data : </Typography>
+                <Typography style={{ fontSize: '30px' }}>Student Data</Typography>
                 {/* <div style={{height: '20px'}}></div> */}
                 <Divider />
                 <Form.Item
@@ -107,7 +107,7 @@ function StudentCreate(props) {
                         })}
                     </Select>
                 </Form.Item>
-                <Typography style={{ fontSize: '30px' }}>Parent Data : </Typography>
+                <Typography style={{ fontSize: '30px' }}>Parent Data</Typography>
                 {/* <div style={{height: '20px'}}></div> */}
                 <Divider />
                 <Radio.Group size="large" onChange={changeRadio} value={radioValue}>

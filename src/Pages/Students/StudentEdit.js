@@ -35,7 +35,7 @@ function StudentEdit(props) {
                     span: 20
                 }}
             >
-                <Typography style={{ fontSize: '30px' }}>Edit Student : </Typography>
+                <Typography style={{ fontSize: '30px' }}>Edit Student</Typography>
                 {/* <div style={{height: '20px'}}></div> */}
                 <Divider />
                 <Form.Item
