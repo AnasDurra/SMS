@@ -3,6 +3,7 @@ import { Descriptions, Button } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as studentActions from './../../redux/Students/actions';
+import DeleteConfirm from "../../Components/DeleteConfirm";
 
 function StudentDetails(props) {
 
@@ -48,18 +49,19 @@ function StudentDetails(props) {
                 >
                     Edit
                 </Button>
-                <Button
-                    style={{ 
-                        position: 'absolute', 
-                        right: '100px',
-                        background: '#ff4c4c', 
-                        borderColor:'#ff4c4c', 
-                    }}
-                    type="primary"
-                    onClick={() => handleDelete(currentStudent.id)}
-                >
-                    Delete Student
-                </Button>
+                <DeleteConfirm confirm={() => handleDelete(currentStudent.id)}>
+                    <Button
+                        style={{ 
+                            position: 'absolute', 
+                            right: '100px',
+                            background: '#ff4c4c', 
+                            borderColor:'#ff4c4c', 
+                        }}
+                        type="primary"
+                    >
+                        Delete Student
+                    </Button>
+                </DeleteConfirm>
                 <div style={{ height: '50px' }}></div>
             </div> 
         : null)

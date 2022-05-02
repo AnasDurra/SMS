@@ -2,6 +2,7 @@ import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
+import { handleError, handleResponse } from "../helpers";
 
 const getStudents = () => {
     return axios.get('http://127.0.0.1:8000/api/students/all');
@@ -36,11 +37,13 @@ function* getStudentsSaga () {
 function* addStudentSaga ({payload}) {
     try {
         const response = yield call(addStudent, payload);
+        yield call(handleResponse, 'Added');
         yield put(actions.addStudentSuccess({
             student: response.data
         }))
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.addStudentFailed({
             error: error
         }))
@@ -50,11 +53,13 @@ function* addStudentSaga ({payload}) {
 function* deleteStudentSaga ({payload}) {
     try {
         const response = yield call(deleteStudent, payload);
+        yield call(handleResponse, 'Deleted')
         yield put(actions.deleteStudentSuccess({
             student: response.data
         }))
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.deleteStudentFailed({
             error: error
         }))
@@ -64,12 +69,13 @@ function* deleteStudentSaga ({payload}) {
 function* editStudentSaga ({payload}) {
     try {
         const response = yield call(editStudent, payload);
+        yield call(handleResponse, 'Updated');
         yield put(actions.editStudentSuccess({
             student: response.data
         }))
     }
     catch(error) {
-        console.log(error);
+        yield call(handleError, error);
         yield put(actions.editStudentFailed({
             error: error
         }))

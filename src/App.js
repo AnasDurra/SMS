@@ -11,6 +11,7 @@ import StudentEdit from "./Pages/Students/StudentEdit";
 import StudentCreate from "./Pages/Students/StudentCreate";
 import Parents from "./Pages/Parents/Parents";
 import ParentDetails from "./Pages/Parents/ParentDetails";
+import Classrooms from "./Pages/Classrooms/Classrooms";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route exact path="/student/create" element={<StudentCreate />} />
           <Route exact path="/parents" element={<Parents />} />
           <Route exact path="/parents/:id" element={<ParentDetails />} />
+          <Route exact path="/classrooms" element={<Classrooms />} />
         </Routes>
       </Layout>
     </Router>

@@ -2,6 +2,8 @@ import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
+import { handleError, handleResponse } from "../helpers";
+
 
 const getParents = () => {
     return axios.get('http://127.0.0.1:8000/api/parents/all');
@@ -28,12 +30,13 @@ function* getParentsSaga () {
 function* updateParentSaga ({payload}) {
     try {
         const response = yield call(updateParent, payload);
-        console.log(response.data.data);
+        yield call(handleResponse, 'Updated');
         yield put(actions.updateParentSuccess({
             parent: response.data.data,
         }));
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.updateParentFailed({
             error: error
         }));

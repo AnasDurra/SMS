@@ -2,6 +2,8 @@ import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
+import { handleError, handleResponse } from "../helpers";
+
 
 const getClasses = () => {
     return axios.get('http://127.0.0.1:8000/api/classes/all');
@@ -43,14 +45,15 @@ function* getClassesSaga () {
 
 function* deleteClassSaga ({payload}) {
     try {
-        console.log(payload);
         const response = yield call(deleteClass, payload);
+        yield call(handleResponse, 'Deleted');
         yield put(actions.deleteClassSuccess({
             id: payload.id,
             message: response.message
         }));
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.deleteClassFailed({
             error: error
         }))
@@ -60,12 +63,14 @@ function* deleteClassSaga ({payload}) {
 function* addClassSaga ({payload}) {
     try {
         const response = yield call(addClass, payload);
+        yield call(handleResponse, 'Added');
         yield put(actions.addClassSuccess({
             class: response.data.data,
             message: response.message
         }));
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.addClassFailed({
             error: error
         }))
@@ -75,12 +80,14 @@ function* addClassSaga ({payload}) {
 function* updateClassNameSaga ({payload}) {
     try {
         const response = yield call(updateClassName, payload);
+        yield call(handleResponse, 'Updated');
         yield put(actions.updateClassNameSuccess({
             class: response.data.data,
             message: response.data.message
         }))
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.updateClassNameFailed({
             error: error
         }))
@@ -90,12 +97,14 @@ function* updateClassNameSaga ({payload}) {
 function* addSubjectsToClassSaga ({payload}) {
     try {
         const response = yield call(addSubjectsToClass, payload);
+        yield call(handleResponse, 'Added');
         yield put(actions.addSubjectsToClassSuccess({
             class: response.data.data,
             message: response.data.message
         }))
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.addSubjectsToClassFailed({
             error: error
         }))
@@ -105,12 +114,14 @@ function* addSubjectsToClassSaga ({payload}) {
 function* deleteClassSubjectSaga ({payload}) {
     try {
         const response = yield call(deleteClassSubject, payload);
+        yield call(handleResponse, 'Deleted');
         yield put(actions.deleteClassSubjectSuccess({
             class: response.data.data,
             message: response.data.message
         }))
     }
     catch(error) {
+        yield call(handleError, error);
         yield put(actions.deleteClassSubjectFailed({
             error: error
         }))

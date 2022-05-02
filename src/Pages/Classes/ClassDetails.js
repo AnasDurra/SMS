@@ -1,9 +1,10 @@
 import React from "react";
-import { Table, Typography, Divider, Modal, Button, Select } from "antd";
+import { Table, Typography, Divider, Modal, Button, Select, Popconfirm } from "antd";
 import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { DeleteOutlined, EditOutlined, HighlightOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as subjectActions from '../../redux/subjects/actions';
 import * as classActions from './../../redux/classes/actions';
 import {connect} from "react-redux";
@@ -151,9 +152,13 @@ function ClassDetails(props) {
       >
         Add New Subject
       </Button>
-      <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor:'#ff4c4c' }} type="primary" onClick={deleteClassHandler}>
-        Delete Class
-      </Button>
+      {/* <Popconfirm onConfirm={deleteClassHandler} placement="bottomRight" title="Are You Sure You Want To Delete?"> */}
+      <DeleteConfirm confirm={deleteClassHandler}>
+        <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor:'#ff4c4c' }} type="primary">
+          Delete Class
+        </Button>
+      </DeleteConfirm>
+      {/* </Popconfirm> */}
       <div style={{ height: '100px' }}></div>
 
       <Modal title="Select Subject" visible={isModalVisible} onOk={handleOk} onCancel={handleCancel}>
