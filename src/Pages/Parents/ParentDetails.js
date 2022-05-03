@@ -12,6 +12,11 @@ function ParentDetails (props) {
     const location = useLocation();
     const navigate = useNavigate();
     const currentParent = props.parents.find(p => p.id === location.state.id);
+    
+    // const [changedName, setChangedName] =  useState('');
+    // const [changedAdress, setChangedAdress] =  useState('');
+    // const [changedNumber, setChangedNumber] =  useState('');
+
     const [nameError, setNameError] = useState(false);
     const [addressError, setAddressError] = useState(false);
     const [phoneError, setPhoneError] = useState(false);
@@ -29,7 +34,6 @@ function ParentDetails (props) {
         studentsIds = currentParent.parent.students.map(
             s => students.find(s1 => s1.id === s.user_id)
             );
-        console.log(studentsIds);
     }
     
     
@@ -46,6 +50,7 @@ function ParentDetails (props) {
     const changeName = (name) => {
         const pattern = /^[a-zA-Z\s]+$/;
         if(pattern.test(name)) {
+            // setChangedName(name);
             props.updateParent({
                 id: currentParent.id,
                 name: name,
@@ -56,9 +61,16 @@ function ParentDetails (props) {
             setNameError(true);
         }
     }
+    // const submitName = () => {
+    //     props.updateParent({
+    //         id: currentParent.id,
+    //         name: changedName,
+    //     })
+    // }
     const changeAddress = (address) => {
         const pattern = /^[a-zA-Z\s]+$/;
         if(pattern.test(address)) {
+            // setChangedAdress(address);
             props.updateParent({
                 id: currentParent.id,
                 address: address,
@@ -72,6 +84,7 @@ function ParentDetails (props) {
     const changeNumber = (number) => {
         const pattern = /^[0-9]+$/;
         if(pattern.test(number)) {
+            // setChangedNumber(number);
             props.updateParent({
                 id: currentParent.id,
                 phone_num: number,
@@ -96,6 +109,7 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeName,
+                                    // onEnd: submitName,
                                     tooltip: 'click to edit name',
                                     icon: <EditOutlined />
                                 }} 
@@ -110,6 +124,7 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeAddress,
+                                    // onEnd: submitAddress,
                                     tooltip: 'click to edit address',
                                     icon: <EditOutlined />
                                 }}
@@ -124,6 +139,7 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeNumber,
+                                    // onEnd: submitNumber,
                                     tooltip: 'click to edit phone number',
                                     icon: <EditOutlined />
                                 }}
@@ -136,6 +152,7 @@ function ParentDetails (props) {
                         </Descriptions.Item>
                         <Descriptions.Item span={3} label="Children">
                             <Table 
+                                rowKey="id"
                                 style={{width: '50%',}}
                                 columns={columns} 
                                 dataSource={studentsIds} 

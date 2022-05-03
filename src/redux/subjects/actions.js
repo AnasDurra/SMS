@@ -28,3 +28,18 @@ export const getSubjectsFailed = (payload) => ({
     type: actionTypes.GET_SUBJECTS_FAILED,
     payload: payload
 });
+
+export const deleteSubject = (payload) => ({
+    type: actionTypes.DELETE_SUBJECT,
+    payload: payload
+});
+
+export const deleteSubjectSuccess = (payload) => ({
+    type: actionTypes.DELETE_SUBJECT_SUCCESS,
+    payload: payload
+});
+
+export const deleteSubjectFailed = (payload) => ({
+    type: actionTypes.DELETE_SUBJECT_FAILED,
+    payload: payload
+});

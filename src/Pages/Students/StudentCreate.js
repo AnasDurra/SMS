@@ -25,7 +25,7 @@ function StudentCreate(props) {
     const onCreate = (values) => {
         console.log(values);
         props.addStudent(values);
-        navigate(-1);
+        navigate('/students');
     }
     return (
         (classes.length !== 0 ?

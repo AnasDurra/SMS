@@ -22,7 +22,7 @@ export default function BasicLayout(props) {
   const navigate = useNavigate();
 
   let contentStyle = {};
-  if(!collapse) {
+  if (!collapse) {
     contentStyle = {
       marginLeft: '270px'
     }
@@ -40,7 +40,7 @@ export default function BasicLayout(props) {
         collapsible
         collapsed={collapse}
         width={256}
-        style={{ minHeight: '100vh', position:'fixed' }}
+        style={{ minHeight: '100vh', position: 'fixed' }}
         onCollapse={() => setCollapse(!collapse)}>
         <div style={{ height: '64px', textAlign: 'center' }}> <h2 style={{ padding: '20px' }}>SMS</h2> </div>
         <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
@@ -62,17 +62,15 @@ export default function BasicLayout(props) {
             <Menu.Item key='3'>Add Admin</Menu.Item>
           </SubMenu>
 
-          <SubMenu
-            key='sub2'
-            title={
-              <span>
+          <Menu.Item
+            key='4'
+            onClick={() => navigate('/subjects')}
+          >
+            <span>
                 <BookOutlined />
                 <span>Subjects</span>
-              </span>}
-          >
-            <Menu.Item key='4'>All Subjects</Menu.Item>
-            <Menu.Item key='5'>Add Subject</Menu.Item>
-          </SubMenu>
+              </span> 
+          </Menu.Item>
 
           <SubMenu
             key='sub3'
@@ -86,7 +84,7 @@ export default function BasicLayout(props) {
             <Menu.Item key='7'>Add Teacher</Menu.Item>
           </SubMenu>
 
-          
+
           <Menu.Item key='8' onClick={() => navigate('/classes')}>
             <GroupOutlined />
             <span>Classes</span>

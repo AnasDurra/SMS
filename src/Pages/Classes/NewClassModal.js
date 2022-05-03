@@ -36,6 +36,10 @@ export default function NewClassModal({ visible, onCreate, onCancel }) {
                             required: true,
                             message: 'Please input the title of collection!',
                         },
+                        {
+                            pattern: /^[a-zA-Z\s]+$/,
+                            message: 'Name can only include letters.',
+                        },
                     ]}
                 >
                     <Input />

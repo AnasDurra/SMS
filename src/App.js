@@ -12,12 +12,14 @@ import StudentCreate from "./Pages/Students/StudentCreate";
 import Parents from "./Pages/Parents/Parents";
 import ParentDetails from "./Pages/Parents/ParentDetails";
 import Classrooms from "./Pages/Classrooms/Classrooms";
+import Subjects from "./Pages/Subjects/Subjects";
 
 function App() {
   return (
     <Router>
       <Layout>
         <Routes>
+          <Route exact path="/subjects" element={<Subjects />} />
           <Route exact path="/classes" element={<Classes />} />
           <Route exact path="/classes/:id" element={<ClassDetails />}/>
           <Route exact path="/students" element={<Students />}/>

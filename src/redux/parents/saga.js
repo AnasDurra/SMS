@@ -1,4 +1,4 @@
-import {all, fork, takeEvery, call, put} from "redux-saga/effects";
+import {all, fork, takeEvery, call, put, takeLatest} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
@@ -48,7 +48,7 @@ function* watchGetParents () {
 }
 
 function* watchUpdateParent () {
-    yield takeEvery(actionTypes.UPDATE_PARENT, updateParentSaga);
+    yield takeLatest(actionTypes.UPDATE_PARENT, updateParentSaga);
 }
 
 function* ParentsSaga() {
