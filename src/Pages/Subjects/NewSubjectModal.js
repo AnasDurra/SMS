@@ -37,7 +37,7 @@ export default function NewSubjectModal({ visible, onCreate, onCancel }) {
                             message: 'Please input the title of collection!',
                         },
                         {
-                            pattern: /^[a-zA-Z\s]+$/,
+                            pattern: /^[a-zA-Z\s\-]+$/,
                             message: 'Name can only include letters.',
                         },
                     ]}

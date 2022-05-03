@@ -6,6 +6,36 @@ import PageLabel from "../../Components/PageLabel";
 import { Table, Button } from "antd";
 import { useNavigate } from "react-router-dom";
 
+const columns = [
+  {
+    title: 'Student Name',
+    dataIndex: 'name', //which attribute to show from the object
+    key: 'studentName', //column id
+    sorter: (a, b) => a.name.length - b.name.length,
+    sortDirections: ['ascend', 'descend', 'ascend'] //To prevent going to default
+  },
+  {
+    title: 'Class Name',
+    dataIndex: ['class', 'name'],
+    key: 'className',
+    filters: [
+      { text: 'First Grade', value: 'First' },
+      { text: 'Second Grade', value: 'Second' },
+      { text: 'Third Grade', value: 'Third' },
+      { text: 'Fourth Grade', value: 'Fourth' },
+      { text: 'Fifth Grade', value: 'Fifth' },
+      { text: 'Sixth Grade', value: 'Sixth' },
+    ],
+    onFilter: (value, record) => record.class.name.indexOf(value) !== -1,
+  },
+  {
+    title: 'Phone Number',
+    dataIndex: 'phone_num',
+    key: 'phoneNumber',
+    width: '20%'
+  }
+];
+
 function Students(props) {
 
   const navigate = useNavigate();
@@ -17,36 +47,6 @@ function Students(props) {
   const toDetails = (record) => {
     navigate('/students/' + record.id, { state: record });
   }
-
-  const columns = [
-    {
-      title: 'Student Name',
-      dataIndex: 'name', //which attribute to show from the object
-      key: 'studentName', //column id
-      sorter: (a, b) => a.name.length - b.name.length,
-      sortDirections: ['ascend', 'descend', 'ascend'] //To prevent going to default
-    },
-    {
-      title: 'Class Name',
-      dataIndex: ['class', 'name'],
-      key: 'className',
-      filters: [
-        { text: 'First Grade', value: 'First' },
-        { text: 'Second Grade', value: 'Second' },
-        { text: 'Third Grade', value: 'Third' },
-        { text: 'Fourth Grade', value: 'Fourth' },
-        { text: 'Fifth Grade', value: 'Fifth' },
-        { text: 'Sixth Grade', value: 'Sixth' },
-      ],
-      onFilter: (value, record) => record.class.name.indexOf(value) !== -1,
-    },
-    {
-      title: 'Phone Number',
-      dataIndex: 'phone_num',
-      key: 'phoneNumber',
-      width: '20%'
-    }
-  ];
 
   const students = props.students;
   return (

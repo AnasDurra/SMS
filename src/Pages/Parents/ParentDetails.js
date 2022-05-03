@@ -7,15 +7,28 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { EditOutlined } from "@ant-design/icons";
 import AlertFeedback from "../../Components/AlertFeedback";
 
+const columns = [
+    {
+      title: 'Name',
+      dataIndex: 'name',
+      key: 'parentName', 
+      sorter: (a, b) => a.name.length - b.name.length,
+      sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+    },
+    {
+        title: 'Class',
+        dataIndex: ['class', 'name'],
+        key: 'className', 
+        sorter: (a, b) => a.name.length - b.name.length,
+        sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+      },
+  ];
+
 function ParentDetails (props) {
 
     const location = useLocation();
     const navigate = useNavigate();
     const currentParent = props.parents.find(p => p.id === location.state.id);
-    
-    // const [changedName, setChangedName] =  useState('');
-    // const [changedAdress, setChangedAdress] =  useState('');
-    // const [changedNumber, setChangedNumber] =  useState('');
 
     const [nameError, setNameError] = useState(false);
     const [addressError, setAddressError] = useState(false);
@@ -35,17 +48,7 @@ function ParentDetails (props) {
             s => students.find(s1 => s1.id === s.user_id)
             );
     }
-    
-    
-    const columns = [
-        {
-          title: 'Name',
-          dataIndex: 'name',
-          key: 'parentName', 
-          sorter: (a, b) => a.name.length - b.name.length,
-          sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
-        },
-      ];
+    console.log(studentsIds);
 
     const changeName = (name) => {
         const pattern = /^[a-zA-Z\s]+$/;
@@ -61,12 +64,7 @@ function ParentDetails (props) {
             setNameError(true);
         }
     }
-    // const submitName = () => {
-    //     props.updateParent({
-    //         id: currentParent.id,
-    //         name: changedName,
-    //     })
-    // }
+
     const changeAddress = (address) => {
         const pattern = /^[a-zA-Z\s]+$/;
         if(pattern.test(address)) {
@@ -84,7 +82,6 @@ function ParentDetails (props) {
     const changeNumber = (number) => {
         const pattern = /^[0-9]+$/;
         if(pattern.test(number)) {
-            // setChangedNumber(number);
             props.updateParent({
                 id: currentParent.id,
                 phone_num: number,
@@ -109,7 +106,6 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeName,
-                                    // onEnd: submitName,
                                     tooltip: 'click to edit name',
                                     icon: <EditOutlined />
                                 }} 
@@ -124,7 +120,6 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeAddress,
-                                    // onEnd: submitAddress,
                                     tooltip: 'click to edit address',
                                     icon: <EditOutlined />
                                 }}
@@ -139,7 +134,6 @@ function ParentDetails (props) {
                             <Typography.Text
                                 editable={{
                                     onChange: changeNumber,
-                                    // onEnd: submitNumber,
                                     tooltip: 'click to edit phone number',
                                     icon: <EditOutlined />
                                 }}
@@ -151,7 +145,7 @@ function ParentDetails (props) {
                                 /> : null}
                         </Descriptions.Item>
                         <Descriptions.Item span={3} label="Children">
-                            <Table 
+                            <Table
                                 rowKey="id"
                                 style={{width: '50%',}}
                                 columns={columns} 

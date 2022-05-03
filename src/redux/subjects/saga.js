@@ -3,18 +3,24 @@ import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from 'axios';
 import { handleError, handleResponse } from "../helpers";
+import * as token from './../token';
 
+let config = {
+    headers: {
+        Authorization: token.token
+    }
+}
 
 const getSubjects = () => {
-    return axios.get('http://127.0.0.1:8000/api/subjects/all');
+    return axios.get('http://127.0.0.1:8000/api/subjects/all', config);
 }
 
 const addSubject = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/subjects/add', payload);
+    return axios.post('http://127.0.0.1:8000/api/subjects/add', payload, config);
 }
 
 const deleteSubject = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/subjects/delete', payload);
+    return axios.post('http://127.0.0.1:8000/api/subjects/delete', payload, config);
 }
 
 function* getSubjectsSaga() {

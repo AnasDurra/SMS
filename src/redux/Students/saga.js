@@ -1,23 +1,30 @@
-import {all, fork, takeEvery, call, put} from "redux-saga/effects";
+import { all, fork, takeEvery, call, put } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
+import * as token from './../token';
+
+let config = {
+    headers: {
+        Authorization: token.token
+    }
+}
 
 const getStudents = () => {
-    return axios.get('http://127.0.0.1:8000/api/students/all');
+    return axios.get('http://127.0.0.1:8000/api/students/all', config);
 }
 
 const addStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/add', payload);
+    return axios.post('http://127.0.0.1:8000/api/students/add', payload, config);
 }
 
 const deleteStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/delete', payload);
+    return axios.post('http://127.0.0.1:8000/api/students/delete', payload, config);
 }
 
 const editStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/update', payload);
+    return axios.post('http://127.0.0.1:8000/api/students/update', payload, config);
 }
 
 function* getStudentsSaga () {

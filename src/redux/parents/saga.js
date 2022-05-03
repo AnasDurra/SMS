@@ -3,14 +3,21 @@ import * as actionTypes from './constants';
 import * as actions from './actions';
 import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
+import * as token from './../token';
+
+let config = {
+    headers: {
+        Authorization: token.token
+    }
+}
 
 
 const getParents = () => {
-    return axios.get('http://127.0.0.1:8000/api/parents/all');
+    return axios.get('http://127.0.0.1:8000/api/parents/all', config);
 }
 
 const updateParent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/parents/update', payload);
+    return axios.post('http://127.0.0.1:8000/api/parents/update', payload, config);
 }
 
 function* getParentsSaga () {

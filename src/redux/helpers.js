@@ -18,6 +18,9 @@ export const handleError = (error) => {
         if(statusCode === 400){
             msg = 'Please Check Your Information'
         }
+        if(statusCode === 401) {
+            msg = 'Unauthorized'
+        }
     }
     else {
         msg = 'Network Error'
