@@ -48,7 +48,6 @@ function ParentDetails (props) {
             s => students.find(s1 => s1.id === s.user_id)
             );
     }
-    console.log(studentsIds);
 
     const changeName = (name) => {
         const pattern = /^[a-zA-Z\s]+$/;

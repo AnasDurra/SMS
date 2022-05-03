@@ -19,7 +19,6 @@ const teachersReducer = (state = initialState, action) => {
             return {...state, loading: true};
         case actionTypes.ADD_TEACHER_SUCCESS:
             const newTeacher = action.payload.teacher;
-            console.log(newTeacher);
             return {...state, loading: false, teachers: state.teachers.concat(newTeacher)};
         case actionTypes.ADD_TEACHER_FAILED:
             return {...state, loading: false, error: action.payload.error};

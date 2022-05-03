@@ -54,7 +54,6 @@ function ClassDetails(props) {
   ];
 
   const deleteSubject = (record) => {
-    console.log(record);
     props.deleteClassSubject({
       class_id: currentClass.id,
       subject_ids: [record.id]

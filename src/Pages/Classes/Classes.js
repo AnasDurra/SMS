@@ -36,10 +36,8 @@ function Classes(props) {
   }
 
   const onCreate = (values) => {
-    console.log('Recieved Vales: ', values.name);
     props.addClass({name: values.name, subjects_id: []});
     setIsModalVisible(false);
-    console.log(props.classes.data);
   }
 
   const classes = props.classes

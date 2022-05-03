@@ -30,7 +30,6 @@ const subjectsReducer = (state = initialState, action) => {
             return {...state, loading: true};
         case actionTypes.DELETE_SUBJECT_SUCCESS:
             const deletedSubject = action.payload.subject;
-            console.log(deletedSubject);
             return {...state, 
                 subjects: state.subjects.filter(s => s.id !== deletedSubject.id),
                 loading: false, 

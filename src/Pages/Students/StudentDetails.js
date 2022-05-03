@@ -17,10 +17,8 @@ function StudentDetails(props) {
 
     let currentStudent = null;
     currentStudent = allStudents.find(s => s.id === location.state.id);
-    console.log(currentStudent);
 
     const handleDelete = (id) => {
-        console.log(id);
         props.deleteStudent({
             id: id
         });

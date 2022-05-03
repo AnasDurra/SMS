@@ -20,7 +20,6 @@ function StudentEdit(props) {
 
     const onEdit = (values) => {
         values.id = editStudent.id;
-        console.log(values);
         props.editStudent(values);
         navigate(-1);
     }

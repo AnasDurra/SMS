@@ -37,7 +37,6 @@ function* getSubjectsSaga() {
 function* addSubjectSaga({payload}) {
     try {
         const response = yield call(addSubject, payload);
-        console.log(response.data.data);
         yield call(handleResponse, 'Added');
         yield put(actions.addSubjectSuccess({
             subject: response.data.data

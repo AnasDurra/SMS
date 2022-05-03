@@ -40,7 +40,6 @@ const studentsReducer = (state = initialState, action) => {
             return {...state, loading: true};
         case actionTypes.EDIT_STUDENT_SUCCESS:
             const editedStudent = action.payload.student.data;
-            console.log(editedStudent.id);
             return {
                 ...state, 
                 loading: false, 

@@ -60,7 +60,6 @@ function* addTeacherSaga({payload}) {
 function* deleteTeacherSaga({payload}) {
     try {
         const response = yield call(deleteTeacher, payload);
-        console.log(response);
         yield call(handleResponse, 'Deleted');
         yield put(actions.deleteTeacherSuccess({
             teacher: response.data.data,
