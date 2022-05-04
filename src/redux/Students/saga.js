@@ -44,6 +44,8 @@ function* getStudentsSaga () {
 function* addStudentSaga ({payload}) {
     try {
         const response = yield call(addStudent, payload);
+        const event = new Event('valid');
+        document.dispatchEvent(event);
         yield call(handleResponse, 'Added');
         yield put(actions.addStudentSuccess({
             student: response.data

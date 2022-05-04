@@ -56,9 +56,9 @@ function Subjects(props) {
                 rowKey='id'
                 dataSource={ subjects ?? []}
                 columns={columns}
-                // pagination={{
-                //     defaultPageSize: 4,
-                // }}
+                pagination={{
+                    defaultPageSize: 10,
+                }}
                 // onRow={(record, rowIndex) => {
                 //     return {
                 //         onClick: event => toDetails(record)

@@ -105,12 +105,12 @@ function ClassDetails(props) {
   }
 
 
-  const expandedRowRender = () => {
-    const columns = [
-      { title: 'Subfield', dataIndex: 'name', key: 'subfieldName' },
-    ];
-    return <Table columns={columns} dataSource={currentClass.subjects.subfields} pagination={false} />;
-  };
+  // const expandedRowRender = () => {
+  //   const columns = [
+  //     { title: 'Subfield', dataIndex: 'name', key: 'subfieldName' },
+  //   ];
+  //   return <Table columns={columns} dataSource={currentClass.subjects.subfields} pagination={false} />;
+  // };
 
   const subColumns = [
     {  dataIndex: 'name', key: 'subfieldName' },
@@ -134,12 +134,12 @@ function ClassDetails(props) {
         dataSource={currentClass.subjects}
         columns={columns}
         pagination={false}
-        expandable={{
-          expandedRowRender: record => (<Table rowKey="id" size="middle" columns={subColumns} dataSource={record.subfields} pagination={false}/>),
-          // expandedRowRender: record => (record.subfields.map(s => <div key={s.id} style={{marginLeft: '80px'}}>{s.name}</div>)),
-          rowExpandable: record => record.subfields.length !== 0,
-          }
-        }
+        // expandable={{
+        //   expandedRowRender: record => (<Table rowKey="id" size="middle" columns={subColumns} dataSource={record.subfields} pagination={false}/>),
+        //   // expandedRowRender: record => (record.subfields.map(s => <div key={s.id} style={{marginLeft: '80px'}}>{s.name}</div>)),
+        //   rowExpandable: record => record.subfields.length !== 0,
+        //   }
+        // }
       />
 
       <div style={{ height: '100px' }}></div>

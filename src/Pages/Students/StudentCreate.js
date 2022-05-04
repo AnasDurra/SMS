@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Form, Input, Button, Select, Typography, Divider } from 'antd';
+import { Form, Input, Button, Select, Typography, Divider, notification, Alert } from 'antd';
 import { Row, Col, Radio } from 'antd';
 import { connect } from "react-redux";
 import * as classActions from './../../redux/classes/actions';
@@ -24,7 +24,9 @@ function StudentCreate(props) {
 
     const onCreate = (values) => {
         props.addStudent(values);
-        navigate('/students');
+        document.addEventListener('valid', function () {
+            navigate('/students');
+        })
     }
     return (
         (classes.length !== 0 ?
@@ -110,8 +112,8 @@ function StudentCreate(props) {
                 {/* <div style={{height: '20px'}}></div> */}
                 <Divider />
                 <Radio.Group size="large" onChange={changeRadio} value={radioValue}>
-                    <Radio style={{fontSize: '18px'}} value={2} >Exist</Radio>
-                    <Radio style={{fontSize: '18px'}} value={1} >Doesn't Exist</Radio>
+                    <Radio style={{ fontSize: '18px' }} value={2} >Exist</Radio>
+                    <Radio style={{ fontSize: '18px' }} value={1} >Doesn't Exist</Radio>
                 </Radio.Group>
                 <div style={{ height: '20px' }}></div>
                 {radioValue === 1 ?
@@ -131,7 +133,7 @@ function StudentCreate(props) {
                                     {
                                         pattern: /^[a-zA-Z\s]+$/,
                                         message: 'Name can only include letters.',
-                                      },
+                                    },
                                 ]}
                             >
                                 <Input />
@@ -175,19 +177,19 @@ function StudentCreate(props) {
                         <Input />
                     </Form.Item>
                 }
-                <div style={{height: '20px'}}></div>
+                <div style={{ height: '20px' }}></div>
                 <Button
-                type="primary"
-                    style={{ 
-                        position: 'absolute', 
-                        right: '170px', 
+                    type="primary"
+                    style={{
+                        position: 'absolute',
+                        right: '170px',
                         width: '110px'
                     }}
                     onClick={() => {
                         form
                             .validateFields()
                             .then((values) => {
-                                form.resetFields();
+                                // form.resetFields();
                                 onCreate(values);
                             })
                             .catch((info) => {
@@ -195,7 +197,7 @@ function StudentCreate(props) {
                             });
                     }}
                 >Submit</Button>
-                <div style={{height: '60px'}}></div>
+                <div style={{ height: '60px' }}></div>
             </Form>
             : null)
     );
