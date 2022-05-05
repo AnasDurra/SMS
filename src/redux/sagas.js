@@ -1,5 +1,6 @@
 import { all } from 'redux-saga/effects';
 import ClassesSaga from './classes/saga';
+import ClassroomsSaga from './classrooms/saga';
 import ParentsSaga from './parents/saga';
 import StudentsSaga from './Students/saga';
 import SubjectsSaga from './subjects/saga';
@@ -12,5 +13,6 @@ export default function* rootSaga() {
         StudentsSaga(),
         ParentsSaga(),
         TeachersSaga(),
+        ClassroomsSaga(),
     ]);
 }

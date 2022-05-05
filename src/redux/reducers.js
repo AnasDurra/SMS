@@ -4,6 +4,7 @@ import classesReducer from "./classes/reducers";
 import studentsReducer from "./Students/reducer";
 import parentsReducer from "./parents/reducer";
 import teachersReducer from "./teachers/reducer";
+import classroomsReducer from "./classrooms/reducer";
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -11,4 +12,5 @@ export default combineReducers({
     studentsReducer: studentsReducer,
     parentsReducer: parentsReducer,
     teachersReducer: teachersReducer,
+    classroomsReducer: classroomsReducer,
 });

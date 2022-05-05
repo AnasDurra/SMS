@@ -23,6 +23,7 @@ function StudentCreate(props) {
     }
 
     const onCreate = (values) => {
+        console.log(values);
         props.addStudent(values);
         document.addEventListener('valid', function () {
             navigate('/students');

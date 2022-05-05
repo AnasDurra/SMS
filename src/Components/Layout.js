@@ -42,7 +42,9 @@ export default function BasicLayout(props) {
         width={256}
         style={{ minHeight: '100vh', position: 'fixed' }}
         onCollapse={() => setCollapse(!collapse)}>
-        <div style={{ height: '64px', textAlign: 'center' }}> <h2 style={{ padding: '20px' }}>SMS</h2> </div>
+        <div style={{ height: '64px', textAlign: 'center' }}> 
+          <h2 style={{ padding: '20px' }}>SMS</h2> 
+        </div>
         <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
 
           <Menu.Item key='1' onClick={() => navigate('/')}>
@@ -116,7 +118,7 @@ export default function BasicLayout(props) {
               </span>}
           >
             <Menu.Item key='13' onClick={() => navigate('/classrooms')}>All Classrooms</Menu.Item>
-            <Menu.Item key='14'>Add Classroom</Menu.Item>
+            <Menu.Item key='14' onClick={() => navigate('/classroom/create')}>Add Classroom</Menu.Item>
           </SubMenu>
 
         </Menu>

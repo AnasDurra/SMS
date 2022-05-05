@@ -17,6 +17,9 @@ import Teachers from "./Pages/Teachers/Teachers";
 import TeacherDetails from "./Pages/Teachers/TeacherDetails";
 import TeacherCreate from "./Pages/Teachers/TeacherCreate";
 import TeacherEdit from "./Pages/Teachers/TeacherEdit";
+import ClassroomsDetails from "./Pages/Classrooms/ClassroomsDetails";
+import ClassroomCreate from "./Pages/Classrooms/ClassroomCreate";
+import ClassroomEdit from "./Pages/Classrooms/ClassroomEdit";
 
 function App() {
   return (
@@ -36,8 +39,10 @@ function App() {
           <Route exact path="/teachers/:id" element={<TeacherDetails />}/>
           <Route exact path="/teacher/create" element={<TeacherCreate />} />
           <Route exact path="/teacher/:id/edit" element={<TeacherEdit />} />
-
           <Route exact path="/classrooms" element={<Classrooms />} />
+          <Route exact path="/classrooms/:id" element={<ClassroomsDetails />} />
+          <Route exact path="/classroom/create" element={<ClassroomCreate />} /> 
+          <Route exact path="/classroom/:id/edit" element={<ClassroomEdit />} />
         </Routes>
       </Layout>
     </Router>
