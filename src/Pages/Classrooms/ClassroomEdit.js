@@ -1,4 +1,4 @@
-import { Button, Col, Divider, Form, Input, InputNumber, Radio, Row, Select, Table, Typography } from "antd";
+import { Button, Col, Divider, Form, Input, InputNumber, notification, Radio, Row, Select, Table, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -16,6 +16,7 @@ function ClassroomEdit(props) {
     const { Option } = Select;
     const [classId, setClassId] = useState(currentRoom.class_id);
     const [classStudents, setClassStudents] = useState([]);
+    const [allowStudent, setAllowStudent] = useState(false);
 
 
 
@@ -60,11 +61,26 @@ function ClassroomEdit(props) {
     }
 
     const onUpdate = (values) => {
-        values.teachers_id = toBeSent;
-        values.id = currentRoom.id;
-        console.log(values);
-        props.updateClassroom(values);
-        navigate(-1);
+        if(allowStudent) {
+            notification.error({
+                placement: "bottomRight",
+                message: 'Too Much Students',
+                description: 'Classroom Can\'t Contain More Than ' + values.capacity + ' Students'
+            })
+        }
+        else if(toBeSent.length < selectedClass.subjects.length) {
+            notification.error({
+                placement: "bottomRight",
+                description: 'Please Select A Teacher For Each Subject'
+            })
+        } 
+        else {
+            values.teachers_id = toBeSent;
+            values.id = currentRoom.id;
+            console.log(values);
+            props.updateClassroom(values);
+            navigate(-1);
+        }
     }
 
     const selectedTeacher = (teacher_id, subject_id) => {
@@ -120,6 +136,15 @@ function ClassroomEdit(props) {
         ];
     }
 
+    const checkAllowed = (values) => {
+        console.log(values);
+        if(values.students_id.length > values.capacity) {
+            setAllowStudent(true);
+        }
+        else {
+            setAllowStudent(false);
+        }
+    }
 
     console.log(currentRoom.teacher_subject);
     return (
@@ -167,7 +192,7 @@ function ClassroomEdit(props) {
                         },
                     ]}
                 >
-                    <InputNumber />
+                    <InputNumber onChange={() => checkAllowed(form.getFieldsValue())} />
                 </Form.Item>
                 <Form.Item
                     name="class_id"
@@ -204,6 +229,8 @@ function ClassroomEdit(props) {
                     <Select
                         disabled={classId === 0}
                         mode="multiple"
+                        onSelect={() => checkAllowed(form.getFieldsValue())}
+                        onDeselect={() => checkAllowed(form.getFieldsValue())}
                     >
                         {classStudents.map(c => {
                             return (

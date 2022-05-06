@@ -1,4 +1,4 @@
-import { Button, Col, Divider, Form, Input, InputNumber, Radio, Row, Select, Table, Typography } from "antd";
+import { Button, Divider, Form, Input, InputNumber, Select, Table, Typography, notification } from "antd";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -13,6 +13,7 @@ function ClassroomCreate(props) {
     const { Option } = Select;
     const [classId, setClassId] = useState(0);
     const [classStudents, setClassStudents] = useState([]);
+    const [allowStudent, setAllowStudent] = useState(false);
 
     let toBeSent = [];
 
@@ -38,11 +39,26 @@ function ClassroomCreate(props) {
     }
 
     const onCreate = (values) => {
-        // console.log(values);
-        values.teachers_id = toBeSent;
-        console.log(values);
-        props.addClassroom(values);
-        navigate('/classrooms');
+        if(allowStudent) {
+            notification.error({
+                placement: "bottomRight",
+                message: 'Too Much Students',
+                description: 'Classroom Can\'t Contain More Than ' + values.capacity + ' Students'
+            })
+        }
+        else if(toBeSent.length < selectedClass.subjects.length) {
+            notification.error({
+                placement: "bottomRight",
+                description: 'Please Select A Teacher For Each Subject'
+            })
+        } 
+        else {
+            values.teachers_id = toBeSent;
+            console.log(values);
+            props.addClassroom(values);
+            navigate('/classrooms');
+        }
+
     }
 
     const selectedTeacher = (teacher_id, subject_id) => {
@@ -94,6 +110,15 @@ function ClassroomCreate(props) {
         ];
     }
 
+    const checkAllowed = (values) => {
+        console.log(values);
+        if(values.students_id.length > values.capacity) {
+            setAllowStudent(true);
+        }
+        else {
+            setAllowStudent(false);
+        }
+    }
 
     return (
         (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?
@@ -125,6 +150,7 @@ function ClassroomCreate(props) {
                     <Input />
                 </Form.Item>
                 <Form.Item
+                    initialValue={0}
                     name="capacity"
                     label="Capacity : "
                     rules={[
@@ -138,7 +164,7 @@ function ClassroomCreate(props) {
                         },
                     ]}
                 >
-                    <InputNumber />
+                    <InputNumber onChange={() => checkAllowed(form.getFieldsValue())} />
                 </Form.Item>
                 <Form.Item
                     name="class_id"
@@ -161,6 +187,7 @@ function ClassroomCreate(props) {
                     </Select>
                 </Form.Item>
                 <Form.Item
+                    initialValue={[]}
                     name="students_id"
                     label="Students : "
                     rules={[
@@ -171,8 +198,10 @@ function ClassroomCreate(props) {
                     ]}
                 >
                     <Select
-                        disabled={classId === 0}
+                        disabled={ classId === 0 }
                         mode="multiple"
+                        onSelect={() => checkAllowed(form.getFieldsValue())}
+                        onDeselect={() => checkAllowed(form.getFieldsValue())}
                     >
                         {classStudents.map(c => {
                             return (
@@ -181,16 +210,6 @@ function ClassroomCreate(props) {
                         })}
                     </Select>
                 </Form.Item>
-                {/* <Form.Item
-                    name="subjects_teachers"
-                    label="Subjects-Teachers : "
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please Select Teachers',
-                        },
-                    ]}
-                > */}
                     <Table
                     style={{width: '70%'}}
                         rowKey="id"
@@ -198,7 +217,6 @@ function ClassroomCreate(props) {
                         columns={columns}
                         dataSource={selectedClass ? selectedClass.subjects : []}
                     />
-                {/* </Form.Item> */}
                 <div style={{ height: '20px' }}></div>
                 <Button
                     type="primary"
