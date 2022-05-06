@@ -16,6 +16,8 @@ function TeacherEdit(props) {
     let currentTeacherSubjects = currentTeacher.teacher.subjects.map(s => s.id);
     const [subjectsIds, setSubjectsIds] = useState(currentTeacherSubjects);
 
+    console.log(currentTeacherSubjects);
+
     useEffect(() => {
         props.getSubjects();
     }, []);

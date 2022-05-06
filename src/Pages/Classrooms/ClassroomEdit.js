@@ -5,24 +5,44 @@ import { connect } from "react-redux";
 import * as classActions from './../../redux/classes/actions';
 import * as studentActions from './../../redux/Students/actions';
 import * as teacherActions from './../../redux/teachers/actions';
+import * as classroomActions from './../../redux/classrooms/actions';
 
 function ClassroomEdit(props) {
     const navigate = useNavigate();
     const location = useLocation();
-    const [form] = Form.useForm();
-    const { Option } = Select;
-    const [classId, setClassId] = useState(0);
-    const [classStudents, setClassStudents] = useState([]);
-
     const currentRoom = location.state;
 
+    const [form] = Form.useForm();
+    const { Option } = Select;
+    const [classId, setClassId] = useState(currentRoom.class_id);
+    const [classStudents, setClassStudents] = useState([]);
+
+
+
     let toBeSent = [];
+    currentRoom.teacher_subject.map(t => {
+        toBeSent = toBeSent.concat({
+            teacher_id: t.teacher_id,
+            subject_id: t.subject_id,
+        })
+    });
+
+    let selectedStudents = [];
+    currentRoom.students.map(s => selectedStudents = selectedStudents.concat(s.user_id));
+
 
     useEffect(() => {
         props.getClasses();
         props.getStudents();
         props.getTeachers();
     }, [])
+
+    useEffect(() => {
+        setClassStudents(students.filter(
+            s => s.class.id === currentRoom.class_id 
+            && (!s.student.classroom_id || s.student.classroom_id === currentRoom.id) 
+        ));
+    }, [props.students])
 
     const classes = props.classes;
     const students = props.students;
@@ -34,30 +54,31 @@ function ClassroomEdit(props) {
         setClassId(values.class_id);
         setClassStudents(
             students.filter(
-                s => s.class.id === values.class_id && !s.student.classroom_id
+                s => s.class.id === values.class_id && s.student.classroom_id
             )
         );
     }
 
-    const onCreate = (values) => {
-        // console.log(values);
+    const onUpdate = (values) => {
         values.teachers_id = toBeSent;
+        values.id = currentRoom.id;
         console.log(values);
-        // props.addClassroom(values)
+        props.updateClassroom(values);
+        navigate(-1);
     }
 
-    const selectedTeacher = (teacher_id, subjects_id) => {
-        toBeSent = toBeSent.filter(a => a.subjects_id !== subjects_id);
+    const selectedTeacher = (teacher_id, subject_id) => {
+        toBeSent = toBeSent.filter(a => a.subject_id !== subject_id);
         toBeSent = toBeSent.concat({
             teacher_id: teacher_id,
-            subjects_id: subjects_id,
+            subject_id: subject_id,
         })
         // console.log(teacher_id, subjects_id);
         console.log(toBeSent);
     }
 
     let columns = [];
-    if(teachers) {
+    if (teachers) {
         columns = [
             {
                 title: 'Subject',
@@ -76,16 +97,19 @@ function ClassroomEdit(props) {
                     let availableTeachers = teachers.filter(t => {
                         let teacherSubjects = [];
                         t.teacher.subjects.map(s => teacherSubjects = teacherSubjects.concat(s.id));
-                        teacherSubjects =  teacherSubjects.filter(s => s === record.id);
-                        return teacherSubjects.length; 
+                        teacherSubjects = teacherSubjects.filter(s => s === record.id);
+                        return teacherSubjects.length;
                     })
-                    return(
+                    return (
                         <Select
-                            style={{width: "70%"}}
+                            defaultValue={currentRoom.teacher_subject.find(t => {
+                                return (record.id == t.subject_id) 
+                            }).teacher_id}
+                            style={{ width: "70%" }}
                             onSelect={(value) => selectedTeacher(value, record.id)}
                         >
                             {availableTeachers.map(a => {
-                                return(
+                                return (
                                     <Option key={a.id} value={a.id}>{a.name}</Option>
                                 );
                             })}
@@ -97,6 +121,7 @@ function ClassroomEdit(props) {
     }
 
 
+    console.log(currentRoom.teacher_subject);
     return (
         (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?
             <Form
@@ -147,7 +172,7 @@ function ClassroomEdit(props) {
                 <Form.Item
                     name="class_id"
                     label="Class : "
-                    initialValue={currentRoom.class_id}
+                    initialValue={classId}
                     rules={[
                         {
                             required: true,
@@ -168,7 +193,7 @@ function ClassroomEdit(props) {
                 <Form.Item
                     name="students_id"
                     label="Students : "
-                    initialValue={currentRoom.students_id}
+                    initialValue={selectedStudents}
                     rules={[
                         {
                             required: true,
@@ -187,24 +212,13 @@ function ClassroomEdit(props) {
                         })}
                     </Select>
                 </Form.Item>
-                {/* <Form.Item
-                    name="subjects_teachers"
-                    label="Subjects-Teachers : "
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please Select Teachers',
-                        },
-                    ]}
-                > */}
-                    <Table
-                    style={{width: '70%'}}
-                        rowKey="id"
-                        pagination={false}
-                        columns={columns}
-                        dataSource={selectedClass ? selectedClass.subjects : []}
-                    />
-                {/* </Form.Item> */}
+                <Table
+                    style={{ width: '70%' }}
+                    rowKey="id"
+                    pagination={false}
+                    columns={columns}
+                    dataSource={selectedClass ? selectedClass.subjects : []}
+                />
                 <div style={{ height: '20px' }}></div>
                 <Button
                     type="primary"
@@ -218,7 +232,7 @@ function ClassroomEdit(props) {
                             .validateFields()
                             .then((values) => {
                                 // form.resetFields();
-                                onCreate(values);
+                                onUpdate(values);
                             })
                             .catch((info) => {
                                 console.log('Validate Failed:', info);
@@ -256,11 +270,11 @@ const mapDispatchToProps = dispatch => {
                 teacherActions.getTeachers()
             )
         },
-        addClassroom: (payload) => {
+        updateClassroom: (payload) => {
             dispatch(
-                teacherActions.addTeacher(payload)
+                classroomActions.updateClassroom(payload)
             )
-        },
+        }
     }
 }
 

@@ -23,6 +23,10 @@ const addClassroom = (payload) => {
     return axios.post('http://127.0.0.1:8000/api/classrooms/add', payload, config);
 }
 
+const updateClassroom = (payload) => {
+    return axios.post('http://127.0.0.1:8000/api/classrooms/update', payload, config);
+}
+
 function* getClassroomsSaga () {
     try {
         const response = yield call(getClasrooms);
@@ -69,6 +73,22 @@ function* addClassroomSaga ({payload}) {
     }
 }
 
+function* updateClassroomSaga ({payload}) {
+    try {
+        const response = yield call(updateClassroom, payload);
+        yield call(handleResponse, 'Updated');
+        yield put(actions.updateClassroomSuccess({
+            classroom: response.data.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleError, error);
+        yield put(actions.updateClassroomFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetClassrooms () {
     yield takeEvery(actionTypes.GET_CLASSROOMS, getClassroomsSaga);
 }
@@ -81,11 +101,16 @@ function* watchAddClassroom () {
     yield takeEvery(actionTypes.ADD_CLASSROOM, addClassroomSaga);
 }
 
+function* watchUpdateClassroom () {
+    yield takeEvery(actionTypes.UPDATE_CLASSROOM, updateClassroomSaga);
+}
+
 function* ClassroomsSaga() {
     yield all([
         fork(watchGetClassrooms),
         fork(watchDeleteClassroom),
         fork(watchAddClassroom),
+        fork(watchUpdateClassroom),
     ]);
 }
 

@@ -40,6 +40,21 @@ const classroomsReducer = (state = initialState, action) => {
         case actionTypes.ADD_CLASSROOM_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
+        case actionTypes.UPDATE_CLASSROOM:
+            return { ...state, loading: true };
+        case actionTypes.UPDATE_CLASSROOM_SUCCESS:
+            const updatedClassroom = action.payload.classroom;
+            console.log(updatedClassroom);
+            return {
+                ...state,
+                loading: false,
+                classrooms: state.classrooms.map(c => 
+                    c.id === updatedClassroom.id ? updatedClassroom : c 
+                )
+            };
+        case actionTypes.UPDATE_CLASSROOM_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
         default:
             return state;
 

@@ -43,3 +43,18 @@ export const addClassroomFailed = (payload) => ({
     type: actionTypes.ADD_CLASSROOM_FAILED,
     payload: payload
 })
+
+export const updateClassroom = (payload) => ({
+    type: actionTypes.UPDATE_CLASSROOM,
+    payload: payload
+})
+
+export const updateClassroomSuccess = (payload) => ({
+    type: actionTypes.UPDATE_CLASSROOM_SUCCESS,
+    payload: payload
+})
+
+export const updateClassroomFailed = (payload) => ({
+    type: actionTypes.UPDATE_CLASSROOM_FAILED,
+    payload: payload
+})
