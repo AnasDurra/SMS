@@ -78,7 +78,7 @@ function Admins(props) {
                 >
                     Add Admin
                 </Button>
-                <div style={{ height: '100px' }}></div>
+                <div style={{ height: '160px' }}></div>
             </div>
             : null)
     );

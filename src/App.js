@@ -1,6 +1,5 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
 import 'antd/dist/antd.less'; 
 import Layout from "./Components/Layout";
 import Classes from "./Pages/Classes/Classes";
@@ -23,6 +22,11 @@ import ClassroomEdit from "./Pages/Classrooms/ClassroomEdit";
 import Admins from "./Pages/Admins/Admins";
 import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
+
+import { connect } from "react-redux";
+import * as userAction from './redux/user/actions';
+
+
 
 function App() {
   return (
@@ -55,4 +59,20 @@ function App() {
   );
 }
 
-export default App;
+const mapStateToProps = state => {
+  return {
+    user: state.userReducer.user,
+  }
+}
+
+const mapDispatchToProps = dispatch => {
+  return {
+    // getStudents: () => {
+    //   dispatch(
+    //     actions.getStudents()
+    //   )
+    // },
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(App);

@@ -60,7 +60,7 @@ function StudentDetails(props) {
                         Delete Student
                     </Button>
                 </DeleteConfirm>
-                <div style={{ height: '50px' }}></div>
+                <div style={{ height: '90px' }}></div>
             </div> 
         : null)
     );

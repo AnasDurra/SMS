@@ -65,7 +65,7 @@ function Classes(props) {
         type="primary"
         onClick={() => setIsModalVisible(true)}
       >Add Class</Button>
-      <div style={{ height: '100px' }}></div>
+      <div style={{ height: '200px' }}></div>
 
       <NewClassModal 
         visible={isModalVisible}

@@ -59,11 +59,6 @@ function Subjects(props) {
                 pagination={{
                     defaultPageSize: 10,
                 }}
-                // onRow={(record, rowIndex) => {
-                //     return {
-                //         onClick: event => toDetails(record)
-                //     };
-                // }}
             />
             <div style={{ height: '60px' }}></div>
             <Button
@@ -71,7 +66,7 @@ function Subjects(props) {
                 type="primary"
                 onClick={() => setIsModalVisible(true)}
             >Add Subject</Button>
-            <div style={{ height: '100px' }}></div>
+            <div style={{ height: '150px' }}></div>
 
             <NewSubjectModal
                 visible={isModalVisible}

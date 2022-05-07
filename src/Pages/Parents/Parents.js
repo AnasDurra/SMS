@@ -51,7 +51,8 @@ function Parents (props) {
                           onClick: event => toDetails(record)
                         };
                       }} 
-                />   
+                />
+                <div style={{height: '130px'}}></div>  
             </div>
         : null)
     );

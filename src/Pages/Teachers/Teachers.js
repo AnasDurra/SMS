@@ -53,7 +53,7 @@ function Teachers(props) {
                 type="primary"
                 onClick={() => navigate('/teacher/create')}
             >Add Teacher</Button>
-            <div style={{ height: '100px' }}></div>
+            <div style={{ height: '160px' }}></div>
         </div>
     );
 }

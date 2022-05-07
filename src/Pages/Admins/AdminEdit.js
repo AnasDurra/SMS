@@ -1,4 +1,4 @@
-import { Button, Form, Input, PageHeader } from "antd";
+import { Button, Col, Form, Input, PageHeader, Row } from "antd";
 import React from "react";
 import { connect } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -19,91 +19,95 @@ function AdminEdit(props) {
 
     return (
         <div>
-            <PageHeader onBack={() => navigate('/admins')} title="Create Admin" />
-            <Form
-                form={form}
-                layout="vertical"
-                name="addAdmin"
-                requiredMark={false}
-                wrapperCol={{
-                    span: 14
-                }}
-            >
-                <Form.Item
-                    initialValue={currentAdmin.name}
-                    name="name"
-                    label="Name : "
-                    rules={[
-                        {
-                            required: true,
-                            message: 'The name is required',
-                        },
-                        {
-                            pattern: /^[a-zA-Z\s]+$/,
-                            message: 'Name can only include letters.',
-                        },
-                    ]}
-                >
-                    <Input />
-                </Form.Item>
-                <Form.Item
-                    initialValue={currentAdmin.address}
-                    name="address"
-                    label="Address : "
-                    rules={[
-                        {
-                            required: true,
-                            message: 'The Address is required.',
-                        },
-                        {
-                            pattern: /^[a-zA-Z0-9\s]+$/,
-                            message: 'Address can only include letters and digits.',
-                        },
-                    ]}
-                >
-                    <Input />
-                </Form.Item>
-                <Form.Item
-                    initialValue={currentAdmin.phone_num}
-                    name="phone_num"
-                    label="Phone Number : "
-                    rules={[
-                        {
-                            required: true,
-                            message: 'The Phone Number is Required',
-                        },
-                        {
-                            pattern: /^[0-9]+$/,
-                            message: 'Phone Number can only include numbers.',
-                        },
-                    ]}
-                >
-                    <Input />
-                </Form.Item>
-                <div style={{ height: '210px' }}></div>
-                <Button
-                    type="primary"
-                    style={{
-                        position: 'absolute',
-                        right: '170px',
-                        width: '110px'
-                    }}
-                    onClick={() => {
-                        form
-                            .validateFields()
-                            .then((values) => {
-                                // form.resetFields();
-                                onEdit(values);
-                            })
-                            .catch((info) => {
-                                console.log('Validate Failed:', info);
-                            });
-                    }}
-                >
-                    Submit
-                </Button>
-                <div style={{ height: '60px' }}></div>
-            </Form>
+            <PageHeader onBack={() => navigate('/admins')} title="Edit Admin" />
+            <Row>
+                <Col offset={5} span={19}>
+                    <Form
+                        form={form}
+                        layout="vertical"
+                        name="addAdmin"
+                        requiredMark={false}
+                        wrapperCol={{
+                            span: 14
+                        }}
+                    >
+                        <Form.Item
+                            initialValue={currentAdmin.name}
+                            name="name"
+                            label="Name : "
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'The name is required',
+                                },
+                                {
+                                    pattern: /^[a-zA-Z\s]+$/,
+                                    message: 'Name can only include letters.',
+                                },
+                            ]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item
+                            initialValue={currentAdmin.address}
+                            name="address"
+                            label="Address : "
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'The Address is required.',
+                                },
+                                {
+                                    pattern: /^[a-zA-Z0-9\s]+$/,
+                                    message: 'Address can only include letters and digits.',
+                                },
+                            ]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <Form.Item
+                            initialValue={currentAdmin.phone_num}
+                            name="phone_num"
+                            label="Phone Number : "
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'The Phone Number is Required',
+                                },
+                                {
+                                    pattern: /^[0-9]+$/,
+                                    message: 'Phone Number can only include numbers.',
+                                },
+                            ]}
+                        >
+                            <Input />
+                        </Form.Item>
+                        <div style={{ height: '210px' }}></div>
+                        <Button
+                            type="primary"
+                            style={{
+                                position: 'absolute',
+                                right: '170px',
+                                width: '110px'
+                            }}
+                            onClick={() => {
+                                form
+                                    .validateFields()
+                                    .then((values) => {
+                                        // form.resetFields();
+                                        onEdit(values);
+                                    })
+                                    .catch((info) => {
+                                        console.log('Validate Failed:', info);
+                                    });
+                            }}
+                        >
+                            Submit
+                        </Button>
+                        <div style={{ height: '50px' }}></div>
+                    </Form>
+                </Col>
+            </Row>
         </div>
     );
 }

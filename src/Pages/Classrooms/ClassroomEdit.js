@@ -1,4 +1,4 @@
-import { Button, Col, Divider, Form, Input, InputNumber, notification, Radio, Row, Select, Table, Typography } from "antd";
+import { Button, Col, Divider, Form, Input, InputNumber, notification, PageHeader, Radio, Row, Select, Table, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -149,138 +149,145 @@ function ClassroomEdit(props) {
     console.log(currentRoom.teacher_subject);
     return (
         (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?
-            <Form
-                form={form}
-                layout="vertical"
-                name="addClassroom"
-                requiredMark={false}
-                wrapperCol={{
-                    span: 20
-                }}
-            >
-                <Typography style={{ fontSize: '30px' }}>ClassRoom Data</Typography>
-                <Divider />
-                <Form.Item
-                    name="name"
-                    label="ClassRoom Name : "
-                    initialValue={currentRoom.name}
-                    rules={[
-                        {
-                            required: true,
-                            message: 'ClassRoom Name is required',
-                        },
-                        {
-                            pattern: /^[a-zA-Z\s]+$/,
-                            message: 'ClassRoom Name can only include letters.',
-                        },
-                    ]}
-                >
-                    <Input />
-                </Form.Item>
-                <Form.Item
-                    name="capacity"
-                    label="Capacity : "
-                    initialValue={currentRoom.capacity}
-                    rules={[
-                        {
-                            required: true,
-                            message: 'The Capacity is required.',
-                        },
-                        {
-                            pattern: /^[0-9]+$/,
-                            message: 'Capacity Must Be A Number.',
-                        },
-                    ]}
-                >
-                    <InputNumber onChange={() => checkAllowed(form.getFieldsValue())} />
-                </Form.Item>
-                <Form.Item
-                    name="class_id"
-                    label="Class : "
-                    initialValue={classId}
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please Select a Class',
-                        },
-                    ]}
-                >
-                    <Select
-                        onSelect={() => getValues(form.getFieldsValue())}
-                    >
-                        {classes.map(c => {
-                            return (
-                                <Option key={c.id} value={c.id}>{c.name}</Option>
-                            );
-                        })}
-                    </Select>
-                </Form.Item>
-                <Form.Item
-                    name="students_id"
-                    label="Students : "
-                    initialValue={selectedStudents}
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please Select Students',
-                        },
-                    ]}
-                >
-                    <Select
-                        disabled={classId === 0}
-                        mode="multiple"
-                        onSelect={() => checkAllowed(form.getFieldsValue())}
-                        onDeselect={() => checkAllowed(form.getFieldsValue())}
-                    >
-                        {classStudents.map(c => {
-                            return (
-                                <Option key={c.id} value={c.id}>{c.name}</Option>
-                            );
-                        })}
-                    </Select>
-                </Form.Item>
-                <Table
-                    style={{ width: '70%' }}
-                    rowKey="id"
-                    pagination={false}
-                    columns={columns}
-                    dataSource={selectedClass ? selectedClass.subjects : []}
-                />
-                <div style={{ height: '60px' }}></div>
-                <Button
-                    type="primary"
-                    style={{
-                        position: 'absolute',
-                        right: '300px',
-                        width: '110px'
-                    }}
-                    onClick={() => {
-                        form
-                            .validateFields()
-                            .then((values) => {
-                                // form.resetFields();
-                                onUpdate(values);
-                            })
-                            .catch((info) => {
-                                console.log('Validate Failed:', info);
-                            });
-                    }}
-                >Submit</Button>
-                <Button
-                    type="default"
-                    style={{
-                        position: 'absolute',
-                        right: '170px',
-                        width: '110px'
-                    }}
-                    onClick={() => {
-                        navigate(-1);
-                    }}
-                >
-                    Cancel
-                </Button>
-                <div style={{ height: '70px' }}></div>
-            </Form>
+            <div>
+                <PageHeader onBack={() => navigate(-1)} title="Edit Classroom" />
+                <Row>
+                    <Col offset={5} span={19} >
+                        <Form
+                            form={form}
+                            layout="vertical"
+                            name="addClassroom"
+                            requiredMark={false}
+                            wrapperCol={{
+                                span: 20
+                            }}
+                        >
+                            <Typography style={{ fontSize: '25px' }}>ClassRoom Data</Typography>
+                            <Divider />
+                            <Form.Item
+                                name="name"
+                                label="ClassRoom Name : "
+                                initialValue={currentRoom.name}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'ClassRoom Name is required',
+                                    },
+                                    {
+                                        pattern: /^[a-zA-Z\s]+$/,
+                                        message: 'ClassRoom Name can only include letters.',
+                                    },
+                                ]}
+                            >
+                                <Input />
+                            </Form.Item>
+                            <Form.Item
+                                name="capacity"
+                                label="Capacity : "
+                                initialValue={currentRoom.capacity}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'The Capacity is required.',
+                                    },
+                                    {
+                                        pattern: /^[0-9]+$/,
+                                        message: 'Capacity Must Be A Number.',
+                                    },
+                                ]}
+                            >
+                                <InputNumber onChange={() => checkAllowed(form.getFieldsValue())} />
+                            </Form.Item>
+                            <Form.Item
+                                name="class_id"
+                                label="Class : "
+                                initialValue={classId}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'Please Select a Class',
+                                    },
+                                ]}
+                            >
+                                <Select
+                                    onSelect={() => getValues(form.getFieldsValue())}
+                                >
+                                    {classes.map(c => {
+                                        return (
+                                            <Option key={c.id} value={c.id}>{c.name}</Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                            <Form.Item
+                                name="students_id"
+                                label="Students : "
+                                initialValue={selectedStudents}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: 'Please Select Students',
+                                    },
+                                ]}
+                            >
+                                <Select
+                                    disabled={classId === 0}
+                                    mode="multiple"
+                                    onSelect={() => checkAllowed(form.getFieldsValue())}
+                                    onDeselect={() => checkAllowed(form.getFieldsValue())}
+                                >
+                                    {classStudents.map(c => {
+                                        return (
+                                            <Option key={c.id} value={c.id}>{c.name}</Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                            <Table
+                                style={{ width: '70%' }}
+                                rowKey="id"
+                                pagination={false}
+                                columns={columns}
+                                dataSource={selectedClass ? selectedClass.subjects : []}
+                            />
+                            <div style={{ height: '60px' }}></div>
+                            <Button
+                                type="primary"
+                                style={{
+                                    position: 'absolute',
+                                    right: '300px',
+                                    width: '110px'
+                                }}
+                                onClick={() => {
+                                    form
+                                        .validateFields()
+                                        .then((values) => {
+                                            // form.resetFields();
+                                            onUpdate(values);
+                                        })
+                                        .catch((info) => {
+                                            console.log('Validate Failed:', info);
+                                        });
+                                }}
+                            >Submit</Button>
+                            <Button
+                                type="default"
+                                style={{
+                                    position: 'absolute',
+                                    right: '170px',
+                                    width: '110px'
+                                }}
+                                onClick={() => {
+                                    navigate(-1);
+                                }}
+                            >
+                                Cancel
+                            </Button>
+                            <div style={{ height: '70px' }}></div>
+                        </Form>
+                    </Col>
+                </Row>
+            </div>
             : null)
     );
 }
