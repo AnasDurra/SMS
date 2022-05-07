@@ -40,8 +40,8 @@ function ClassroomEdit(props) {
 
     useEffect(() => {
         setClassStudents(students.filter(
-            s => s.class.id === currentRoom.class_id 
-            && (!s.student.classroom_id || s.student.classroom_id === currentRoom.id) 
+            s => s.class.id === currentRoom.class_id
+                && (!s.student.classroom_id || s.student.classroom_id === currentRoom.id)
         ));
     }, [props.students])
 
@@ -61,19 +61,19 @@ function ClassroomEdit(props) {
     }
 
     const onUpdate = (values) => {
-        if(allowStudent) {
+        if (allowStudent) {
             notification.error({
                 placement: "bottomRight",
                 message: 'Too Much Students',
                 description: 'Classroom Can\'t Contain More Than ' + values.capacity + ' Students'
             })
         }
-        else if(toBeSent.length < selectedClass.subjects.length) {
+        else if (toBeSent.length < selectedClass.subjects.length) {
             notification.error({
                 placement: "bottomRight",
                 description: 'Please Select A Teacher For Each Subject'
             })
-        } 
+        }
         else {
             values.teachers_id = toBeSent;
             values.id = currentRoom.id;
@@ -119,7 +119,7 @@ function ClassroomEdit(props) {
                     return (
                         <Select
                             defaultValue={currentRoom.teacher_subject.find(t => {
-                                return (record.id == t.subject_id) 
+                                return (record.id == t.subject_id)
                             }).teacher_id}
                             style={{ width: "70%" }}
                             onSelect={(value) => selectedTeacher(value, record.id)}
@@ -138,7 +138,7 @@ function ClassroomEdit(props) {
 
     const checkAllowed = (values) => {
         console.log(values);
-        if(values.students_id.length > values.capacity) {
+        if (values.students_id.length > values.capacity) {
             setAllowStudent(true);
         }
         else {
@@ -246,12 +246,12 @@ function ClassroomEdit(props) {
                     columns={columns}
                     dataSource={selectedClass ? selectedClass.subjects : []}
                 />
-                <div style={{ height: '20px' }}></div>
+                <div style={{ height: '60px' }}></div>
                 <Button
                     type="primary"
                     style={{
                         position: 'absolute',
-                        right: '170px',
+                        right: '300px',
                         width: '110px'
                     }}
                     onClick={() => {
@@ -266,7 +266,20 @@ function ClassroomEdit(props) {
                             });
                     }}
                 >Submit</Button>
-                <div style={{ height: '60px' }}></div>
+                <Button
+                    type="default"
+                    style={{
+                        position: 'absolute',
+                        right: '170px',
+                        width: '110px'
+                    }}
+                    onClick={() => {
+                        navigate(-1);
+                    }}
+                >
+                    Cancel
+                </Button>
+                <div style={{ height: '70px' }}></div>
             </Form>
             : null)
     );

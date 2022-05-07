@@ -1,6 +1,6 @@
 import { React, useState } from 'react';
 import { Dropdown, Layout, Menu } from 'antd';
-import { BookOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { ArrowLeftOutlined, BookOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -60,8 +60,8 @@ export default function BasicLayout(props) {
                 <span>Admins</span>
               </span>
             }>
-            <Menu.Item key='2'>All Admins</Menu.Item>
-            <Menu.Item key='3'>Add Admin</Menu.Item>
+            <Menu.Item key='2' onClick={() => navigate('/admins')} >All Admins</Menu.Item>
+            <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
           </SubMenu>
 
           <Menu.Item

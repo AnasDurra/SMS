@@ -7,7 +7,7 @@ module.exports = {
       options: {
         lessLoaderOptions: {
           lessOptions: {
-            modifyVars: { '@primary-color': '#7595a8' },
+            modifyVars: { '@primary-color': '#7595a8' }, //7595a8
             javascriptEnabled: true,
           },
         },

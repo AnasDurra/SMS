@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-import { Button, Descriptions, Table, Typography, Statistic, Spin } from "antd";
+import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader } from "antd";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
@@ -24,7 +24,7 @@ function ClassroomsDetails(props) {
     const classRooms = props.classrooms;
 
     let currentClassroom = null;
-    if(classRooms) {
+    if (classRooms) {
         currentClassroom = classRooms.find(c => c.id === location.state.id);
     }
     let roomClass = null; //the actual class
@@ -56,7 +56,7 @@ function ClassroomsDetails(props) {
                 key: 'phoneNumber',
                 render: (teacher_id) => {
                     const teacher = teachers.find(t => t.id === teacher_id);
-                    return(
+                    return (
                         <Typography>
                             {teacher.name}
                         </Typography>
@@ -70,7 +70,11 @@ function ClassroomsDetails(props) {
     return (
         (currentClassroom && classes.length !== 0 && teachers.length !== 0 ?
             <div>
-                <Descriptions title="Classroom Info : " layout="vertical" bordered>
+                <PageHeader
+                    onBack={() => navigate(-1)}
+                    title="Classroom Details"
+                />
+                <Descriptions layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Classroom Name">{currentClassroom.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Class">{roomClass.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Capacity">
@@ -82,10 +86,10 @@ function ClassroomsDetails(props) {
                             columns={columns}
                             dataSource={currentClassroom.teacher_subject ?? []}
                             onRow={(record) => {
-                                return{
+                                return {
                                     onClick: event => console.log(record)
                                 }
-                            }} 
+                            }}
                         />
                     </Descriptions.Item>
                 </Descriptions>
@@ -117,7 +121,7 @@ function ClassroomsDetails(props) {
                 </DeleteConfirm>
                 <div style={{ height: '50px' }}></div>
             </div>
-            : <Spin size="large" style={{textAllign: 'center', height: '600px', paddingTop: '250px', paddingLeft: '600px'}} />)
+            : <Spin size="large" style={{ textAllign: 'center', height: '600px', paddingTop: '250px', paddingLeft: '600px' }} />)
     );
 }
 
