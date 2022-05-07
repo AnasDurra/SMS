@@ -29,7 +29,6 @@ function ClassroomCreate(props) {
     let selectedClass = classes.find(c => c.id === classId);
 
     const getValues = (values) => {
-        console.log(values);
         setClassId(values.class_id);
         setClassStudents(
             students.filter(
@@ -54,7 +53,6 @@ function ClassroomCreate(props) {
         }
         else {
             values.teachers_id = toBeSent;
-            console.log(values);
             props.addClassroom(values);
             navigate('/classrooms');
         }
@@ -67,7 +65,6 @@ function ClassroomCreate(props) {
             teacher_id: teacher_id,
             subject_id: subject_id,
         })
-        console.log(toBeSent);
     }
 
     let columns = [];
@@ -111,7 +108,6 @@ function ClassroomCreate(props) {
     }
 
     const checkAllowed = (values) => {
-        console.log(values);
         if (values.students_id.length > values.capacity) {
             setAllowStudent(true);
         }
@@ -165,12 +161,12 @@ function ClassroomCreate(props) {
                                         pattern: /^[0-9]+$/,
                                         message: 'Capacity Must Be A Number.',
                                     },
-                                    {
-                                        type: 'integer',
-                                        min: 1,
-                                        max: 100,
-                                        message: 'Please input a valid capacity.',
-                                    },
+                                    // {
+                                    //     type: 'number',
+                                    //     min: 1,
+                                    //     max: 100,
+                                    //     message: 'Please input a valid capacity.',
+                                    // },
                                 ]}
                             >
                                 <Input onChange={() => checkAllowed(form.getFieldsValue())} />

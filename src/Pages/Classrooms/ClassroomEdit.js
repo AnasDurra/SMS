@@ -51,7 +51,6 @@ function ClassroomEdit(props) {
     let selectedClass = classes.find(c => c.id === classId);
 
     const getValues = (values) => {
-        console.log(values);
         setClassId(values.class_id);
         setClassStudents(
             students.filter(
@@ -77,7 +76,6 @@ function ClassroomEdit(props) {
         else {
             values.teachers_id = toBeSent;
             values.id = currentRoom.id;
-            console.log(values);
             props.updateClassroom(values);
             navigate(-1);
         }
@@ -89,8 +87,6 @@ function ClassroomEdit(props) {
             teacher_id: teacher_id,
             subject_id: subject_id,
         })
-        // console.log(teacher_id, subjects_id);
-        console.log(toBeSent);
     }
 
     let columns = [];
@@ -137,7 +133,6 @@ function ClassroomEdit(props) {
     }
 
     const checkAllowed = (values) => {
-        console.log(values);
         if (values.students_id.length > values.capacity) {
             setAllowStudent(true);
         }
@@ -146,7 +141,6 @@ function ClassroomEdit(props) {
         }
     }
 
-    console.log(currentRoom.teacher_subject);
     return (
         (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?
             <div>

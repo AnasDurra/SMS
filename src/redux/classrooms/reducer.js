@@ -31,7 +31,6 @@ const classroomsReducer = (state = initialState, action) => {
             return { ...state, loading: true };
         case actionTypes.ADD_CLASSROOM_SUCCESS:
             const addedClassroom = action.payload.classroom;
-            console.log(addedClassroom);
             return {
                 ...state,
                 loading: false,
@@ -44,7 +43,6 @@ const classroomsReducer = (state = initialState, action) => {
             return { ...state, loading: true };
         case actionTypes.UPDATE_CLASSROOM_SUCCESS:
             const updatedClassroom = action.payload.classroom;
-            console.log(updatedClassroom);
             return {
                 ...state,
                 loading: false,

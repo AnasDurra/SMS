@@ -9,7 +9,6 @@ function AdminCreate(props) {
     const navigate = useNavigate();
 
     const onCreate = (values) => {
-        console.log(values);
         props.addAdmin(values);
         navigate('/admins')
     }

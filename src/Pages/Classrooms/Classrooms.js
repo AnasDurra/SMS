@@ -32,7 +32,6 @@ function Classrooms(props) {
   const classRooms = props.classrooms;
 
   const toDetails = (record) => {
-    console.log(record);
     navigate('/classrooms/' + record.id, { state: record });
   }
 
@@ -59,7 +58,7 @@ function Classrooms(props) {
         Add Classroom
       </Button>
 
-      <div style={{ height: '100px' }}></div>
+      <div style={{ height: '180px' }}></div>
     </div>
   );
 }

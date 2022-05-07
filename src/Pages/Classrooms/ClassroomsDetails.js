@@ -6,6 +6,7 @@ import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as teacherActions from './../../redux/teachers/actions';
+import Spinner from "../../Components/Spinner";
 
 function ClassroomsDetails(props) {
 
@@ -31,6 +32,8 @@ function ClassroomsDetails(props) {
     if (classes) {
         roomClass = classes.find(c => c.id === currentClassroom.class_id);
     }
+
+    console.log(currentClassroom);
 
     const handleDelete = (id) => {
         console.log(id);
@@ -66,6 +69,23 @@ function ClassroomsDetails(props) {
         ];
     }
 
+    let studentsColumn = [
+        {
+            title: 'Name',
+            dataIndex: ['student', 'name'],
+            key: 'studentName',
+            sorter: (a, b) => a.subject_name.length - b.subject_name.length,
+            sortDirections: ['ascend', 'descend', 'ascend']
+        },
+        {
+            title: 'Name',
+            dataIndex: ['student', 'phone_num'],
+            key: 'studentName',
+            sorter: (a, b) => a.subject_name.length - b.subject_name.length,
+            sortDirections: ['ascend', 'descend', 'ascend']
+        },
+    ]
+
 
     return (
         (currentClassroom && classes.length !== 0 && teachers.length !== 0 ?
@@ -88,6 +108,21 @@ function ClassroomsDetails(props) {
                             onRow={(record) => {
                                 return {
                                     onClick: event => console.log(record)
+                                }
+                            }}
+                        />
+                    </Descriptions.Item>
+                    <Descriptions.Item span={3} label="Students">
+                        <Table
+                            rowKey="user_id"
+                            columns={studentsColumn}
+                            dataSource={currentClassroom.students ?? []}
+                            onRow={(record) => {
+                                return {
+                                    onClick: event => {
+                                        console.log(record)
+                                        navigate('/students/' + record.user_id, {state: record.student})
+                                    }
                                 }
                             }}
                         />
@@ -121,7 +156,7 @@ function ClassroomsDetails(props) {
                 </DeleteConfirm>
                 <div style={{ height: '50px' }}></div>
             </div>
-            : <Spin size="large" style={{ textAllign: 'center', height: '600px', paddingTop: '250px', paddingLeft: '600px' }} />)
+            : <Spinner />)
     );
 }
 

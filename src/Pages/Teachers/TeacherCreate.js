@@ -45,8 +45,8 @@ function TeacherCreate(props) {
                             span: 20
                         }}
                     >
-                        {/* <Typography style={{ fontSize: '30px' }}>Teacher Data</Typography>
-                <Divider /> */}
+                        <Typography style={{ fontSize: '25px' }}>Teacher Data</Typography>
+                        <Divider />
                         <Form.Item
                             name="name"
                             label="Name : "
@@ -142,7 +142,7 @@ function TeacherCreate(props) {
                                     });
                             }}
                         >Submit</Button>
-                        <div style={{ height: '160px' }}></div>
+                        <div style={{ height: '80px' }}></div>
                     </Form>
                 </Col>
             </Row>

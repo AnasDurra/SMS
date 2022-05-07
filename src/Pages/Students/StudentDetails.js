@@ -1,14 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Descriptions, Button } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as studentActions from './../../redux/Students/actions';
 import DeleteConfirm from "../../Components/DeleteConfirm";
+import Spinner from '../../Components/Spinner';
 
 function StudentDetails(props) {
 
     const location = useLocation();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        props.getStudents();
+    }, [])
     
     let allStudents = [];
     if(props.students) {
@@ -62,7 +67,7 @@ function StudentDetails(props) {
                 </DeleteConfirm>
                 <div style={{ height: '90px' }}></div>
             </div> 
-        : null)
+        : <Spinner /> )
     );
 }
 
@@ -78,6 +83,11 @@ const mapDispatchToProps = dispatch => {
         deleteStudent: (paylaod) => {
             dispatch(
                 studentActions.deleteStudent(paylaod)
+            )
+        },
+        getStudents: () => {
+            dispatch(
+                studentActions.getStudents()
             )
         }
     }
