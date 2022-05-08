@@ -51,8 +51,10 @@ function ParentDetails (props) {
 
     const changeName = (name) => {
         const pattern = /^[a-zA-Z\s]+$/;
-        if(pattern.test(name)) {
-            // setChangedName(name);
+        if(name === currentParent.name) {
+            console.log(name);
+        }
+        else if(pattern.test(name)) {
             props.updateParent({
                 id: currentParent.id,
                 name: name,
@@ -66,8 +68,10 @@ function ParentDetails (props) {
 
     const changeAddress = (address) => {
         const pattern = /^[a-zA-Z\s]+$/;
-        if(pattern.test(address)) {
-            // setChangedAdress(address);
+        if(address === currentParent.address) {
+            console.log(address);
+        }
+        else if(pattern.test(address)) {
             props.updateParent({
                 id: currentParent.id,
                 address: address,
@@ -80,7 +84,10 @@ function ParentDetails (props) {
     }
     const changeNumber = (number) => {
         const pattern = /^[0-9]+$/;
-        if(pattern.test(number)) {
+        if(number === currentParent.phone_num) {
+            console.log(number);
+        }
+        else if(pattern.test(number)) {
             props.updateParent({
                 id: currentParent.id,
                 phone_num: number,

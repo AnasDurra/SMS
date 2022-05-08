@@ -1,4 +1,4 @@
-import { Button, Col, Form, Input, PageHeader, Row } from "antd";
+import { Button, Col, Form, Input, PageHeader, Row, Typography, Divider } from "antd";
 import React from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -16,7 +16,7 @@ function AdminCreate(props) {
     return (
         <div>
             <Row>
-            <PageHeader onBack={() => navigate('/admins')} title="Create Admin" />
+                <PageHeader onBack={() => navigate('/admins')} title="Add Admin" />
                 <Col offset={5} span={19}>
 
                     <Form
@@ -28,6 +28,8 @@ function AdminCreate(props) {
                             span: 14
                         }}
                     >
+                        <Typography style={{ fontSize: '25px' }}>Admin Data</Typography>
+                        <Divider />
                         <Form.Item
                             name="name"
                             label="Name : "
