@@ -22,6 +22,7 @@ import ClassroomEdit from "./Pages/Classrooms/ClassroomEdit";
 import Admins from "./Pages/Admins/Admins";
 import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
+import LogIn from "./Pages/LogIn/LogIn";
 
 import { connect } from "react-redux";
 import * as userAction from './redux/user/actions';
@@ -33,6 +34,8 @@ function App() {
     <Router>
       <Layout>
         <Routes>
+          <Route exact path="/login" element={<LogIn />} />
+          <Route exact path="/subjects" element={<Subjects />} />
           <Route exact path="/subjects" element={<Subjects />} />
           <Route exact path="/classes" element={<Classes />} />
           <Route exact path="/classes/:id" element={<ClassDetails />}/>
