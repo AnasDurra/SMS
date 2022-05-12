@@ -1,4 +1,4 @@
-import { Row, Col, Form, Input, Button, Checkbox, Typography, Image } from 'antd';
+import { Row, Col, Form, Input, Button, Typography, Image } from 'antd';
 import React from "react";
 
 function LogIn(props) {
