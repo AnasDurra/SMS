@@ -1,4 +1,4 @@
-import { Button, Divider, Form, Input, InputNumber, Select, Table, Typography, notification, Row, Col, PageHeader } from "antd";
+import { Button, Divider, Form, Input, InputNumber, Select, Table, Typography, notification, Row, Col, PageHeader, Result } from "antd";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -247,7 +247,7 @@ function ClassroomCreate(props) {
                     </Col>
                 </Row>
             </div>
-            : null)
+            : <Result style={{height: '600px'}} status="warning" title="There are some problems with this operation." />)
     );
 }
 

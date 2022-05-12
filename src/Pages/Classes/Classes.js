@@ -36,15 +36,13 @@ function Classes(props) {
   }
 
   const onCreate = (values) => {
-    props.addClass({name: values.name, subjects_id: []});
+    props.addClass({ name: values.name, subjects_id: [] });
     setIsModalVisible(false);
   }
 
   const classes = props.classes
   return (
     <div>
-      {/* <Typography style={{ fontSize: '40px' }}>All Classes</Typography>
-      <Divider /> */}
       <PageLabel name='All Classes' />
       <Table
         rowKey='id'
@@ -67,7 +65,7 @@ function Classes(props) {
       >Add Class</Button>
       <div style={{ height: '200px' }}></div>
 
-      <NewClassModal 
+      <NewClassModal
         visible={isModalVisible}
         onCreate={onCreate}
         onCancel={() => setIsModalVisible(false)}

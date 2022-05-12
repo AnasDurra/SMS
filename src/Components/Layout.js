@@ -40,7 +40,7 @@ export default function BasicLayout(props) {
         collapsible
         collapsed={collapse}
         width={256}
-        style={{ minHeight: '100vh', position: 'fixed' }}
+        style={{ position: 'fixed', overflow: 'auto', height: '100vh' }}
         onCollapse={() => setCollapse(!collapse)}>
         <div style={{ height: '64px', textAlign: 'center' }}> 
           <h2 style={{ padding: '20px' }}>SMS</h2> 
@@ -127,7 +127,7 @@ export default function BasicLayout(props) {
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>
           <Dropdown overlay={profile} placement="bottomRight" arrow>
-            <Avatar style={{ position: 'absolute', right: '10px', top: '15px' }} size={32} icon={<UserOutlined />} />
+            <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
         </Header>
         <Content style={contentStyle}>
