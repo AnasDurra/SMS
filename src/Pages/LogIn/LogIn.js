@@ -1,6 +1,5 @@
 import { Row, Col, Form, Input, Button, Checkbox, Typography, Image } from 'antd';
 import React from "react";
-import 'antd/dist/antd.css';
 
 function LogIn(props) {
     const [form] = Form.useForm();
@@ -31,7 +30,8 @@ function LogIn(props) {
                             offset: 5
                         }}
                     >
-                        <Typography style={{ fontSize: '28px', textAlign:'center', fontWeight: 'bold', color: '#7595a8'}}>Log in</Typography>
+                        <Typography 
+                        style={{ fontSize: '28px', textAlign:'center', fontWeight: 'bold', color: '#7595a8'}}>Log in</Typography>
                         <br />
                         <Form.Item
                             name="username"
@@ -61,7 +61,6 @@ function LogIn(props) {
                                 type="primary"
                                 htmlType="submit"
                                 block
-                                style={{background: '#7595a8', borderColor: '#7595a8'}}
                             >
                                 Log in
                             </Button>
