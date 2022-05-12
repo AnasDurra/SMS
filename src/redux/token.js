@@ -1,1 +1,1 @@
-export const token = 'Bearer 1|QZ6w9FJ8TIAggK446wWrtFACnkaQbQeJMfRxkyjx';
+export const token = 'Bearer 1|Po9Relz6JJPbqAq2K2XKlS9wHacRLvB5V9n4k3ME';

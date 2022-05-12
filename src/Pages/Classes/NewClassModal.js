@@ -34,7 +34,7 @@ export default function NewClassModal({ visible, onCreate, onCancel }) {
                     rules={[
                         {
                             required: true,
-                            message: 'Please input the title of collection!',
+                            message: 'Please input the class name',
                         },
                         {
                             pattern: /^[a-zA-Z\s]+$/,

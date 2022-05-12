@@ -1,0 +1,7 @@
+export const GET_EVENTS = 'GET_EVENTS';
+export const GET_EVENTS_SUCCESS = 'GET_EVENTS_SUCCESS';
+export const GET_EVENTS_FAILED = 'GET_EVENTS_FAILED';
+
+export const ADD_EVENT = 'ADD_EVENT';
+export const ADD_EVENT_SUCCESS = 'ADD_EVENT_SUCCESS';
+export const ADD_EVENT_FAILED = 'ADD_EVENT_FAILED'; 

@@ -25,8 +25,7 @@ import AdminEdit from "./Pages/Admins/AdminEdit";
 
 import { connect } from "react-redux";
 import * as userAction from './redux/user/actions';
-
-
+import Cale from "./Pages/Events/Calendar";
 
 function App() {
   return (
@@ -53,6 +52,7 @@ function App() {
           <Route exact path="/admins" element={<Admins />} />
           <Route exact path="/admin/create" element={<AdminCreate />} />
           <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
+          <Route exact path="/" element={<Cale />} />
         </Routes>
       </Layout>
     </Router>
