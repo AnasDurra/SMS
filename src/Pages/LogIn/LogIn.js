@@ -1,20 +1,32 @@
-import { Row, Col, Form, Input, Button, Typography, Image } from 'antd';
+import { Row, Col, Form, Input, Button, Typography, Image, notification } from 'antd';
 import React from "react";
+import { connect } from "react-redux";
+import { useNavigate } from 'react-router-dom';
+import * as userActions from '../../redux/user/actions';
 
 function LogIn(props) {
     const [form] = Form.useForm();
+    const navigate = useNavigate();
 
     const onFinish = (values) => {
-        console.log('Success:', values);
+        props.logIn(values);
+        document.addEventListener('logged', function (event) {
+            console.log(event);
+            const user = event.detail; 
+            if(user.data.role === 0 || user.data.role === 1) {
+                navigate('/students');
+            }
+        })
+
     };
-    
+
     const onFinishFailed = (errorInfo) => {
         console.log('Failed:', errorInfo);
     };
 
     return (
         <div>
-            <div style={{ height: '210px' }}></div>
+            <div style={{ height: '180px' }}></div>
             <Row>
                 <Col offset={3} span={9}>
                     <Form
@@ -30,8 +42,8 @@ function LogIn(props) {
                             offset: 5
                         }}
                     >
-                        <Typography 
-                        style={{ fontSize: '28px', textAlign:'center', fontWeight: 'bold', color: '#7595a8'}}>Log in</Typography>
+                        <Typography
+                            style={{ fontSize: '28px', textAlign: 'center', fontWeight: 'bold', color: '#7595a8' }}>Log in</Typography>
                         <br />
                         <Form.Item
                             name="username"
@@ -42,7 +54,7 @@ function LogIn(props) {
                                 }
                             ]}
                         >
-                            <Input placeholder='User Name'/>
+                            <Input placeholder='User Name' />
                         </Form.Item>
                         <Form.Item
                             name="password"
@@ -53,7 +65,7 @@ function LogIn(props) {
                                 }
                             ]}
                         >
-                            <Input.Password placeholder='Password'/>
+                            <Input.Password placeholder='Password' />
                         </Form.Item>
                         <br />
                         <Form.Item wrapperCol={{ offset: 5, span: 14 }}>
@@ -68,14 +80,32 @@ function LogIn(props) {
                     </Form>
                 </Col>
                 <Col span={12}>
-                    <Image 
-                        src= "./id1.png"  
+                    <Image
+                        src="./id1.png"
                         preview={false}
                         width={300}>
                     </Image>
                 </Col>
             </Row>
+            <div style={{ height: '190px' }}></div>
         </div>
     );
 };
-export default LogIn;
+
+const mapStateToProps = state => {
+    return {
+        user: state.userReducer.user,
+    }
+}
+
+const mapDispatchToProps = dispatch => {
+    return {
+        logIn: (payload) => {
+            dispatch(
+                userActions.logInUser(payload)
+            )
+        },
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(LogIn);

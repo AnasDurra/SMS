@@ -19,8 +19,10 @@ function* logInUserSaga({payload}) {
     try {
         const response = yield call(logIn, payload);
         yield call(handleResponse, 'Logged In');
+        const event = new CustomEvent('logged', {'detail': response.data});
+        document.dispatchEvent(event);
         yield put(actions.logInUserSuccess({
-            user: response.data.data,
+            user: response.data,
         }));
     }
     catch(error) {

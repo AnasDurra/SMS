@@ -19,18 +19,22 @@ const eventsReducer = (state = initialState, action) => {
             return { ...state, loading: true };
         case actionTypes.ADD_EVENT_SUCCESS:
             const newEvent = action.payload.event;
+            let updated =  state.events.map(
+                e => e.id === newEvent.id ? newEvent
+                    : e
+            );
+            let found = state.events.find(
+                e => e.id === newEvent.id
+            );
+            if(!found) {
+                updated = updated.concat(newEvent);
+            }
             console.log(newEvent);
+            console.log(updated);
             return {
                 ...state,
                 loading: false,
-                events: state.events.map(
-                    e => {
-                        if(e.date == newEvent.date){
-                            e.data.concat(newEvent.content)
-                        }
-                        return e;
-                    }
-                )
+                events: updated
             };
         case actionTypes.ADD_EVENT_FAILED:
             return { ...state, loading: false, error: action.payload.error };

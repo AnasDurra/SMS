@@ -1,6 +1,6 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import 'antd/dist/antd.less'; 
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import 'antd/dist/antd.less';
 import Layout from "./Components/Layout";
 import Classes from "./Pages/Classes/Classes";
 import ClassDetails from "./Pages/Classes/ClassDetails";
@@ -28,34 +28,50 @@ import { connect } from "react-redux";
 import * as userAction from './redux/user/actions';
 import Cale from "./Pages/Events/Calendar";
 
-function App() {
+const ProtectedRoute = ({
+  isAllowed,
+  redirectPath = '/login',
+  children,
+}) => {
+  if (!isAllowed) {
+    return <Navigate to={redirectPath} replace />;
+  }
+
+  return children ? children : <Outlet />;
+};
+
+
+function App(props) {
+  const user = props.user;
   return (
     <Router>
       <Layout>
         <Routes>
           <Route exact path="/login" element={<LogIn />} />
-          <Route exact path="/subjects" element={<Subjects />} />
-          <Route exact path="/subjects" element={<Subjects />} />
-          <Route exact path="/classes" element={<Classes />} />
-          <Route exact path="/classes/:id" element={<ClassDetails />}/>
-          <Route exact path="/students" element={<Students />}/>
-          <Route exact path="/students/:id" element={<StudentDetails />}/>
-          <Route exact path="/student/:id/edit" element={<StudentEdit />} />
-          <Route exact path="/student/create" element={<StudentCreate />} />
-          <Route exact path="/parents" element={<Parents />} />
-          <Route exact path="/parents/:id" element={<ParentDetails />} />
-          <Route exact path="/teachers" element={<Teachers />} />
-          <Route exact path="/teachers/:id" element={<TeacherDetails />}/>
-          <Route exact path="/teacher/create" element={<TeacherCreate />} />
-          <Route exact path="/teacher/:id/edit" element={<TeacherEdit />} />
-          <Route exact path="/classrooms" element={<Classrooms />} />
-          <Route exact path="/classrooms/:id" element={<ClassroomsDetails />} />
-          <Route exact path="/classroom/create" element={<ClassroomCreate />} /> 
-          <Route exact path="/classroom/:id/edit" element={<ClassroomEdit />} />
-          <Route exact path="/admins" element={<Admins />} />
-          <Route exact path="/admin/create" element={<AdminCreate />} />
-          <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
-          <Route exact path="/" element={<Cale />} />
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)}/>} >
+            <Route exact path="/subjects" element={<Subjects />} />
+            <Route exact path="/subjects" element={<Subjects />} />
+            <Route exact path="/classes" element={<Classes />} />
+            <Route exact path="/classes/:id" element={<ClassDetails />} />
+            <Route exact path="/students" element={<Students />} />
+            <Route exact path="/students/:id" element={<StudentDetails />} />
+            <Route exact path="/student/:id/edit" element={<StudentEdit />} />
+            <Route exact path="/student/create" element={<StudentCreate />} />
+            <Route exact path="/parents" element={<Parents />} />
+            <Route exact path="/parents/:id" element={<ParentDetails />} />
+            <Route exact path="/teachers" element={<Teachers />} />
+            <Route exact path="/teachers/:id" element={<TeacherDetails />} />
+            <Route exact path="/teacher/create" element={<TeacherCreate />} />
+            <Route exact path="/teacher/:id/edit" element={<TeacherEdit />} />
+            <Route exact path="/classrooms" element={<Classrooms />} />
+            <Route exact path="/classrooms/:id" element={<ClassroomsDetails />} />
+            <Route exact path="/classroom/create" element={<ClassroomCreate />} />
+            <Route exact path="/classroom/:id/edit" element={<ClassroomEdit />} />
+            <Route exact path="/admins" element={<Admins />} />
+            <Route exact path="/admin/create" element={<AdminCreate />} />
+            <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
+            <Route exact path="/events" element={<Cale />} />
+          </Route>
         </Routes>
       </Layout>
     </Router>
@@ -68,14 +84,4 @@ const mapStateToProps = state => {
   }
 }
 
-const mapDispatchToProps = dispatch => {
-  return {
-    // getStudents: () => {
-    //   dispatch(
-    //     actions.getStudents()
-    //   )
-    // },
-  }
-}
-
-export default connect(mapStateToProps, mapDispatchToProps)(App);
+export default connect(mapStateToProps)(App);

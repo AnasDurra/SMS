@@ -1,9 +1,10 @@
 import { React, useState } from 'react';
 import { Dropdown, Layout, Menu } from 'antd';
-import { ArrowLeftOutlined, BookOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { connect } from "react-redux";
 
 const { Header, Sider, Content } = Layout;
 
@@ -17,9 +18,11 @@ const profile = (
 );
 
 
-export default function BasicLayout(props) {
+function BasicLayout(props) {
   const [collapse, setCollapse] = useState(false);
   const navigate = useNavigate();
+
+  const user = props.user;
 
   let contentStyle = {};
   if (!collapse) {
@@ -33,7 +36,7 @@ export default function BasicLayout(props) {
     }
   }
 
-  return (
+  const adminLayout = (
     <Layout>
       <Sider
         theme='light'
@@ -42,8 +45,8 @@ export default function BasicLayout(props) {
         width={256}
         style={{ position: 'fixed', overflow: 'auto', height: '100vh' }}
         onCollapse={() => setCollapse(!collapse)}>
-        <div style={{ height: '64px', textAlign: 'center' }}> 
-          <h2 style={{ padding: '20px' }}>SMS</h2> 
+        <div style={{ height: '64px', textAlign: 'center' }}>
+          <h2 style={{ padding: '20px' }}>SMS</h2>
         </div>
         <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
 
@@ -69,9 +72,9 @@ export default function BasicLayout(props) {
             onClick={() => navigate('/subjects')}
           >
             <span>
-                <BookOutlined />
-                <span>Subjects</span>
-              </span> 
+              <BookOutlined />
+              <span>Subjects</span>
+            </span>
           </Menu.Item>
 
           <SubMenu
@@ -121,6 +124,13 @@ export default function BasicLayout(props) {
             <Menu.Item key='14' onClick={() => navigate('/classroom/create')}>Add Classroom</Menu.Item>
           </SubMenu>
 
+          <Menu.Item key='15' onClick={() => navigate('/events')}>
+            <CalendarOutlined />
+            <span>Events</span>
+          </Menu.Item>
+
+          
+
         </Menu>
 
       </Sider>
@@ -138,4 +148,97 @@ export default function BasicLayout(props) {
       </Layout>
     </Layout>
   );
+
+  const teacherLayout = (
+    <Layout>
+      <Layout>
+        <Header style={{ background: '#7595a8', padding: 0 }}>
+          <Dropdown overlay={profile} placement="bottomRight" arrow>
+            <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
+          </Dropdown>
+        </Header>
+        <Content style={contentStyle}>
+          <div style={{ padding: 24 }}>{props.children}</div>
+          {/* {props.children} */}
+        </Content>
+        {/* <Footer style={{ textAlign: 'center' }}>footer</Footer> */}
+      </Layout>
+    </Layout>
+  );
+
+  const parentLayout = (
+    <Layout>
+      <Layout>
+        <Header style={{ background: '#7595a8', padding: 0 }}>
+          <Dropdown overlay={profile} placement="bottomRight" arrow>
+            <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
+          </Dropdown>
+        </Header>
+        <Content style={contentStyle}>
+          <div style={{ padding: 24 }}>{props.children}</div>
+          {/* {props.children} */}
+        </Content>
+        {/* <Footer style={{ textAlign: 'center' }}>footer</Footer> */}
+      </Layout>
+    </Layout>
+  );
+
+  const studentLayout = (
+    <Layout>
+      <Layout>
+        <Header style={{ background: '#7595a8', padding: 0 }}>
+          <Dropdown overlay={profile} placement="bottomRight" arrow>
+            <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
+          </Dropdown>
+        </Header>
+        <Content style={contentStyle}>
+          <div style={{ padding: 24 }}>{props.children}</div>
+          {/* {props.children} */}
+        </Content>
+        {/* <Footer style={{ textAlign: 'center' }}>footer</Footer> */}
+      </Layout>
+    </Layout>
+  );
+
+  if (!user) {
+    return (
+      <Layout>
+      <Layout>
+        <Content style={contentStyle}>
+          <div style={{ padding: 24 }}>{props.children}</div>
+        </Content>
+      </Layout>
+    </Layout>
+    );
+  }
+  else if (!!user && (user.data.role === 0 || user.data.role === 1)) {
+    return (
+      adminLayout
+    );
+  }
+  else if (!!user && user.data.role === 2) {
+    return (
+      teacherLayout
+    );
+  }
+
+  else if (!!user && user.data.role === 3) {
+    return (
+      parentLayout
+    );
+  }
+
+  else if (!!user && user.data.role === 4) {
+    return (
+      studentLayout
+    );
+  }
 }
+
+const mapStateToProps = state => {
+  return {
+    user: state.userReducer.user,
+  }
+}
+
+export default connect(mapStateToProps)(BasicLayout);
