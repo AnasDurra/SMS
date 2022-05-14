@@ -23,6 +23,7 @@ import Admins from "./Pages/Admins/Admins";
 import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
 import LogIn from "./Pages/LogIn/LogIn";
+import TeacherSubjects from "./Pages/TeacherPanel/TeacherSubjects";
 
 import { connect } from "react-redux";
 import * as userAction from './redux/user/actions';
@@ -39,7 +40,6 @@ const ProtectedRoute = ({
 
   return children ? children : <Outlet />;
 };
-
 
 function App(props) {
   const user = props.user;
@@ -71,6 +71,10 @@ function App(props) {
             <Route exact path="/admin/create" element={<AdminCreate />} />
             <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
             <Route exact path="/events" element={<Cale />} />
+          </Route>
+
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
+            <Route exact path="/teacher/:id/subjects" element={<TeacherSubjects />} />
           </Route>
         </Routes>
       </Layout>
