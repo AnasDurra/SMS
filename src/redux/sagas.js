@@ -8,6 +8,7 @@ import StudentsSaga from './Students/saga';
 import SubjectsSaga from './subjects/saga';
 import TeachersSaga from './teachers/saga';
 import UserSaga from './user/saga';
+import TeacherSubjectsSaga from './teacherPanel/saga';
 
 export default function* rootSaga() {
     yield all([
@@ -20,5 +21,6 @@ export default function* rootSaga() {
         AdminsSaga(),
         UserSaga(),
         EventsSaga(),
+        TeacherSubjectsSaga(),
     ]);
 }
