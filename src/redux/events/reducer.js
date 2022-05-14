@@ -29,8 +29,6 @@ const eventsReducer = (state = initialState, action) => {
             if(!found) {
                 updated = updated.concat(newEvent);
             }
-            console.log(newEvent);
-            console.log(updated);
             return {
                 ...state,
                 loading: false,

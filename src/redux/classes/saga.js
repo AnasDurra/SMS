@@ -1,39 +1,31 @@
 import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
-
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
-
+import AxiosInstance from "../axiosInstance";
 
 const getClasses = () => {
-    return axios.get('http://127.0.0.1:8000/api/classes/all', config);
+    return AxiosInstance().get('classes/all');
 }
 
 const deleteClass = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/classes/delete', payload, config)
+    return AxiosInstance().post('classes/delete', payload);
 }
 
 const addClass = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/classes/add', payload, config);
+    return AxiosInstance().post('classes/add', payload);
 }
 
 const updateClassName = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/classes/update', payload, config);
+    return AxiosInstance().post('classes/update', payload);
 }
 
 const addSubjectsToClass = (payload)  => {
-    return axios.post('http://127.0.0.1:8000/api/classes/subjects/add', payload, config);
+    return AxiosInstance().post('classes/subjects/add', payload);
 }
 
 const deleteClassSubject = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/classes/subjects/delete', payload, config);
+    return AxiosInstance().post('classes/subjects/delete', payload);
 }
 
 function* getClassesSaga () {

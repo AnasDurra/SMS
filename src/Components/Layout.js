@@ -5,22 +5,27 @@ import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { connect } from "react-redux";
-
-const { Header, Sider, Content } = Layout;
-
-const SubMenu = Menu.SubMenu;
-
-const profile = (
-  <Menu>
-    <Menu.Item key='profile1'>Profile</Menu.Item>
-    <Menu.Item key='profile2'>Log Out</Menu.Item>
-  </Menu>
-);
+import * as userActions from '../redux/user/actions';
 
 
 function BasicLayout(props) {
   const [collapse, setCollapse] = useState(false);
   const navigate = useNavigate();
+  const { Header, Sider, Content } = Layout;
+
+  const SubMenu = Menu.SubMenu;
+
+  const logOut = () => {
+    props.userLogOut();
+    navigate('/login');
+  }
+
+  const profile = (
+    <Menu>
+      <Menu.Item key='profile1'>Profile</Menu.Item>
+      <Menu.Item key='profile2' onClick={logOut} >Log Out</Menu.Item>
+    </Menu>
+  );
 
   const user = props.user;
 
@@ -129,7 +134,7 @@ function BasicLayout(props) {
             <span>Events</span>
           </Menu.Item>
 
-          
+
 
         </Menu>
 
@@ -203,12 +208,12 @@ function BasicLayout(props) {
   if (!user) {
     return (
       <Layout>
-      <Layout>
-        <Content style={contentStyle}>
-          <div style={{ padding: 24 }}>{props.children}</div>
-        </Content>
+        <Layout>
+          <Content style={contentStyle}>
+            <div style={{ padding: 24 }}>{props.children}</div>
+          </Content>
+        </Layout>
       </Layout>
-    </Layout>
     );
   }
   else if (!!user && (user.data.role === 0 || user.data.role === 1)) {
@@ -241,4 +246,14 @@ const mapStateToProps = state => {
   }
 }
 
-export default connect(mapStateToProps)(BasicLayout);
+const mapDispatchToProps = dispatch => {
+  return {
+    userLogOut: () => {
+      dispatch(
+        userActions.logOutUser()
+      )
+    },
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(BasicLayout);

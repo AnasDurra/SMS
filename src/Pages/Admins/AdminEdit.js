@@ -82,7 +82,7 @@ function AdminEdit(props) {
                         >
                             <Input />
                         </Form.Item>
-                        <div style={{ height: '210px' }}></div>
+                        <div style={{ height: '40px' }}></div>
                         <Button
                             type="primary"
                             style={{
@@ -104,7 +104,7 @@ function AdminEdit(props) {
                         >
                             Submit
                         </Button>
-                        <div style={{ height: '50px' }}></div>
+                        <div style={{ height: '230px' }}></div>
                     </Form>
                 </Col>
             </Row>

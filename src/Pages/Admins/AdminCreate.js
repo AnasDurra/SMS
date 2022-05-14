@@ -78,7 +78,7 @@ function AdminCreate(props) {
                         >
                             <Input />
                         </Form.Item>
-                        <div style={{ height: '50px' }}></div>
+                        <div style={{ height: '30px' }}></div>
                         <Button
                             type="primary"
                             style={{

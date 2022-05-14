@@ -8,16 +8,24 @@ const initialState = {
 }
 
 const userReducer = (state = initialState, action) => {
-    switch(action.type) {
+    switch (action.type) {
         case actionTypes.USER_LOG_IN:
-            return {...state, loading: true};
+            return { ...state, loading: true };
         case actionTypes.USER_LOG_IN_SUCCESS:
             localStorage.setItem('user', JSON.stringify(action.payload.user));
-            return {...state, loading: false, user: action.payload.user};
+            return { ...state, loading: false, user: action.payload.user };
         case actionTypes.USER_LOG_IN_FAILED:
-            return {...state, loading: false, error: action.payload.error};
+            return { ...state, loading: false, error: action.payload.error };
 
-        
+        case actionTypes.USER_LOG_OUT:
+            return { ...state, loading: true };
+        case actionTypes.USER_LOG_OUT_SUCCESS:
+            localStorage.removeItem('user');
+            return { ...state, loading: false, user: null };
+        case actionTypes.USER_LOG_OUT_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+
         default:
             return state;
     }

@@ -1,18 +1,17 @@
 import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-// import * as token from './../token';
-
-// let config = {
-//     headers: {
-//         Authorization: token.token
-//     }
-// }
+import AxiosInstance from "../axiosInstance";
 
 const logIn = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/login', payload);
+    // return axios.post('http://127.0.0.1:8000/api/login', payload);
+    return AxiosInstance().post('login', payload);
+}
+
+const logOut = (payload) => {
+    // return axios.post('http://127.0.0.1:8000/api/logout', payload, config);
+    return AxiosInstance().post('logout', payload);
 }
 
 function* logInUserSaga({payload}) {
@@ -33,14 +32,35 @@ function* logInUserSaga({payload}) {
     }
 }
 
+function* logOutUserSaga({payload}) {
+    try {
+        const response = yield call(logOut, payload);
+        yield call(handleResponse, 'Logged Out');
+        yield put(actions.logOutUserSuccess({
+            user: response.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleResponse, error);
+        yield put(actions.logOutUserFailed({
+            error: error
+        }));
+    }
+}
+
 
 function* watchLogInUser () {
     yield takeEvery(actionTypes.USER_LOG_IN, logInUserSaga);
 }
 
+function* watchLogOutUser () {
+    yield takeEvery(actionTypes.USER_LOG_OUT, logOutUserSaga);
+}
+
 function* UserSaga() {
     yield all([
         fork(watchLogInUser),
+        fork(watchLogOutUser),
     ]);
 }
 

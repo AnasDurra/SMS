@@ -14,3 +14,18 @@ export const logInUserFailed = (payload) => ({
     type: actionTypes.USER_LOG_IN_FAILED,
     payload: payload
 })
+
+export const logOutUser = (payload) => ({
+    type: actionTypes.USER_LOG_OUT,
+    payload: payload
+})
+
+export const logOutUserSuccess = (payload) => ({
+    type: actionTypes.USER_LOG_OUT_SUCCESS,
+    payload: payload
+})
+
+export const logOutUserFailed = (payload) => ({
+    type: actionTypes.USER_LOG_OUT_FAILED,
+    payload: payload
+})

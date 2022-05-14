@@ -1,47 +1,41 @@
 import { all, fork, takeEvery, call, put } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
+import AxiosInstance from "../axiosInstance";
 
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
 
 const getStudents = () => {
-    return axios.get('http://127.0.0.1:8000/api/students/all', config);
+    return AxiosInstance().get('students/all');
 }
 
 const addStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/add', payload, config);
+    return AxiosInstance().post('students/add', payload);
 }
 
 const deleteStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/delete', payload, config);
+    return AxiosInstance().post('students/delete', payload);
 }
 
 const editStudent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/students/update', payload, config);
+    return AxiosInstance().post('students/update', payload);
 }
 
-function* getStudentsSaga () {
+function* getStudentsSaga() {
     try {
         const response = yield call(getStudents);
         yield put(actions.getStudentsSuccess({
             students: response.data,
         }));
     }
-    catch(error) {
+    catch (error) {
         yield put(actions.getStudentsFailed({
             error: error
         }));
     }
 }
 
-function* addStudentSaga ({payload}) {
+function* addStudentSaga({ payload }) {
     try {
         const response = yield call(addStudent, payload);
         const event = new Event('valid');
@@ -51,7 +45,7 @@ function* addStudentSaga ({payload}) {
             student: response.data
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.addStudentFailed({
             error: error
@@ -59,7 +53,7 @@ function* addStudentSaga ({payload}) {
     }
 }
 
-function* deleteStudentSaga ({payload}) {
+function* deleteStudentSaga({ payload }) {
     try {
         const response = yield call(deleteStudent, payload);
         yield call(handleResponse, 'Deleted')
@@ -67,7 +61,7 @@ function* deleteStudentSaga ({payload}) {
             student: response.data
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.deleteStudentFailed({
             error: error
@@ -75,7 +69,7 @@ function* deleteStudentSaga ({payload}) {
     }
 }
 
-function* editStudentSaga ({payload}) {
+function* editStudentSaga({ payload }) {
     try {
         const response = yield call(editStudent, payload);
         yield call(handleResponse, 'Updated');
@@ -83,7 +77,7 @@ function* editStudentSaga ({payload}) {
             student: response.data
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.editStudentFailed({
             error: error
@@ -92,19 +86,19 @@ function* editStudentSaga ({payload}) {
 }
 
 
-function* watchGetStudents () {
+function* watchGetStudents() {
     yield takeEvery(actionTypes.GET_STUDENTS, getStudentsSaga);
 }
 
-function* watchAddStudentSaga () {
+function* watchAddStudentSaga() {
     yield takeEvery(actionTypes.ADD_STUDENT, addStudentSaga);
 }
 
-function* watchDeleteStudentSaga () {
+function* watchDeleteStudentSaga() {
     yield takeEvery(actionTypes.DELETE_STUDENT, deleteStudentSaga);
 }
 
-function* watchEditStudentSaga () {
+function* watchEditStudentSaga() {
     yield takeEvery(actionTypes.EDIT_STUDENT, editStudentSaga);
 }
 

@@ -1,30 +1,33 @@
 import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
+import AxiosInstance from "../axiosInstance";
 
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
+// let config = {
+//     headers: {
+//         Authorization: token.token
+//     }
+// }
 
 const getTeachers = () => {
-    return axios.get('http://127.0.0.1:8000/api/teachers/all', config);
+    // return axios.get('http://127.0.0.1:8000/api/teachers/all', config);
+    return AxiosInstance().get('teachers/all');
 }
 
 const addTeacher = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/teachers/add', payload, config);
+    // return axios.post('http://127.0.0.1:8000/api/teachers/add', payload, config);
+    return AxiosInstance().post('teachers/add', payload);
 }
 
 const deleteTeacher = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/teachers/delete', payload, config);
+    // return axios.post('http://127.0.0.1:8000/api/teachers/delete', payload, config);
+    return AxiosInstance().post('teachers/delete', payload);
 }
 
 const updateTeacher = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/teachers/update', payload, config);
+    // return axios.post('http://127.0.0.1:8000/api/teachers/update', payload, config);
+    return AxiosInstance().post('teachers/update', payload);
 }
 
 function* getTeachersSaga() {

@@ -1,22 +1,15 @@
 import { all, fork, takeEvery, call, put, takeLatest } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
-
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
+import AxiosInstance from "../axiosInstance";
 
 const getEvents = () => {
-    return axios.get('http://127.0.0.1:8000/api/events/all', config);
+    return AxiosInstance().get('events/all');
 }
 
 const addEvent = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/events/add',payload ,config);
+    return AxiosInstance().post('events/add', payload);
 }
 
 function* getEventsSaga() {

@@ -1,7 +1,7 @@
 import * as actionTypes from './constants';
 
 export const getStudents = () => ({
-    type: actionTypes.GET_STUDENTS
+    type: actionTypes.GET_STUDENTS,
 })
 
 export const getStudentsSuccess = (payload) => ({

@@ -1,26 +1,19 @@
 import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from 'axios';
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
-
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
+import AxiosInstance from "../axiosInstance";
 
 const getSubjects = () => {
-    return axios.get('http://127.0.0.1:8000/api/subjects/all', config);
+    return AxiosInstance().get('subjects/all');
 }
 
 const addSubject = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/subjects/add', payload, config);
+    return AxiosInstance().post('subjects/add', payload);
 }
 
 const deleteSubject = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/subjects/delete', payload, config);
+    return AxiosInstance().post('subjects/delete', payload);
 }
 
 function* getSubjectsSaga() {

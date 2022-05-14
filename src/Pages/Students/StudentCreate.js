@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 function StudentCreate(props) {
     const navigate = useNavigate();
     const [form] = Form.useForm();
-    const [radioValue, setRadioValue] = useState(2);
+    const [radioValue, setRadioValue] = useState(1);
     const { Option } = Select;
 
     useEffect(() => {
@@ -116,8 +116,8 @@ function StudentCreate(props) {
                             {/* <div style={{height: '20px'}}></div> */}
                             <Divider />
                             <Radio.Group size="large" onChange={changeRadio} value={radioValue}>
+                                <Radio style={{ fontSize: '18px' }} value={1} >New</Radio>
                                 <Radio style={{ fontSize: '18px' }} value={2} >Exist</Radio>
-                                <Radio style={{ fontSize: '18px' }} value={1} >Doesn't Exist</Radio>
                             </Radio.Group>
                             <div style={{ height: '20px' }}></div>
                             {radioValue === 1 ?

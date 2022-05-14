@@ -8,8 +8,6 @@ import { SearchOutlined } from "@ant-design/icons";
 
 function Students(props) {
   const navigate = useNavigate();
-  // const [searchText, setSearchText] = useState('');
-  // const [searchedColumn, setSearchedColumn] = useState('');
 
   useEffect(() => {
     props.getStudents();

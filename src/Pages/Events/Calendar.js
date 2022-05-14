@@ -82,7 +82,7 @@ function Cale(props) {
                     }
                     return (
                         <div style={{ padding: 8 }}>
-                            <Typography.Title level={4}>Events</Typography.Title>
+                            <Typography.Title style={{marginLeft: '10px'}} level={4}>Events</Typography.Title>
                             <Row gutter={8}>
                                 <Col>
                                     <Radio.Group size="small" onChange={e => onTypeChange(e.target.value)} value={type}>

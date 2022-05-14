@@ -1,30 +1,23 @@
 import { all, fork, takeEvery, call, put, takeLatest } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
-import axios from "axios";
 import { handleError, handleResponse } from "../helpers";
-import * as token from './../token';
-
-let config = {
-    headers: {
-        Authorization: token.token
-    }
-}
+import AxiosInstance from "../axiosInstance";
 
 const getAdmins = () => {
-    return axios.get('http://127.0.0.1:8000/api/admins/all', config);
+    return AxiosInstance().get('admins/all');
 }
 
 const addAdmin = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/admins/add', payload, config);
+    return AxiosInstance().post('admins/add', payload);
 }
 
 const deleteAdmin = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/admins/delete', payload, config);
+    return AxiosInstance().post('admins/delete', payload);
 }
 
 const updateAdmin = (payload) => {
-    return axios.post('http://127.0.0.1:8000/api/admins/update', payload, config);
+    return AxiosInstance().post('admins/update', payload);
 }
 
 function* getAdminsSaga() {

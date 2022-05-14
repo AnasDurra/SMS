@@ -1,1 +1,0 @@
-export const token = 'Bearer 2|qPgFE3IQNPhinBEpZKtnUNItX6tkbPXYRJR9O9Pu';
