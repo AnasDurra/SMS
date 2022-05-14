@@ -28,3 +28,18 @@ export const addEventFailed = (payload) => ({
     type: actionTypes.ADD_EVENT_FAILED,
     payload: payload
 })
+
+export const deleteEvent = (payload) => ({
+    type: actionTypes.DELETE_EVENT,
+    payload: payload
+})
+
+export const deleteEventSuccess = (payload) => ({
+    type: actionTypes.DELETE_EVENT_SUCCESS,
+    payload: payload
+})
+
+export const deleteEventFailed = (payload) => ({
+    type: actionTypes.DELETE_EVENT_FAILED,
+    payload: payload
+})

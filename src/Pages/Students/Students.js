@@ -90,7 +90,10 @@ function Students(props) {
       title: 'Phone Number',
       dataIndex: 'phone_num',
       key: 'phoneNumber',
-      width: '20%'
+      width: '20%',
+      onCell: (record, rowIndex) => {
+        console.log(rowIndex);
+      }
     }
   ];
   return (

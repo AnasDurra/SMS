@@ -1,5 +1,5 @@
 import { React, useState } from 'react';
-import { Dropdown, Layout, Menu } from 'antd';
+import { Button, Dropdown, Layout, Menu } from 'antd';
 import { BookOutlined, CalendarOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
@@ -133,11 +133,7 @@ function BasicLayout(props) {
             <CalendarOutlined />
             <span>Events</span>
           </Menu.Item>
-
-
-
         </Menu>
-
       </Sider>
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>

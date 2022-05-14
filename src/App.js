@@ -25,8 +25,8 @@ import AdminEdit from "./Pages/Admins/AdminEdit";
 import LogIn from "./Pages/LogIn/LogIn";
 
 import { connect } from "react-redux";
-import * as userAction from './redux/user/actions';
 import Cale from "./Pages/Events/Calendar";
+import Schedule from "./Pages/Schedule/Schedule";
 
 const ProtectedRoute = ({
   isAllowed,
@@ -48,7 +48,8 @@ function App(props) {
       <Layout>
         <Routes>
           <Route exact path="/login" element={<LogIn />} />
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)}/>} >
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
+            <Route exact path="/" element={<Schedule />} />
             <Route exact path="/subjects" element={<Subjects />} />
             <Route exact path="/subjects" element={<Subjects />} />
             <Route exact path="/classes" element={<Classes />} />

@@ -12,6 +12,10 @@ const addEvent = (payload) => {
     return AxiosInstance().post('events/add', payload);
 }
 
+const deleteEvent = (payload) => {
+    return AxiosInstance().post('events/delete', payload);
+}
+
 function* getEventsSaga() {
     try {
         const response = yield call(getEvents);
@@ -42,6 +46,22 @@ function* addEventSaga({payload}) {
     }
 }
 
+function* deleteEventSaga({payload}) {
+    try {
+        const response = yield call(deleteEvent, payload);
+        yield call(handleResponse, 'Deleted');
+        yield put(actions.deleteEventSuccess({
+            event: response.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.deleteEventFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetEvents() {
     yield takeEvery(actionTypes.GET_EVENTS, getEventsSaga);
 }
@@ -50,10 +70,15 @@ function* watchAddEvent() {
     yield takeEvery(actionTypes.ADD_EVENT, addEventSaga);
 }
 
+function* watchDeleteEvent() {
+    yield takeEvery(actionTypes.DELETE_EVENT, deleteEventSaga);
+}
+
 function* EventsSaga() {
     yield all([
         fork(watchGetEvents),
         fork(watchAddEvent),
+        fork(watchDeleteEvent),
     ]);
 }
 

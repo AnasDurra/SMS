@@ -4,9 +4,12 @@ import NewEventModal from './NewEventModal';
 import { connect } from "react-redux";
 import * as eventsActions from '../../redux/events/actions';
 import { useNavigate } from "react-router-dom";
+import DeleteEventModal from "./DeleteEventModal";
 
 function Cale(props) {
     const [isModalVisible, setIsModalVisible] = useState(false);
+    const [selectedEvent, setSelectedEvent] = useState({});
+    const [isDeleteVisible, setIsDeleteVisible] = useState(false);
 
     useEffect(() => {
         props.getEvents();
@@ -36,6 +39,12 @@ function Cale(props) {
 
     const onSelect = (v) => {
         console.log(v.format('YYYY-MM-DD'));
+        let foundEvent = events.find(e => e.date == v.format('YYYY-MM-DD'));
+        console.log(foundEvent);
+        if(foundEvent) {
+            setSelectedEvent(foundEvent);
+            setIsDeleteVisible(true);
+        }
     }
 
     const onCreate = (values) => {
@@ -136,6 +145,11 @@ function Cale(props) {
                 visible={isModalVisible}
                 onCreate={onCreate}
                 onCancel={() => setIsModalVisible(false)}
+            />
+            <DeleteEventModal
+                visible={isDeleteVisible}
+                onCancel={() => setIsDeleteVisible(false)}
+                events={selectedEvent} 
             />
         </div>
     );
