@@ -1,4 +1,4 @@
-import * as actionTypes from './constants';
+import * as actionTypes from '../constants';
 
 const initialState = {
     teacherSubjects: [],
@@ -6,12 +6,13 @@ const initialState = {
     error: null
 }
 
-const teacherPanelReducer = (state = initialState, action) => {
+const teacherSubjectsReducer = (state = initialState, action) => {
     switch(action.type) {
         case actionTypes.GET_TEACHER_SUBJECTS:
             return {...state, loading: true};
         case actionTypes.GET_TEACHER_SUBJECTS_SUCCESS:
-            return {...state, loading: false, teacherSubjects: action.payload.teacherSubjects.data};
+            console.log(action.payload)
+            return {...state, loading: false, teacherSubjects: action.payload.teacherSubjects};
         case actionTypes.GET_TEACHER_SUBJECTS_FAILED:
             return {...state, loading: false, error: action.payload.error};
                 
@@ -20,4 +21,6 @@ const teacherPanelReducer = (state = initialState, action) => {
         }
 }
 
-export default teacherPanelReducer;
+export default teacherSubjectsReducer;
+
+//console.log(action.payload)

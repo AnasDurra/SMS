@@ -158,8 +158,8 @@ function BasicLayout(props) {
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
         </Header>
-        <Content style={contentStyle}>
-          <div style={{ padding: 24 }}>{props.children}</div>
+        <Content>
+          <div style={{ padding: '24px 120px' }}>{props.children}</div>
           {/* {props.children} */}
         </Content>
         {/* <Footer style={{ textAlign: 'center' }}>footer</Footer> */}
