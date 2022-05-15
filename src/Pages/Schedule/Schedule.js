@@ -1,13 +1,14 @@
 import React, { useEffect } from "react";
-import { Form, Input, Button, Space, Typography, Row, Col, Select } from 'antd';
+import { Form, Input, Button, Space, Typography, Row, Col, Select, PageHeader } from 'antd';
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as classesActions from '../../redux/classes/actions';
 import * as scheduleActions from '../../redux/schedule/actions';
 
 function Schedule(props) {
     const location = useLocation();
+    const navigate = useNavigate();
 
     useEffect(() => {
         props.getClasses();
@@ -61,218 +62,248 @@ function Schedule(props) {
     return (
         (currentClass ?
             <Form name="dynamic_form_nest_item" onFinish={onFinish} autoComplete="off">
+                <PageHeader title="Create Schedule" onBack={() => navigate(-1)} />
+                <div style={{height: '20px'}} ></div>
                 <Form.Item
                     // label="Sunday"
                     name="sunday"
                 >
                     <Row>
-                    <Col offset={4} span={4}  >
-                    <Typography>Sunday:</Typography>
-                    </Col>
-                    <Col offset={1} span={13} >
-                    <Form.List name="sunday">
-                        {(fields, { add, remove }) => (
-                            <>
-                                {fields.map(({ key, name, ...restField }) => {
-                                    return (
-                                        <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                                            <Form.Item
-                                                {...restField}
-                                                name={[name, 'subject']}
-                                                rules={[{ required: true, message: 'Choose Subject For The Session' }]}
-                                            >
-                                                <Select
-                                                    placeholder={'session ' + (key + 1)}
-                                                    style={{ width: '130px' }}
-                                                >
-                                                    {currentClass.subjects.map(s => {
-                                                        return (
-                                                            <Option key={s.id} value={s.id}>{s.name}</Option>
-                                                        );
-                                                    })}
-                                                </Select>
-                                            </Form.Item>
-                                            <MinusCircleOutlined onClick={() => remove(name)} />
-                                        </Space>
-                                    )
-                                }
+                        <Col offset={4} span={4}  >
+                            <Typography>Sunday:</Typography>
+                        </Col>
+                        <Col offset={1} span={13} >
+                            <Form.List name="sunday">
+                                {(fields, { add, remove }) => (
+                                    <>
+                                        {fields.map(({ key, name, ...restField }) => {
+                                            return (
+                                                <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                                                    <Form.Item
+                                                        {...restField}
+                                                        name={[name, 'subject']}
+                                                        rules={[{ required: true, message: 'Choose Subject For The Session' }]}
+                                                    >
+                                                        <Select
+                                                            placeholder={'session ' + (key + 1)}
+                                                            style={{ width: '130px' }}
+                                                        >
+                                                            {currentClass.subjects.map(s => {
+                                                                return (
+                                                                    <Option key={s.id} value={s.id}>{s.name}</Option>
+                                                                );
+                                                            })}
+                                                        </Select>
+                                                    </Form.Item>
+                                                    <MinusCircleOutlined onClick={() => remove(name)} />
+                                                </Space>
+                                            )
+                                        }
+                                        )}
+                                        <Form.Item>
+                                            <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
+                                                Add field
+                                            </Button>
+                                        </Form.Item>
+                                    </>
                                 )}
-                                <Form.Item>
-                                    <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
-                                        Add field
-                                    </Button>
-                                </Form.Item>
-                            </>
-                        )}
-                    </Form.List>
-                    </Col>                      
+                            </Form.List>
+                        </Col>
                     </Row>
                 </Form.Item>
 
 
 
                 <Form.Item
-                    label="Monday"
+                    // label="Monday"
                     name="monday"
                 >
-                    <Form.List name="monday">
-                        {(fields, { add, remove }) => (
-                            <>
-                                {fields.map(({ key, name, ...restField }) => {
-                                    return (
-                                        <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                                            <Form.Item
-                                                {...restField}
-                                                name={[name, 'subject']}
-                                                rules={[{ required: true, message: 'Choose Subject For The Session' }]}
-                                            >
-                                                <Select
-                                                    placeholder={'session ' + (key + 1)}
-                                                    style={{ width: '130px' }}
-                                                >
-                                                    {currentClass.subjects.map(s => {
-                                                        return (
-                                                            <Option key={s.id} value={s.id}>{s.name}</Option>
-                                                        );
-                                                    })}
-                                                </Select>
-                                            </Form.Item>
-                                            <MinusCircleOutlined onClick={() => remove(name)} />
-                                        </Space>
-                                    )
-                                }
+                    <Row>
+                        <Col offset={4} span={4}  >
+                            <Typography>Monday:</Typography>
+                        </Col>
+                        <Col offset={1} span={13} >
+                            <Form.List name="monday">
+                                {(fields, { add, remove }) => (
+                                    <>
+                                        {fields.map(({ key, name, ...restField }) => {
+                                            return (
+                                                <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                                                    <Form.Item
+                                                        {...restField}
+                                                        name={[name, 'subject']}
+                                                        rules={[{ required: true, message: 'Choose Subject For The Session' }]}
+                                                    >
+                                                        <Select
+                                                            placeholder={'session ' + (key + 1)}
+                                                            style={{ width: '130px' }}
+                                                        >
+                                                            {currentClass.subjects.map(s => {
+                                                                return (
+                                                                    <Option key={s.id} value={s.id}>{s.name}</Option>
+                                                                );
+                                                            })}
+                                                        </Select>
+                                                    </Form.Item>
+                                                    <MinusCircleOutlined onClick={() => remove(name)} />
+                                                </Space>
+                                            )
+                                        }
+                                        )}
+                                        <Form.Item>
+                                            <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
+                                                Add field
+                                            </Button>
+                                        </Form.Item>
+                                    </>
                                 )}
-                                <Form.Item>
-                                    <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
-                                        Add field
-                                    </Button>
-                                </Form.Item>
-                            </>
-                        )}
-                    </Form.List>
+                            </Form.List>
+                        </Col>
+                    </Row>
                 </Form.Item>
 
                 <Form.Item
-                    label="Tuesday"
+                    // label="Tuesday"
                     name="tuesday"
                 >
-                    <Form.List name="tuesday">
-                        {(fields, { add, remove }) => (
-                            <>
-                                {fields.map(({ key, name, ...restField }) => {
-                                    return (
-                                        <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                                            <Form.Item
-                                                {...restField}
-                                                name={[name, 'subject']}
-                                                rules={[{ required: true, message: 'Choose Subject For The Session' }]}
-                                            >
-                                                <Select
-                                                    placeholder={'session ' + (key + 1)}
-                                                    style={{ width: '130px' }}
-                                                >
-                                                    {currentClass.subjects.map(s => {
-                                                        return (
-                                                            <Option key={s.id} value={s.id}>{s.name}</Option>
-                                                        );
-                                                    })}
-                                                </Select>
-                                            </Form.Item>
-                                            <MinusCircleOutlined onClick={() => remove(name)} />
-                                        </Space>
-                                    )
-                                }
+                    <Row>
+                        <Col offset={4} span={4}  >
+                            <Typography>Tuesday:</Typography>
+                        </Col>
+                        <Col offset={1} span={13} >
+                            <Form.List name="tuesday">
+                                {(fields, { add, remove }) => (
+                                    <>
+                                        {fields.map(({ key, name, ...restField }) => {
+                                            return (
+                                                <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                                                    <Form.Item
+                                                        {...restField}
+                                                        name={[name, 'subject']}
+                                                        rules={[{ required: true, message: 'Choose Subject For The Session' }]}
+                                                    >
+                                                        <Select
+                                                            placeholder={'session ' + (key + 1)}
+                                                            style={{ width: '130px' }}
+                                                        >
+                                                            {currentClass.subjects.map(s => {
+                                                                return (
+                                                                    <Option key={s.id} value={s.id}>{s.name}</Option>
+                                                                );
+                                                            })}
+                                                        </Select>
+                                                    </Form.Item>
+                                                    <MinusCircleOutlined onClick={() => remove(name)} />
+                                                </Space>
+                                            )
+                                        }
+                                        )}
+                                        <Form.Item>
+                                            <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
+                                                Add field
+                                            </Button>
+                                        </Form.Item>
+                                    </>
                                 )}
-                                <Form.Item>
-                                    <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
-                                        Add field
-                                    </Button>
-                                </Form.Item>
-                            </>
-                        )}
-                    </Form.List>
+                            </Form.List>
+                        </Col>
+                    </Row>
                 </Form.Item>
 
                 <Form.Item
-                    label="Wednesday"
+                    // label="Wednesday"
                     name="wednesday"
                 >
-                    <Form.List name="wednesday">
-                        {(fields, { add, remove }) => (
-                            <>
-                                {fields.map(({ key, name, ...restField }) => {
-                                    return (
-                                        <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                                            <Form.Item
-                                                {...restField}
-                                                name={[name, 'subject']}
-                                                rules={[{ required: true, message: 'Choose Subject For The Session' }]}
-                                            >
-                                                <Select
-                                                    placeholder={'session ' + (key + 1)}
-                                                    style={{ width: '130px' }}
-                                                >
-                                                    {currentClass.subjects.map(s => {
-                                                        return (
-                                                            <Option key={s.id} value={s.id}>{s.name}</Option>
-                                                        );
-                                                    })}
-                                                </Select>
-                                            </Form.Item>
-                                            <MinusCircleOutlined onClick={() => remove(name)} />
-                                        </Space>
-                                    )
-                                }
+                    <Row>
+                        <Col offset={4} span={4}  >
+                            <Typography>Wednesday:</Typography>
+                        </Col>
+                        <Col offset={1} span={13} >
+                            <Form.List name="wednesday">
+                                {(fields, { add, remove }) => (
+                                    <>
+                                        {fields.map(({ key, name, ...restField }) => {
+                                            return (
+                                                <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                                                    <Form.Item
+                                                        {...restField}
+                                                        name={[name, 'subject']}
+                                                        rules={[{ required: true, message: 'Choose Subject For The Session' }]}
+                                                    >
+                                                        <Select
+                                                            placeholder={'session ' + (key + 1)}
+                                                            style={{ width: '130px' }}
+                                                        >
+                                                            {currentClass.subjects.map(s => {
+                                                                return (
+                                                                    <Option key={s.id} value={s.id}>{s.name}</Option>
+                                                                );
+                                                            })}
+                                                        </Select>
+                                                    </Form.Item>
+                                                    <MinusCircleOutlined onClick={() => remove(name)} />
+                                                </Space>
+                                            )
+                                        }
+                                        )}
+                                        <Form.Item>
+                                            <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
+                                                Add field
+                                            </Button>
+                                        </Form.Item>
+                                    </>
                                 )}
-                                <Form.Item>
-                                    <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
-                                        Add field
-                                    </Button>
-                                </Form.Item>
-                            </>
-                        )}
-                    </Form.List>
+                            </Form.List>
+                        </Col>
+                    </Row>
                 </Form.Item>
 
                 <Form.Item
-                    label="Thursday"
+                    // label="Thursday"
                     name="thursday"
                 >
-                    <Form.List name="thursday">
-                        {(fields, { add, remove }) => (
-                            <>
-                                {fields.map(({ key, name, ...restField }) => {
-                                    return (
-                                        <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                                            <Form.Item
-                                                {...restField}
-                                                name={[name, 'subject']}
-                                                rules={[{ required: true, message: 'Choose Subject For The Session' }]}
-                                            >
-                                                <Select
-                                                    placeholder={'session ' + (key + 1)}
-                                                    style={{ width: '130px' }}
-                                                >
-                                                    {currentClass.subjects.map(s => {
-                                                        return (
-                                                            <Option key={s.id} value={s.id}>{s.name}</Option>
-                                                        );
-                                                    })}
-                                                </Select>
-                                            </Form.Item>
-                                            <MinusCircleOutlined onClick={() => remove(name)} />
-                                        </Space>
-                                    )
-                                }
+                    <Row>
+                        <Col offset={4} span={4}  >
+                            <Typography>Wednesday:</Typography>
+                        </Col>
+                        <Col offset={1} span={13} >
+                            <Form.List name="thursday">
+                                {(fields, { add, remove }) => (
+                                    <>
+                                        {fields.map(({ key, name, ...restField }) => {
+                                            return (
+                                                <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                                                    <Form.Item
+                                                        {...restField}
+                                                        name={[name, 'subject']}
+                                                        rules={[{ required: true, message: 'Choose Subject For The Session' }]}
+                                                    >
+                                                        <Select
+                                                            placeholder={'session ' + (key + 1)}
+                                                            style={{ width: '130px' }}
+                                                        >
+                                                            {currentClass.subjects.map(s => {
+                                                                return (
+                                                                    <Option key={s.id} value={s.id}>{s.name}</Option>
+                                                                );
+                                                            })}
+                                                        </Select>
+                                                    </Form.Item>
+                                                    <MinusCircleOutlined onClick={() => remove(name)} />
+                                                </Space>
+                                            )
+                                        }
+                                        )}
+                                        <Form.Item>
+                                            <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
+                                                Add field
+                                            </Button>
+                                        </Form.Item>
+                                    </>
                                 )}
-                                <Form.Item>
-                                    <Button style={{ width: '20%' }} type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
-                                        Add field
-                                    </Button>
-                                </Form.Item>
-                            </>
-                        )}
-                    </Form.List>
+                            </Form.List>
+                        </Col>
+                    </Row>
                 </Form.Item>
 
                 <Form.Item>
@@ -288,6 +319,7 @@ function Schedule(props) {
                         Submit
                     </Button>
                 </Form.Item>
+                <div style={{height: '50px'}} ></div>
             </Form>
             : null)
     );
