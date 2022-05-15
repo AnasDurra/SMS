@@ -23,11 +23,14 @@ import Admins from "./Pages/Admins/Admins";
 import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
 import LogIn from "./Pages/LogIn/LogIn";
-import TeacherSubjects from "./Pages/TeacherPanel/TeacherSubjects";
+import TeacherPanel from "./Pages/TeacherPanel/TeacherPanel";
 
 import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
 import Schedule from "./Pages/Schedule/Schedule";
+
+
+
 
 const ProtectedRoute = ({
   isAllowed,
@@ -74,8 +77,13 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
           </Route>
 
+<<<<<<< HEAD
           <Route element={<ProtectedRoute isAllowed={!!user}/> } >
             <Route exact path="/teacher/:id/subjects" element={<TeacherSubjects />} />
+=======
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
+            <Route exact path="/teacher/subjects/classrooms/:id" element={<TeacherPanel />} />
+>>>>>>> 0e89cfc4c589063b832136ed4594f61c00952f94
           </Route>
         </Routes>
       </Layout>
