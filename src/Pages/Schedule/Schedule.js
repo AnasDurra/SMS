@@ -62,9 +62,14 @@ function Schedule(props) {
         (currentClass ?
             <Form name="dynamic_form_nest_item" onFinish={onFinish} autoComplete="off">
                 <Form.Item
-                    label="Sunday"
+                    // label="Sunday"
                     name="sunday"
                 >
+                    <Row>
+                    <Col offset={4} span={4}  >
+                    <Typography>Sunday:</Typography>
+                    </Col>
+                    <Col offset={1} span={13} >
                     <Form.List name="sunday">
                         {(fields, { add, remove }) => (
                             <>
@@ -100,6 +105,8 @@ function Schedule(props) {
                             </>
                         )}
                     </Form.List>
+                    </Col>                      
+                    </Row>
                 </Form.Item>
 
 
