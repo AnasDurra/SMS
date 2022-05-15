@@ -38,9 +38,7 @@ function Cale(props) {
     }
 
     const onSelect = (v) => {
-        console.log(v.format('YYYY-MM-DD'));
         let foundEvent = events.find(e => e.date == v.format('YYYY-MM-DD'));
-        console.log(foundEvent);
         if(foundEvent) {
             setSelectedEvent(foundEvent);
             setIsDeleteVisible(true);

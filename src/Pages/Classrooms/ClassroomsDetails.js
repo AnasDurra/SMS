@@ -6,23 +6,31 @@ import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as teacherActions from './../../redux/teachers/actions';
+import * as scheduleActions from './../../redux/schedule/actions';
 import Spinner from "../../Components/Spinner";
 
+const days = [{name: 'Sunday'} , {name: 'Monday'} , {name: 'Tuesday'} , {name: 'Wednesday'} , {name: 'Thursday'} ]
+
 function ClassroomsDetails(props) {
+    const location = useLocation();
 
     useEffect(() => {
         props.getClasses();
         props.getTeachers();
         props.getClassrooms();
+        props.getSchedule({
+            classroom_id: location.state.id
+        });
     }, [])
 
-    const location = useLocation();
+    console.log(location.state);
+
     const navigate = useNavigate();
 
     const classes = props.classes;
     const teachers = props.teachers;
-
     const classRooms = props.classrooms;
+    const schedule = props.schedule;
 
     let currentClassroom = null;
     if (classRooms) {
@@ -33,10 +41,7 @@ function ClassroomsDetails(props) {
         roomClass = classes.find(c => c.id === currentClassroom.class_id);
     }
 
-    console.log(currentClassroom);
-
     const handleDelete = (id) => {
-        console.log(id);
         props.deleteClassroom({
             id: id
         });
@@ -86,6 +91,48 @@ function ClassroomsDetails(props) {
         },
     ]
 
+    let scheduleColumns = [];
+    if (schedule) {
+        console.log(schedule);
+        scheduleColumns = [
+            {
+                title: 'Day',
+                dataIndex: 'day',
+                key: 'day',
+            },
+            {
+                title: 'First Session',
+                dataIndex: '1',
+                key: 'fs',
+            },
+            {
+                title: 'Second Session',
+                dataIndex: '2',
+                key: 'ss',
+            },
+            {
+                title: 'Third Session',
+                dataIndex: '3',
+                key: 'ts',
+            },
+            {
+                title: 'Fourth Session',
+                dataIndex: '4',
+                key: 'fos',
+            },
+            {
+                title: 'Fifth Session',
+                dataIndex: '5',
+                key: 'fis',
+            },
+            {
+                title: 'Sixth Session',
+                dataIndex: '6',
+                key: 'ss',
+            },
+        ]
+    }
+
 
     return (
         (currentClassroom && classes.length !== 0 && teachers.length !== 0 ?
@@ -120,12 +167,26 @@ function ClassroomsDetails(props) {
                             onRow={(record) => {
                                 return {
                                     onClick: event => {
-                                        console.log(record)
-                                        navigate('/students/' + record.user_id, {state: record.student})
+                                        navigate('/students/' + record.user_id, { state: record.student })
                                     }
                                 }
                             }}
                         />
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3} label="Schedule">
+                        {schedule.length !== 0 ?
+                            <Table
+                                rowKey="day"
+                                columns={scheduleColumns}
+                                dataSource={schedule ?? []}
+                            />
+                            : <Button
+                                onClick={() => navigate('/create/schedule', { state: location.state })}
+                            >
+                                Create Schedule
+                            </Button>
+                        }
                     </Descriptions.Item>
                 </Descriptions>
 
@@ -165,6 +226,7 @@ const mapStateToProps = state => {
         classrooms: state.classroomsReducer.classrooms,
         classes: state.classesReducer.classes,
         teachers: state.teachersReducer.teachers,
+        schedule: state.scheduleReducer.schedule,
     }
 }
 
@@ -189,7 +251,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 classRoomsActions.getCalssrooms()
             )
-        }
+        },
+        getSchedule: (payload) => {
+            dispatch(
+                scheduleActions.getSchedule(payload)
+            )
+        },
     }
 }
 

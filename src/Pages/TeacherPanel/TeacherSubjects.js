@@ -8,28 +8,29 @@ import { PropertySafetyOutlined } from '@ant-design/icons';
 
 function TeacherSubjects(props) {
     useEffect(() => {
+        const user = props.user;
         //props.getTeachers();
     }, []);
 
     let teacherSubjects = props.teacherSubjects;
 
-const columns = [
-    {
-        title: 'Subject Name',
-        dataIndex: 'name',
-        key: 'subjectName',
-    }];
+    const columns = [
+        {
+            title: 'Subject Name',
+            dataIndex: 'name',
+            key: 'subjectName',
+        }];
 
-    return ( 
-            <div>
-                <PageLabel name="All Teacher Subjects" />
-                <Table
-                    rowKey="id"
-                    style={{width: '50%'}}
-                    columns={columns}
-                    dataSource={teacherSubjects}
-                />
-            </div>
+    return (
+        <div>
+            <PageLabel name="All Teacher Subjects" />
+            <Table
+                rowKey="id"
+                style={{ width: '50%' }}
+                columns={columns}
+                dataSource={teacherSubjects}
+            />
+        </div>
     );
 }
 
@@ -44,12 +45,12 @@ const mapDispatchToProps = dispatch => {
         getTeachers: () => {
             dispatch(
                 teacherActions.getTeachers()
-        )
+            )
         },
         getTeacherSubjects: (paylaod) => {
             dispatch(
-            teacherSubjectActions.getTeacherSubjects(paylaod)
-        )
+                teacherSubjectActions.getTeacherSubjects(paylaod)
+            )
         },
     }
 }

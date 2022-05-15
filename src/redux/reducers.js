@@ -9,6 +9,7 @@ import adminsReducer from "./admins/reducer";
 import userReducer from "./user/reducer";
 import eventsReducer from "./events/reducer";
 import teacherPanelReducer from "./teacherPanel/reducer";
+import scheduleReducer from "./schedule/reducer";
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -21,4 +22,5 @@ export default combineReducers({
     userReducer: userReducer,
     eventsReducer: eventsReducer,
     teacherPanelReducer: teacherPanelReducer,
+    scheduleReducer: scheduleReducer,
 });
