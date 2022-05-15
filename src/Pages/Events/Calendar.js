@@ -51,6 +51,12 @@ function Cale(props) {
         setIsModalVisible(false);
     }
 
+    const onDelete = (values) => {
+        console.log(values);
+        props.deleteEvent(values);
+        setIsDeleteVisible(false);
+    }
+
     return (
         <div>
             <Calendar
@@ -147,7 +153,8 @@ function Cale(props) {
             <DeleteEventModal
                 visible={isDeleteVisible}
                 onCancel={() => setIsDeleteVisible(false)}
-                events={selectedEvent} 
+                events={selectedEvent}
+                onDelete={onDelete} 
             />
         </div>
     );
@@ -169,6 +176,11 @@ const mapDispatchToProps = dispatch => {
         addEvent: (payload) => {
             dispatch(
                 eventsActions.addEvent(payload)
+            )
+        },
+        deleteEvent: (payload) => {
+            dispatch(
+                eventsActions.deleteEvent(payload)
             )
         },
     }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Form, Modal, Select } from 'antd';
 
-export default function DeleteEventModal({ visible, onCancel, events }) {
+export default function DeleteEventModal({ visible, onCancel, events, onDelete }) {
     const [form] = Form.useForm();
     const { Option } = Select;
 
@@ -19,9 +19,8 @@ export default function DeleteEventModal({ visible, onCancel, events }) {
                 form
                     .validateFields()
                     .then((values) => {
-                        console.log(values);
                         form.resetFields();
-                        // onCreate(values);
+                        onDelete(values);
                     })
                     .catch((info) => {
                         console.log('Validate Failed:', info);
@@ -45,7 +44,7 @@ export default function DeleteEventModal({ visible, onCancel, events }) {
                     ]}
                 >
                     <Select
-                        mode="multiple"
+                        placeholder="Select an event to delete"
                         onSelect={() => console.log(form.getFieldsValue())}
                     >
                         {currentEvents.map(e => {
