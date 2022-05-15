@@ -8,7 +8,8 @@ import StudentsSaga from './Students/saga';
 import SubjectsSaga from './subjects/saga';
 import TeachersSaga from './teachers/saga';
 import UserSaga from './user/saga';
-import TeacherSubjectsSaga from './teacherPanel/saga';
+import TeacherSubjectsSaga from './teacherSubjects/saga';
+import TeacherClassroomsSaga from './teacherClassrooms/saga';
 import ScheduleSaga from './schedule/saga';
 
 export default function* rootSaga() {
@@ -23,6 +24,7 @@ export default function* rootSaga() {
         UserSaga(),
         EventsSaga(),
         TeacherSubjectsSaga(),
+        TeacherClassroomsSaga(),
         ScheduleSaga(),
     ]);
 }

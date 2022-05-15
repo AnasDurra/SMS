@@ -159,7 +159,7 @@ function BasicLayout(props) {
           </Dropdown>
         </Header>
         <Content>
-          <div style={{ padding: '24px 120px' }}>{props.children}</div>
+          <div style={{ padding: 24 }}>{props.children}</div>
           {/* {props.children} */}
         </Content>
         {/* <Footer style={{ textAlign: 'center' }}>footer</Footer> */}

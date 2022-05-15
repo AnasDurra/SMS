@@ -7,15 +7,12 @@ import AxiosInstance from "../axiosInstance";
 const getTeacerSubjects = (payload) => {
     return AxiosInstance().post('teachers/teacher_subject', payload);
 }
-const getTeacherClassrooms = (payload) => {
-    return AxiosInstance().post('teacher/classrooms/get', payload);
-}
 
 function* getTeacherSubjectsSaga({payload}) {
     try {
         const response = yield call(getTeacerSubjects, payload);
         yield put(actions.getTeacherSubjectsSuccess({
-            TeacherSubjects: response.data.data
+            teacherSubjects: response.data.data
         }));
     }
     catch(error) {
@@ -24,31 +21,15 @@ function* getTeacherSubjectsSaga({payload}) {
         }));
     }
 }
-function* getTeacherClassroomsSaga({payload}) {
-    try {
-        const response = yield call(getTeacherClassrooms, payload);
-        yield put(actions.getTeacherClassroomsSuccess({
-            TeacherClassrooms: response.data.teacher
-        }));
-    }
-    catch(error) {
-        yield put(actions.getTeacherClassroomsFailed({
-            error: error
-        }));
-    }
-}
 
 function* watchGetTeacherSubjects() {
     yield takeEvery(actionTypes.GET_TEACHER_SUBJECTS, getTeacherSubjectsSaga);
 }
-function* watchGetTeacherClassrooms() {
-    yield takeEvery(actionTypes.GET_TEACHER_SUBJECTS, getTeacherClassroomsSaga);
-}
+
 
 function* TeacherSubjectsSaga() {
     yield all([
         fork(watchGetTeacherSubjects),
-        fork(watchGetTeacherClassrooms),
     ]);
 }
 

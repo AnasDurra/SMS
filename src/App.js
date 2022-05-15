@@ -77,13 +77,8 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
           </Route>
 
-<<<<<<< HEAD
-          <Route element={<ProtectedRoute isAllowed={!!user}/> } >
-            <Route exact path="/teacher/:id/subjects" element={<TeacherSubjects />} />
-=======
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
-            <Route exact path="/teacher/subjects/classrooms/:id" element={<TeacherPanel />} />
->>>>>>> 0e89cfc4c589063b832136ed4594f61c00952f94
+            <Route exact path="/teacher/home/:id" element={<TeacherPanel />} />
           </Route>
         </Routes>
       </Layout>
