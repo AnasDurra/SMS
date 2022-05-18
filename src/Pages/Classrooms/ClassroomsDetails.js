@@ -77,14 +77,14 @@ function ClassroomsDetails(props) {
     let studentsColumn = [
         {
             title: 'Name',
-            dataIndex: ['student', 'name'],
+            dataIndex: ['name'],
             key: 'studentName',
             sorter: (a, b) => a.subject_name.length - b.subject_name.length,
             sortDirections: ['ascend', 'descend', 'ascend']
         },
         {
-            title: 'Name',
-            dataIndex: ['student', 'phone_num'],
+            title: 'Phone Number',
+            dataIndex: ['phone_num'],
             key: 'studentName',
             sorter: (a, b) => a.subject_name.length - b.subject_name.length,
             sortDirections: ['ascend', 'descend', 'ascend']
