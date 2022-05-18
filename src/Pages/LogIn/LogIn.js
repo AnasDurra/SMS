@@ -29,8 +29,8 @@ function LogIn(props) {
 
     return (
         <div>
-            <div style={{ height: '180px' }}></div>
-            <Row>
+            <div style={{ height: '227px' }}></div>
+            <Row justify="space-around" align="middle">
                 <Col offset={3} span={9}>
                     <Form
                         form={form}
@@ -90,7 +90,7 @@ function LogIn(props) {
                     </Image>
                 </Col>
             </Row>
-            <div style={{ height: '190px' }}></div>
+            <div style={{ height: '227px' }}></div>
         </div>
     );
 };

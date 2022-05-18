@@ -1,25 +1,32 @@
 import { Divider, Table, Row, Col , PageHeader} from 'antd';
 import PageLabel from "../../Components/PageLabel";
 import { React, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as teacherSubjectActions from '../../redux/teacherSubjects/actions';
 import * as teacherClassroomActions from '../../redux/teacherClassrooms/actions';
 import * as teacherActions from '../../redux/teachers/actions';
 
 function TeacherPanel(props) {
+    const navigate = useNavigate();
 
     useEffect(() => {
         const user = props.user;
-
         props.getTeachers();
         props.getTeacherSubjects({
             teacher_id: user.data.id
         });
-        //props.getTeacherClassrooms();
+        props.getTeacherClassrooms({
+            teacher_id: user.data.id
+        });
     }, []);
 
     const teacherSubjects = props.teacherSubjects;
     const teacherClassrooms = props.teacherClassrooms;
+
+    const toDetails = (record) => {
+        navigate('/teacher/classrooms/' + record.id, { state: record });
+    }
 
     const teacherSubjectscolumns = [
     {
@@ -64,6 +71,11 @@ function TeacherPanel(props) {
                             rowKey="id"
                             columns={teacherClassroomscolumns}
                             dataSource={teacherClassrooms ?? [] }
+                            onRow={(record, rowIndex) => {
+                                return {
+                                    onClick: event => toDetails(record)
+                                };
+                            }}
                         /> 
                     </Col>
                 </Row>

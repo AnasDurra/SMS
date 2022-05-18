@@ -205,8 +205,8 @@ function BasicLayout(props) {
     return (
       <Layout>
         <Layout>
-          <Content style={contentStyle}>
-            <div style={{ padding: 24 }}>{props.children}</div>
+          <Content>
+            <div style={{ padding: 0 }}>{props.children}</div>
           </Content>
         </Layout>
       </Layout>

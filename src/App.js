@@ -24,6 +24,7 @@ import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
 import LogIn from "./Pages/LogIn/LogIn";
 import TeacherPanel from "./Pages/TeacherPanel/TeacherPanel";
+import TeacherClassroomDetails from "./Pages/TeacherPanel/TeacherClassroomDetails";
 
 import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
@@ -79,6 +80,7 @@ function App(props) {
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
             <Route exact path="/teacher/home/:id" element={<TeacherPanel />} />
+            <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
           </Route>
         </Routes>
       </Layout>

@@ -12,7 +12,7 @@ function* getTeacherClassroomsSaga({payload}) {
     try {
         const response = yield call(getTeacherClassrooms, payload);
         yield put(actions.getTeacherClassroomsSuccess({
-            teacherClassrooms: response.data
+            teacherClassrooms: response.data.teacher.classrooms
         }));
     }
     catch(error) {
