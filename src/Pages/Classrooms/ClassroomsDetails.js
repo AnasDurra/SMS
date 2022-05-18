@@ -85,7 +85,7 @@ function ClassroomsDetails(props) {
         {
             title: 'Phone Number',
             dataIndex: ['phone_num'],
-            key: 'studentName',
+            key: 'studentPhone',
             sorter: (a, b) => a.subject_name.length - b.subject_name.length,
             sortDirections: ['ascend', 'descend', 'ascend']
         },
