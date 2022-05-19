@@ -29,6 +29,7 @@ import TeacherClassroomDetails from "./Pages/TeacherPanel/TeacherClassroomDetail
 import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
 import Schedule from "./Pages/Schedule/Schedule";
+import EditSchedule from "./Pages/Schedule/EditSchedule";
 
 
 
@@ -54,6 +55,7 @@ function App(props) {
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/create/schedule" element={<Schedule />} />
+            <Route exact path="/edit/schedule/:id" element={<EditSchedule />} />
             <Route exact path="/subjects" element={<Subjects />} />
             <Route exact path="/subjects" element={<Subjects />} />
             <Route exact path="/classes" element={<Classes />} />
