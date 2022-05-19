@@ -57,13 +57,14 @@ function Schedule(props) {
         values.classroom_id = location.state.id;
         console.log(values);
         props.addSchedule(values);
+        navigate(-1);
     };
 
     return (
         (currentClass ?
             <Form name="dynamic_form_nest_item" onFinish={onFinish} autoComplete="off">
                 <PageHeader title="Create Schedule" onBack={() => navigate(-1)} />
-                <div style={{height: '20px'}} ></div>
+                <div style={{ height: '20px' }} ></div>
                 <Form.Item
                     // label="Sunday"
                     name="sunday"
@@ -319,7 +320,7 @@ function Schedule(props) {
                         Submit
                     </Button>
                 </Form.Item>
-                <div style={{height: '50px'}} ></div>
+                <div style={{ height: '50px' }} ></div>
             </Form>
             : null)
     );

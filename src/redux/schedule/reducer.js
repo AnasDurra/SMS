@@ -22,6 +22,20 @@ const scheduleReducer = (state = initialState, action) => {
         case actionTypes.GET_SCHEDULE_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
+        case actionTypes.EDIT_SCHEDULE:
+            return { ...state, loading: true };
+        case actionTypes.EDIT_SCHEDULE_SUCCESS:
+            return { ...state, loading: false, schedule: action.payload.schedule };
+        case actionTypes.EDIT_SCHEDULE_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.DELETE_SCHEDULE:
+            return { ...state, loading: true };
+        case actionTypes.DELETE_SCHEDULE_SUCCESS:
+            return { ...state, loading: false, schedule: action.payload.schedule };
+        case actionTypes.DELETE_SCHEDULE_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
         default:
             return state;
     }

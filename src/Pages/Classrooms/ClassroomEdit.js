@@ -11,6 +11,7 @@ function ClassroomEdit(props) {
     const navigate = useNavigate();
     const location = useLocation();
     const currentRoom = location.state;
+    console.log(currentRoom);
 
     const [form] = Form.useForm();
     const { Option } = Select;

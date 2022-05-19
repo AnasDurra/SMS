@@ -1,15 +1,16 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader } from "antd";
+import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader, Row, Col } from "antd";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as teacherActions from './../../redux/teachers/actions';
 import * as scheduleActions from './../../redux/schedule/actions';
 import Spinner from "../../Components/Spinner";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
-const days = [{name: 'Sunday'} , {name: 'Monday'} , {name: 'Tuesday'} , {name: 'Wednesday'} , {name: 'Thursday'} ]
+const days = [{ name: 'Sunday' }, { name: 'Monday' }, { name: 'Tuesday' }, { name: 'Wednesday' }, { name: 'Thursday' }]
 
 function ClassroomsDetails(props) {
     const location = useLocation();
@@ -130,8 +131,29 @@ function ClassroomsDetails(props) {
                 dataIndex: '6',
                 key: 'ss',
             },
+            {
+                title: 'Seventh Session',
+                dataIndex: '7',
+                key: 'ses',
+            },
+            {
+                title: 'Eigth Session',
+                dataIndex: '8',
+                key: 'es',
+            },
         ]
     }
+
+    const toEdit = () => {
+        navigate('/edit/schedule/' + currentClassroom.id, { state: currentClassroom });
+    }
+
+    const handleScheduleDelete = () => {
+        props.deleteSchedule({
+            classroom_id: currentClassroom.id
+        })
+    }
+
 
 
     return (
@@ -174,13 +196,27 @@ function ClassroomsDetails(props) {
                         />
                     </Descriptions.Item>
 
-                    <Descriptions.Item span={3} label="Schedule">
+                    <Descriptions.Item
+                        span={3}
+                        label={
+                            <Row>
+                                <Col offset={0}>
+                                    <Typography>Schedule</Typography>
+                                </Col>
+                                <Col offset={21}>
+                                    <EditOutlined onClick={toEdit} />
+                                    <DeleteOutlined onClick={handleScheduleDelete} style={{ marginLeft: '16px' }} />
+                                </Col>
+                            </Row>
+                        }>
                         {schedule.length !== 0 ?
-                            <Table
-                                rowKey="day"
-                                columns={scheduleColumns}
-                                dataSource={schedule ?? []}
-                            />
+                            <div>
+                                <Table
+                                    rowKey="day"
+                                    columns={scheduleColumns}
+                                    dataSource={schedule ?? []}
+                                />
+                            </div>
                             : <Button
                                 onClick={() => navigate('/create/schedule', { state: location.state })}
                             >
@@ -257,6 +293,11 @@ const mapDispatchToProps = dispatch => {
                 scheduleActions.getSchedule(payload)
             )
         },
+        deleteSchedule: (payload) => {
+            dispatch(
+                scheduleActions.deleteSchedule(payload)
+            )
+        }
     }
 }
 
