@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as teacherActions from './../../redux/teachers/actions';
 import * as subjectActions from './../../redux/subjects/actions';
-import { Button, Descriptions, Table, Typography } from "antd";
+import { Button, Descriptions, PageHeader, Table, Typography } from "antd";
 import DeleteConfirm from './../../Components/DeleteConfirm';
 
 const columns = [
@@ -52,7 +52,8 @@ function TeacherDetails(props) {
     return (
         (currentTeacher && allSubjects ?
             <div>
-                <Descriptions title="Teacher Info : " layout="vertical" bordered>
+                <PageHeader onBack={() => navigate(-1)} title="Teacher Info :" />
+                <Descriptions  layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Teacher Name">{currentTeacher.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Address">{currentTeacher.address}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Phone Number">{currentTeacher.phone_num}</Descriptions.Item>
