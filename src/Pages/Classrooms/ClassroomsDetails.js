@@ -215,6 +215,7 @@ function ClassroomsDetails(props) {
                                     rowKey="day"
                                     columns={scheduleColumns}
                                     dataSource={schedule ?? []}
+                                    pagination={false}
                                 />
                             </div>
                             : <Button

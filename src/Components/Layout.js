@@ -1,6 +1,6 @@
 import { React, useState } from 'react';
 import { Button, Dropdown, Layout, Menu } from 'antd';
-import { BookOutlined, CalendarOutlined, DashboardOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -73,6 +73,16 @@ function BasicLayout(props) {
           </SubMenu>
 
           <Menu.Item
+            key='16'
+            onClick={() => navigate('/absents')}
+          >
+            <span>
+              <FormOutlined />
+              <span>Absents</span>
+            </span>
+          </Menu.Item>
+
+          <Menu.Item
             key='4'
             onClick={() => navigate('/subjects')}
           >
@@ -133,6 +143,19 @@ function BasicLayout(props) {
             <CalendarOutlined />
             <span>Events</span>
           </Menu.Item>
+
+          <SubMenu
+            key='sub7'
+            title={
+              <span>
+                <ReadOutlined />
+                <span>Library</span>
+              </span>
+            }>
+            <Menu.Item key='17' onClick={() => navigate('/categories')} >Categories</Menu.Item>
+            <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
+          </SubMenu>
+
         </Menu>
       </Sider>
       <Layout>

@@ -30,6 +30,8 @@ import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
 import Schedule from "./Pages/Schedule/Schedule";
 import EditSchedule from "./Pages/Schedule/EditSchedule";
+import Absents from "./Pages/Absents/Absents";
+import ClassroomAbsents from "./Pages/Absents/ClassroomAbsents";
 
 
 
@@ -54,6 +56,8 @@ function App(props) {
         <Routes>
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
+            <Route exact path="/absents" element={<Absents />} />
+            <Route exact path="/absents/classroom/:id" element={<ClassroomAbsents />} />
             <Route exact path="/create/schedule" element={<Schedule />} />
             <Route exact path="/edit/schedule/:id" element={<EditSchedule />} />
             <Route exact path="/subjects" element={<Subjects />} />
@@ -80,7 +84,7 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
           </Route>
 
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2)} />} >
             <Route exact path="/teacher/home/:id" element={<TeacherPanel />} />
             <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
           </Route>
