@@ -23,8 +23,14 @@ import Admins from "./Pages/Admins/Admins";
 import AdminCreate from "./Pages/Admins/AdminCreate";
 import AdminEdit from "./Pages/Admins/AdminEdit";
 import LogIn from "./Pages/LogIn/LogIn";
+import TeacherHome from "./Pages/TeacherPanel/TeacherHome";
 import TeacherPanel from "./Pages/TeacherPanel/TeacherPanel";
 import TeacherClassroomDetails from "./Pages/TeacherPanel/TeacherClassroomDetails";
+import AddMarks from "./Pages/TeacherPanel/AddMarks";
+
+import Assignments from "./Pages/TeacherPanel/TeacherAssignments/Assignments";
+import AssignmentCreate from "./Pages/TeacherPanel/TeacherAssignments/AssignmentCreate";
+import AssignmentDetails from "./Pages/TeacherPanel/TeacherAssignments/AssignmentDetails";
 
 import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
@@ -32,8 +38,6 @@ import Schedule from "./Pages/Schedule/Schedule";
 import EditSchedule from "./Pages/Schedule/EditSchedule";
 import Absents from "./Pages/Absents/Absents";
 import ClassroomAbsents from "./Pages/Absents/ClassroomAbsents";
-
-
 
 
 const ProtectedRoute = ({
@@ -84,9 +88,14 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
           </Route>
 
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2)} />} >
-            <Route exact path="/teacher/home/:id" element={<TeacherPanel />} />
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
+          <Route exact path="/teacher/home/:id" element={<TeacherHome />} />
+            <Route exact path="/teacher/area/:id" element={<TeacherPanel />} />
             <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
+            <Route exact path="/marks/add" element={<AddMarks />} />
+            <Route exact path="/assignments/create" element={<AssignmentCreate />} />
+            <Route exact path="/assignments" element={<Assignments />} />
+            <Route exact path="/assignments/:id" element={<AssignmentDetails />} />
           </Route>
         </Routes>
       </Layout>
