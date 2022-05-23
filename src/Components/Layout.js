@@ -48,7 +48,7 @@ function BasicLayout(props) {
         collapsible
         collapsed={collapse}
         width={256}
-        style={{ position: 'fixed', overflow: 'auto', height: '100vh' }}
+        style={{ position: 'fixed', overflow: 'auto', height: '93.3vh' }}
         onCollapse={() => setCollapse(!collapse)}>
         <div style={{ height: '64px', textAlign: 'center' }}>
           <h2 style={{ padding: '20px' }}>SMS</h2>
