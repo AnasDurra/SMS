@@ -12,7 +12,11 @@ import TeacherSubjectsSaga from './teacherSubjects/saga';
 import TeacherClassroomsSaga from './teacherClassrooms/saga';
 import ScheduleSaga from './schedule/saga';
 import AbsentsSaga from './absents/saga';
+<<<<<<< HEAD
 import AssignmentsSaga from './assignments/saga';
+=======
+import CategoriesSaga from './category/saga';
+>>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
 
 export default function* rootSaga() {
     yield all([
@@ -29,6 +33,10 @@ export default function* rootSaga() {
         TeacherClassroomsSaga(),
         ScheduleSaga(),
         AbsentsSaga(),
+<<<<<<< HEAD
         AssignmentsSaga(),
+=======
+        CategoriesSaga(),
+>>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
     ]);
 }

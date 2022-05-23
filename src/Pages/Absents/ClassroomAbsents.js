@@ -70,7 +70,7 @@ function ClassroomAbsents(props) {
 
     return (
         <div>
-            <PageHeader title="Select Absent Date :" />
+            <PageHeader onBack={() => navigate(-1)} title="Select Absents Students :" />
             <DatePicker
                 style={{ marginLeft: '40px' }}
                 size="large"
@@ -80,7 +80,7 @@ function ClassroomAbsents(props) {
             // onOpenChange={onChange}
             />
             <Divider />
-            <PageHeader title="Select Absents Students :" />
+            {/* <PageHeader title="Select Absents Students :" /> */}
             <Table
                 rowKey="id"
                 rowSelection={{
