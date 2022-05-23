@@ -1,4 +1,4 @@
-import { Button, Divider, Form, Input, InputNumber, Select, Table, Typography, notification, Row, Col, PageHeader, Result } from "antd";
+import { Button, Divider, Form, Input, Select, Table, Typography, notification, Row, Col, PageHeader, Result } from "antd";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -196,12 +196,6 @@ function ClassroomCreate(props) {
                                 initialValue={[]}
                                 name="students_id"
                                 label="Students : "
-                                // rules={[
-                                //     {
-                                //         required: true,
-                                //         message: 'Please Select Students',
-                                //     },
-                                // ]}
                             >
                                 <Select
                                     disabled={classId === 0}

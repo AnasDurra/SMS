@@ -1,7 +1,7 @@
 import { Button, PageHeader, Table, Tag } from 'antd';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import DeleteConfirm from '../../Components/DeleteConfirm';
 import EditCategoryModal from './EditCategoryModal';
 import * as categoreisActions from './../../redux/category/actions';
@@ -106,7 +106,7 @@ function CategoryDetails(props) {
     return (
         (category ?
             <div>
-                <PageHeader title={category.name} onBack={() => Navigate(-1)} />
+                <PageHeader title={category.name} onBack={() => navigate(-1)} />
                 <Table
                     rowKey="id"
                     columns={columns}

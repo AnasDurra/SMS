@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Descriptions, Typography, Alert, Table, PageHeader } from "antd";
+import { Descriptions, Typography, Table, PageHeader } from "antd";
 import { connect } from "react-redux";
 import * as parentsActions from './../../redux/parents/actions';
 import * as studentsActions from './../../redux/Students/actions';

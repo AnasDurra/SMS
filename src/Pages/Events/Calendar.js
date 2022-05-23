@@ -3,7 +3,6 @@ import { Badge, Button, Calendar, Col, Radio, Row, Select, Typography } from "an
 import NewEventModal from './NewEventModal';
 import { connect } from "react-redux";
 import * as eventsActions from '../../redux/events/actions';
-import { useNavigate } from "react-router-dom";
 import DeleteEventModal from "./DeleteEventModal";
 
 function Cale(props) {

@@ -1,5 +1,5 @@
-import { React, useState } from "react";
-import { Modal, Form, Input, Radio } from 'antd';
+import { React } from "react";
+import { Modal, Form, Input } from 'antd';
 
 export default function NewCategoryModal({ visible, onCreate, onCancel }) {
     const [form] = Form.useForm();

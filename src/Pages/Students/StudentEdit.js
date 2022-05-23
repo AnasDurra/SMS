@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Form, Input, Button, Select, Typography, Divider, PageHeader, Row, Col } from 'antd';
 import { connect } from "react-redux";
 import * as classActions from './../../redux/classes/actions';

@@ -2,7 +2,7 @@ import { React, useEffect, useState } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/Students/actions';
 import PageLabel from "../../Components/PageLabel";
-import { Table, Button, Input, Row, Col, Space } from "antd";
+import { Table, Button, Input, Space } from "antd";
 import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
 

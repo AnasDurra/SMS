@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader, Row, Col, Divider } from "antd";
+import { Button, Descriptions, Table, Typography, Statistic, PageHeader, Row, Col, Divider } from "antd";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';

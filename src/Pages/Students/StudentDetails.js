@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Descriptions, Button, Table, Typography, Row, Col } from 'antd';
+import { Descriptions, Button, Table, Row, Col } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as studentActions from './../../redux/Students/actions';

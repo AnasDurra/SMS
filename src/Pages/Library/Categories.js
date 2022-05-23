@@ -1,4 +1,4 @@
-import { Button, Table, Tag, Typography } from "antd";
+import { Button, Table, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
