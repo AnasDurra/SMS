@@ -12,15 +12,11 @@ import scheduleReducer from "./schedule/reducer";
 import teacherSubjectsReducer from "./teacherSubjects/reducer";
 import teacherClassroomsReducer from "./teacherClassrooms/reducer";
 import absentsReducer from "./absents/reducer";
-<<<<<<< HEAD
 import assignmentsReducer from "./assignments/reducer";
-=======
+
 import categoriesReducer from "./category/reducer";
-<<<<<<< Updated upstream
->>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
-=======
 import booksReducer from "./books/reducer";
->>>>>>> Stashed changes
+
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -36,13 +32,7 @@ export default combineReducers({
     teacherSubjectsReducer: teacherSubjectsReducer,
     teacherClassroomsReducer: teacherClassroomsReducer,
     absentsReducer: absentsReducer,
-<<<<<<< HEAD
     assignmentsReducer: assignmentsReducer,
-=======
     categoriesReducer: categoriesReducer,
-<<<<<<< Updated upstream
->>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
-=======
     booksReducer: booksReducer,
->>>>>>> Stashed changes
 });
