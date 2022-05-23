@@ -11,8 +11,7 @@ const assignmentsReducer = (state = initialState, action) => {
         case actionTypes.GET_ASSIGNMENTS:
             return {...state, loading: true};
         case actionTypes.GET_ASSIGNMENTS_SUCCESS:
-            console.log(action.payload)
-            return {...state, loading: false, assignments: action.payload.assignments.data};
+            return {...state, loading: false, assignments: action.payload.assignments};
         case actionTypes.GET_ASSIGNMENTS_FAILED:
             return {...state, loading: false, error: action.message};  
 

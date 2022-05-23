@@ -157,14 +157,14 @@ const mapDispatchToProps = dispatch => {
                 teacherActions.getTeachers()
         )
         },
-        getTeacherClassrooms: (paylaod) => {
+        getTeacherClassrooms: (payload) => {
             dispatch(
-                teacherClassroomActions.getTeacherClassrooms(paylaod)
+                teacherClassroomActions.getTeacherClassrooms(payload)
         )
         },
-        addAssignment: (paylaod) => {
+        addAssignment: (payload) => {
             dispatch(
-                assignmentActions.addAssignment(paylaod)
+                assignmentActions.addAssignment(payload)
         )
         },
     }

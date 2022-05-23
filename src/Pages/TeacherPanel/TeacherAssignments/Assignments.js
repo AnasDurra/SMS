@@ -1,5 +1,5 @@
 import React, {useEffect} from "react";
-import { Button, Space, Card, List, Row, Col } from 'antd';
+import { Button, Space, Card, List, Row, Col, Empty } from 'antd';
 import { useNavigate, useLocation } from "react-router-dom";
 import * as actions from '../../../redux/assignments/actions';
 import { connect } from "react-redux";
@@ -14,7 +14,6 @@ function Assignments(props) {
     
     useEffect(() => {
         const user = props.user;
-        console.log(user.data.id)
         props.getAssignments({
             teacher_id: user.data.id
         });
@@ -23,6 +22,7 @@ function Assignments(props) {
     const assignments = props.assignments;
 
     return ( 
+        (assignments !== 0 ?
         <div>
             <List
                 grid={{
@@ -34,7 +34,7 @@ function Assignments(props) {
                     xl: 6,
                     xxl: 3,
                 }}
-                dataSource={assignments}
+                dataSource={assignments ?? []}
                 renderItem={(item) => (
                     <List.Item>
                         <Card 
@@ -45,7 +45,8 @@ function Assignments(props) {
                             </Space>
                         }
                         hoverable
-                        title={item.title}>{assignments.title ?? []}</Card>
+                        title={item.title}>{item.content}
+                        </Card>
                     </List.Item>
                 )}
             />
@@ -60,6 +61,16 @@ function Assignments(props) {
                 >Add Assignment</Button>
             <div style={{ height: '200px' }}></div>
         </div>
+        : <Empty
+        image={Empty.PRESENTED_IMAGE_SIMPLE} 
+        imageStyle={{
+            height: 60,
+        }}
+        >
+        <Button type="primary"
+        onClick={() => navigate('/assignments/create')}
+        >Create Now</Button>
+    </Empty>)
     );
 }
 
@@ -72,9 +83,9 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
-        getAssignments: (paylaod) => {
+        getAssignments: (payload) => {
         dispatch(
-            actions.getAssignments(paylaod)
+            actions.getAssignments(payload)
             )
         },
     }

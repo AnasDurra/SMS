@@ -4,6 +4,7 @@ import * as actions from './actions';
 import AxiosInstance from "../axiosInstance";
 
 const getAssignments= (payload) => {
+    console.log(payload)
     return AxiosInstance().post('assignment/get_teacher', payload);
 }
 
@@ -11,12 +12,12 @@ const addAssignment = (payload) => {
     return AxiosInstance().post('assignment/add', payload);
 }
 
-function* getAssignmentsSaga ({paylaod}) {
+function* getAssignmentsSaga ({payload}) {
     try {
-        const response = yield call(getAssignments, paylaod);
+        const response = yield call(getAssignments, payload);
         console.log(response);
         yield put(actions.getAssignmentsSuccess({
-            assignments: response.data
+            assignments: response.data.teacher.assignments
         }));
     }
     catch(error) {
