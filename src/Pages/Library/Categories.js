@@ -1,4 +1,4 @@
-import { Button, Table } from "antd";
+import { Button, Table, Tag, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -11,7 +11,22 @@ const columns = [
         title: 'Category',
         key: 'categoryName',
         dataIndex: 'name',
-    }
+    },
+    {
+        title: 'Books Num',
+        key: 'categoryBooks',
+        dataIndex: 'books',
+        width: '10%',
+        render: (books) => {
+            return (
+                <Typography
+                    style={{marginLeft: '25px'}}
+                >
+                    {books.length}
+                </Typography>
+            );
+        }
+    },
 ];
 
 
@@ -24,6 +39,8 @@ function Categoreis(props) {
     }, []);
 
     const categories = props.categories;
+
+    console.log(categories);
 
     const onCreate = (values) => {
         console.log(values);
