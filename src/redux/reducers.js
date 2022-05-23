@@ -16,7 +16,11 @@ import absentsReducer from "./absents/reducer";
 import assignmentsReducer from "./assignments/reducer";
 =======
 import categoriesReducer from "./category/reducer";
+<<<<<<< Updated upstream
 >>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
+=======
+import booksReducer from "./books/reducer";
+>>>>>>> Stashed changes
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -36,5 +40,9 @@ export default combineReducers({
     assignmentsReducer: assignmentsReducer,
 =======
     categoriesReducer: categoriesReducer,
+<<<<<<< Updated upstream
 >>>>>>> 6bbcbe4c1a32740992eb69394bda868d999fc431
+=======
+    booksReducer: booksReducer,
+>>>>>>> Stashed changes
 });

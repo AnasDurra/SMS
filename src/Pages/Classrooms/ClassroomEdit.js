@@ -30,7 +30,8 @@ function ClassroomEdit(props) {
     });
 
     let selectedStudents = [];
-    currentRoom.students.map(s => selectedStudents = selectedStudents.concat(s.user_id));
+    currentRoom.students.map(s => selectedStudents = selectedStudents.concat(s.id));
+    console.log(currentRoom);
 
 
     useEffect(() => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Descriptions, Typography, Alert, Table } from "antd";
+import { Descriptions, Typography, Alert, Table, PageHeader } from "antd";
 import { connect } from "react-redux";
 import * as parentsActions from './../../redux/parents/actions';
 import * as studentsActions from './../../redux/Students/actions';
@@ -107,7 +107,8 @@ function ParentDetails (props) {
     return (
         (students.length !== 0 ?
             <div>
-                <Descriptions title="Parent Info : " layout="vertical" bordered>
+                <PageHeader title="Parent Info :" onBack={() => navigate(-1)} />
+                <Descriptions layout="vertical" bordered>
                         <Descriptions.Item span={3} label="Name">
                             <Typography.Text
                                 editable={{

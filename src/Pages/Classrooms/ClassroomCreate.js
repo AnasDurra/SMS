@@ -143,8 +143,8 @@ function ClassroomCreate(props) {
                                         message: 'ClassRoom Name is required',
                                     },
                                     {
-                                        pattern: /^[a-zA-Z\s]+$/,
-                                        message: 'ClassRoom Name can only include letters.',
+                                        pattern: /^[a-zA-Z0-9\s]+$/,
+                                        message: 'ClassRoom Name can only include letters and numbers.',
                                     },
                                 ]}
                             >
@@ -196,12 +196,12 @@ function ClassroomCreate(props) {
                                 initialValue={[]}
                                 name="students_id"
                                 label="Students : "
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: 'Please Select Students',
-                                    },
-                                ]}
+                                // rules={[
+                                //     {
+                                //         required: true,
+                                //         message: 'Please Select Students',
+                                //     },
+                                // ]}
                             >
                                 <Select
                                     disabled={classId === 0}

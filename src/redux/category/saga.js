@@ -9,7 +9,16 @@ const getCategories = () => {
 }
 
 const addCategory = (payload) => {
-    return AxiosInstance().post('categories/add', payload    );
+    return AxiosInstance().post('categories/add', payload);
+}
+
+const editCategory = (payload) => {
+    return AxiosInstance().post('categories/update', payload);
+}
+
+const deleteCategory = (payload) => {
+    console.log(payload);
+    return AxiosInstance().post('categories/delete', payload);
 }
 
 function* getCategoriesSaga () {
@@ -44,6 +53,40 @@ function* addCategorySaga ({payload}) {
     }
 }
 
+function* editCategorySaga ({payload}) {
+    try {
+        const response = yield call(editCategory, payload);
+        console.log(response);
+        yield call(handleResponse, 'Updated');
+        yield put(actions.editCategorySuccess({
+            category: response.data.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleError, error);
+        yield put(actions.editCategoryFailed({
+            error: error
+        }));
+    }
+}
+
+function* deleteCategorySaga ({payload}) {
+    try {
+        const response = yield call(deleteCategory, payload);
+        console.log(response);
+        yield call(handleResponse, 'Deleted');
+        yield put(actions.deleteCategorySuccess({
+            category: response.data.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleError, error);
+        yield put(actions.deleteCategoryFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetCategories () {
     yield takeEvery(actionTypes.GET_CATEGORIES, getCategoriesSaga);
 }
@@ -52,10 +95,20 @@ function* watchAddCategory () {
     yield takeEvery(actionTypes.ADD_CATEGORY, addCategorySaga);
 }
 
+function* watchEditCategory () {
+    yield takeEvery(actionTypes.EDIT_CATEGORY, editCategorySaga);
+}
+
+function* watchDeleteCategory () {
+    yield takeEvery(actionTypes.DELETE_CATEGORY, deleteCategorySaga);
+}
+
 function* CategoriesSaga() {
     yield all([
         fork(watchAddCategory),
         fork(watchGetCategories),
+        fork(watchEditCategory),
+        fork(watchDeleteCategory),
     ]);
 }
 

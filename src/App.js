@@ -39,6 +39,10 @@ import EditSchedule from "./Pages/Schedule/EditSchedule";
 import Absents from "./Pages/Absents/Absents";
 import ClassroomAbsents from "./Pages/Absents/ClassroomAbsents";
 import Categoreis from "./Pages/Library/Categories";
+import CategoryDetails from "./Pages/Library/CategoryDetails";
+import Books from "./Pages/Library/Books";
+import BookAdd from "./Pages/Library/BookAdd";
+import BookEdit from "./Pages/Library/BookEdit";
 
 
 const ProtectedRoute = ({
@@ -63,6 +67,10 @@ function App(props) {
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/absents" element={<Absents />} />
             <Route exact path="/categories" element={<Categoreis />} />
+            <Route exact path="/categories/:id" element={<CategoryDetails />} />
+            <Route exact path="/books" element={<Books />} />
+            <Route exact path="/book/add" element={<BookAdd />} />
+            <Route exact path="/book/edit/:id" element={<BookEdit />} />
             <Route exact path="/absents/classroom/:id" element={<ClassroomAbsents />} />
             <Route exact path="/create/schedule" element={<Schedule />} />
             <Route exact path="/edit/schedule/:id" element={<EditSchedule />} />

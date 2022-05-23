@@ -1,0 +1,137 @@
+import { DeleteOutlined, DownloadOutlined, EditOutlined } from "@ant-design/icons";
+import { Button, Table, Tag } from "antd";
+import React, { useEffect } from "react";
+import { connect } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import PageLabel from "../../Components/PageLabel";
+import * as booksActions from './../../redux/books/actions';
+
+const colors = ['geekblue', 'green', 'red', 'cyan', 'orange'];
+
+function Books(props) {
+
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        props.getBooks();
+    }, [])
+
+    const books = props.books;
+
+    console.log(books);
+
+    const handleDownload = (record) => {
+        props.downloadBook({
+            fileName: record.file
+        })
+        console.log(record);
+    }
+
+    const handleEdit = (record) => {
+        console.log(record);
+        navigate('/book/edit/' + record.id, {state: record});
+    }
+
+    const handleDelete = (record) => {
+        console.log(record);
+        props.deleteBook({
+            id: record.id
+        })
+    }
+
+    const columns = [
+        {
+            title: 'Name',
+            dataIndex: 'name',
+            key: 'bookName'
+        },
+        {
+            title: 'Category',
+            key: 'category',
+            dataIndex: 'categories',
+            width: '50%',
+            render: (_, { categories }) => (
+                <>
+                    {categories.map(c => {
+                        // let color = c.name.length > 5 ? 'geekblue' : 'green';
+                        let color = colors[Math.floor(Math.random() * colors.length)];
+                        if (c === 'loser') {
+                            color = 'volcano';
+                        }
+                        return (
+                            <Tag color={color} key={c.id}>
+                                {c.name.toUpperCase()}
+                            </Tag>
+                        );
+                    })}
+                </>
+            ),
+        },
+        {
+            title: 'Actions',
+            key: 'downloadBook',
+            width: '15%',
+            render: (record) => (
+                <div>
+                    <DownloadOutlined
+                        style={{ paddingLeft: '10px' }}
+                        onClick={() => handleDownload(record)} />
+                    <EditOutlined
+                        style={{ paddingLeft: '10px' }}
+                        onClick={() => handleEdit(record)} />
+                    <DeleteOutlined
+                        style={{ paddingLeft: '10px' }}
+                        onClick={() => handleDelete(record)} />
+                </div>
+            )
+        },
+    ];
+
+    return (
+        <div>
+            <PageLabel name="All Books" />
+            <Table
+                columns={columns}
+                dataSource={books ?? []}
+                rowKey="id"
+            />
+            <div style={{ height: '100px' }}></div>
+            <Button
+                style={{ position: 'absolute', right: '60px' }}
+                type="primary"
+                onClick={() => navigate('/book/add')}
+            >
+                Add Book
+            </Button>
+            <div style={{ height: '100px' }}></div>
+        </div>
+    );
+}
+
+const mapStateToProps = state => {
+    return {
+        books: state.booksReducer.books,
+    }
+}
+
+const mapDispatchToProps = dispatch => {
+    return {
+        getBooks: () => {
+            dispatch(
+                booksActions.getBooks()
+            )
+        },
+        downloadBook: (payload) => {
+            dispatch(
+                booksActions.downloadBook(payload)
+            )
+        },
+        deleteBook: (payload) => {
+            dispatch(
+                booksActions.deleteBook(payload)
+            )
+        },
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Books);

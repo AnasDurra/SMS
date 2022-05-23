@@ -21,7 +21,7 @@ function Categoreis(props) {
 
     useEffect(() => {
         props.getCategories();
-    },[]);
+    }, []);
 
     const categories = props.categories;
 
@@ -29,6 +29,10 @@ function Categoreis(props) {
         console.log(values);
         props.addCategory(values);
         setIsModalVisible(false);
+    }
+
+    const toDetails = (record) => {
+        navigate('/categories/' + record.id, { state: record });
     }
 
 
@@ -39,6 +43,11 @@ function Categoreis(props) {
                 rowKey="id"
                 columns={columns}
                 dataSource={categories ?? []}
+                onRow={(record, rowIndex) => {
+                    return {
+                        onClick: event => toDetails(record)
+                    };
+                }}
             />
             <div style={{ height: '100px' }}></div>
             <Button

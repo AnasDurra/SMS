@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader, Row, Col } from "antd";
+import { Button, Descriptions, Table, Typography, Statistic, Spin, PageHeader, Row, Col, Divider } from "antd";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
@@ -41,6 +41,8 @@ function ClassroomsDetails(props) {
     if (classes) {
         roomClass = classes.find(c => c.id === currentClassroom.class_id);
     }
+
+    console.log(currentClassroom);
 
     const handleDelete = (id) => {
         props.deleteClassroom({
@@ -225,11 +227,11 @@ function ClassroomsDetails(props) {
                             </Button>
                         }
                     </Descriptions.Item>
-                </Descriptions>
-
+                </Descriptions> 
+                <Divider />
                 <div style={{ height: '30px' }}></div>
                 <Button
-                    style={{ position: 'absolute', right: '255px', width: '80px' }}
+                    style={{ position: 'absolute', right: '255px', width: '120px' }}
                     type="primary"
                     onClick={() =>
                         navigate('/classroom/' + currentClassroom.id + '/edit',
@@ -237,7 +239,7 @@ function ClassroomsDetails(props) {
                         )
                     }
                 >
-                    Edit
+                    Edit Classroom
                 </Button>
                 <DeleteConfirm confirm={() => handleDelete(currentClassroom.id)}>
                     <Button
