@@ -1,4 +1,4 @@
-import { Table } from "antd";
+import { PageHeader, Table } from "antd";
 import React, { useEffect } from "react";
 import PageLabel from './../../Components/PageLabel';
 import { connect } from "react-redux";
@@ -41,7 +41,8 @@ function Parents (props) {
     return (
         (parents ? 
             <div>
-                <PageLabel name={"Parents"} />
+                {/* <PageLabel name={"Parents"} /> */}
+                <PageHeader title='Books' />
                 <Table 
                     rowKey="id"
                     columns={columns} 

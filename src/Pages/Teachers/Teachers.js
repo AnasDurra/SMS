@@ -1,4 +1,4 @@
-import { Button, Table } from "antd";
+import { Button, PageHeader, Table } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -36,7 +36,8 @@ function Teachers(props) {
 
     return (
         <div>
-            <PageLabel name="All Teachers" />
+            {/* <PageLabel name="All Teachers" /> */}
+            <PageHeader title='Teachers' />
             <Table
                 rowKey="id"
                 columns={columns}

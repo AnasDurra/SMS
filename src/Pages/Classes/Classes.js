@@ -2,7 +2,7 @@ import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/classes/actions';
 
-import { Table, Button } from "antd";
+import { Table, Button, PageHeader } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 import PageLabel from "../../Components/PageLabel";
@@ -43,7 +43,8 @@ function Classes(props) {
   const classes = props.classes
   return (
     <div>
-      <PageLabel name='All Classes' />
+      {/* <PageLabel name='All Classes' /> */}
+      <PageHeader title='Classes' />
       <Table
         rowKey='id'
         dataSource={classes ?? []}

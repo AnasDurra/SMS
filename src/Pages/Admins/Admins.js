@@ -1,5 +1,5 @@
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import { Button, Table } from "antd";
+import { Button, PageHeader, Table } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -64,7 +64,8 @@ function Admins(props) {
     return (
         (admins ?
             <div>
-                <PageLabel name="All Admins" />
+                {/* <PageLabel name="All Admins" /> */}
+                <PageHeader title='Admins' />
                 <Table
                     rowKey="id"
                     columns={columns}

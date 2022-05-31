@@ -1,5 +1,5 @@
 import { DeleteOutlined, DownloadOutlined, EditOutlined } from "@ant-design/icons";
-import { Button, Table, Tag } from "antd";
+import { Button, PageHeader, Table, Tag } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -89,7 +89,8 @@ function Books(props) {
 
     return (
         <div>
-            <PageLabel name="All Books" />
+            {/* <PageLabel name="All Books" /> */}
+            <PageHeader title='Books' />
             <Table
                 columns={columns}
                 dataSource={books ?? []}

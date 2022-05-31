@@ -1,4 +1,4 @@
-import { Button, Table } from "antd";
+import { Button, PageHeader, Table } from "antd";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -53,7 +53,8 @@ function Subjects(props) {
   return (
     (subjects ?
       <div>
-        <PageLabel name='All Subjects' />
+        {/* <PageLabel name='All Subjects' /> */}
+        <PageHeader title='Subjects' />
         <Table
           rowKey='id'
           dataSource={subjects ?? []}
