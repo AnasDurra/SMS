@@ -43,6 +43,10 @@ import CategoryDetails from "./Pages/Library/CategoryDetails";
 import Books from "./Pages/Library/Books";
 import BookAdd from "./Pages/Library/BookAdd";
 import BookEdit from "./Pages/Library/BookEdit";
+import Buses from "./Pages/Buses/Buses";
+import BusCreate from "./Pages/Buses/BusCreate";
+import BusDetails from "./Pages/Buses/BusDetails";
+import BusEdit from "./Pages/Buses/BusEdit";
 
 
 const ProtectedRoute = ({
@@ -71,6 +75,10 @@ function App(props) {
             <Route exact path="/books" element={<Books />} />
             <Route exact path="/book/add" element={<BookAdd />} />
             <Route exact path="/book/edit/:id" element={<BookEdit />} />
+            <Route exact path="/buses" element={<Buses />} />
+            <Route exact path="/bus/create" element={<BusCreate />} />
+            <Route exact path="/buses/:id" element={<BusDetails />} />
+            <Route exact path="/buses/:id/edit" element={<BusEdit />} />
             <Route exact path="/absents/classroom/:id" element={<ClassroomAbsents />} />
             <Route exact path="/create/schedule" element={<Schedule />} />
             <Route exact path="/edit/schedule/:id" element={<EditSchedule />} />

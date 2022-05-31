@@ -15,6 +15,7 @@ import AbsentsSaga from './absents/saga';
 import AssignmentsSaga from './assignments/saga';
 import CategoriesSaga from './category/saga';
 import BooksSaga from './books/saga';
+import BusesSaga from './buses/saga';
 
 export default function* rootSaga() {
     yield all([
@@ -34,5 +35,6 @@ export default function* rootSaga() {
         AssignmentsSaga(),
         CategoriesSaga(),
         BooksSaga(),
+        BusesSaga(),
     ]);
 }

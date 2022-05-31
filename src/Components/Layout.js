@@ -1,6 +1,6 @@
 import { React, useState } from 'react';
 import { Button, Dropdown, Layout, Menu } from 'antd';
-import { BookOutlined, CalendarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -154,6 +154,18 @@ function BasicLayout(props) {
             }>
             <Menu.Item key='17' onClick={() => navigate('/categories')} >Categories</Menu.Item>
             <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
+          </SubMenu>
+
+          <SubMenu
+            key='sub8'
+            title={
+              <span>
+                <CarOutlined />
+                <span>Transportation</span>
+              </span>
+            }>
+            <Menu.Item key='19' onClick={() => navigate('/buses')} >Buses</Menu.Item>
+            <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
           </SubMenu>
 
         </Menu>

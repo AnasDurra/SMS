@@ -16,6 +16,7 @@ import assignmentsReducer from "./assignments/reducer";
 
 import categoriesReducer from "./category/reducer";
 import booksReducer from "./books/reducer";
+import busesReducer from "./buses/reducer";
 
 
 export default combineReducers({
@@ -35,4 +36,5 @@ export default combineReducers({
     assignmentsReducer: assignmentsReducer,
     categoriesReducer: categoriesReducer,
     booksReducer: booksReducer,
+    busesReducer: busesReducer,
 });
