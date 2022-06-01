@@ -2,23 +2,62 @@ import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/classes/actions';
 
-import { Table, Button, PageHeader } from "antd";
+import { Table, Button, PageHeader, Input, Space } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 import PageLabel from "../../Components/PageLabel";
+import { SearchOutlined } from "@ant-design/icons";
 
 const columns = [
   {
     title: 'Class Name',
     dataIndex: 'name', //which attribute to show from the object
     key: 'className', //column id
-    filters: [
-      {
-        text: 'Hadi',
-        value: 'Fourth'
-      }
-    ],
-    onFilter: (value, record) => record.name.indexOf(value) !== -1,
+    filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+      return (
+        <div style={{ padding: 8 }}>
+          <Input
+            style={{ marginBottom: 8, display: 'block' }}
+            placeholder="Search For Student"
+            value={selectedKeys[0]}
+            onChange={(e) => {
+              setSelectedKeys(e.target.value ? [e.target.value] : []);
+              confirm({ closed: false });
+            }}
+            onPressEnter={() => {
+              confirm();
+            }}
+            onBlur={() => {
+              confirm();
+            }}
+          />
+          <Space>
+            <Button
+              size="small"
+              style={{ width: 90 }}
+              type="primary"
+              onClick={() => confirm()}
+              icon={<SearchOutlined />}
+            >
+              Search
+            </Button>
+            <Button
+              size="small"
+              style={{ width: '90px' }}
+              onClick={() => clearFilters({ confirm: true, closed: false })}
+            >
+              Reset
+            </Button>
+          </Space>
+        </div>
+      )
+    },
+    filterIcon: () => {
+      return <SearchOutlined />
+    },
+    onFilter: (value, record) => {
+      return record.name.toLowerCase().includes(value.toLowerCase());
+    }
   }
 ];
 

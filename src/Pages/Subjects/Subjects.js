@@ -1,11 +1,10 @@
-import { Button, PageHeader, Table } from "antd";
+import { Button, PageHeader, Table, Input, Space } from "antd";
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as subjectActions from '../../redux/subjects/actions';
 import PageLabel from "../../Components/PageLabel";
 import NewSubjectModal from "./NewSubjectModal";
-import { DeleteOutlined } from "@ant-design/icons";
+import { DeleteOutlined, SearchOutlined } from "@ant-design/icons";
 import Spinner from "../../Components/Spinner";
 
 function Subjects(props) {
@@ -15,7 +14,6 @@ function Subjects(props) {
 
   let subjects = props.subjects;
 
-  const navigate = useNavigate();
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const onCreate = (values) => {
@@ -37,6 +35,53 @@ function Subjects(props) {
       title: 'Subject Name',
       dataIndex: 'name',
       key: 'subjectName',
+      sorter: (a, b) => a.name.length - b.name.length,
+      sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+      filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+        return (
+          <div style={{ padding: 8 }}>
+            <Input
+              style={{ marginBottom: 8, display: 'block' }}
+              placeholder="Search For Student"
+              value={selectedKeys[0]}
+              onChange={(e) => {
+                setSelectedKeys(e.target.value ? [e.target.value] : []);
+                confirm({ closed: false });
+              }}
+              onPressEnter={() => {
+                confirm();
+              }}
+              onBlur={() => {
+                confirm();
+              }}
+            />
+            <Space>
+              <Button
+                size="small"
+                style={{ width: 90 }}
+                type="primary"
+                onClick={() => confirm()}
+                icon={<SearchOutlined />}
+              >
+                Search
+              </Button>
+              <Button
+                size="small"
+                style={{ width: '90px' }}
+                onClick={() => clearFilters({ confirm: true, closed: false })}
+              >
+                Reset
+              </Button>
+            </Space>
+          </div>
+        )
+      },
+      filterIcon: () => {
+        return <SearchOutlined />
+      },
+      onFilter: (value, record) => {
+        return record.name.toLowerCase().includes(value.toLowerCase());
+      }
     },
     {
       title: 'Delete',

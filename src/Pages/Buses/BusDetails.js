@@ -1,4 +1,5 @@
-import { Button, Descriptions, PageHeader, Table, Typography } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
+import { Button, Descriptions, PageHeader, Table, Typography, Space, Input } from "antd";
 import React from "react";
 import { connect } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -10,8 +11,54 @@ const columns = [
         title: 'Student Name',
         dataIndex: ['user', 'name'],
         key: 'studentName',
-        sorter: (a, b) => a.name.length - b.name.length,
-        sortDirections: ['ascend', 'descend', 'ascend'] //To prevent going to default
+        sorter: (a, b) => a.user.name.length - b.user.name.length,
+        sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+        filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+            return (
+                <div style={{ padding: 8 }}>
+                    <Input
+                        style={{ marginBottom: 8, display: 'block' }}
+                        placeholder="Search For Student"
+                        value={selectedKeys[0]}
+                        onChange={(e) => {
+                            setSelectedKeys(e.target.value ? [e.target.value] : []);
+                            confirm({ closed: false });
+                        }}
+                        onPressEnter={() => {
+                            confirm();
+                        }}
+                        onBlur={() => {
+                            confirm();
+                        }}
+                    />
+                    <Space>
+                        <Button
+                            size="small"
+                            style={{ width: 90 }}
+                            type="primary"
+                            onClick={() => confirm()}
+                            icon={<SearchOutlined />}
+                        >
+                            Search
+                        </Button>
+                        <Button
+                            size="small"
+                            style={{ width: '90px' }}
+                            onClick={() => clearFilters({ confirm: true, closed: false })}
+                        >
+                            Reset
+                        </Button>
+                    </Space>
+                </div>
+            )
+        },
+        filterIcon: () => {
+            return <SearchOutlined />
+        },
+        onFilter: (value, record) => {
+            // console.log(record);
+            return record.user.name.toLowerCase().includes(value.toLowerCase());
+        }
     },
     {
         title: 'Phone Number',
@@ -32,7 +79,7 @@ const addressColumns = [
             <Typography>
                 {record}
             </Typography>
-          )
+        )
     },
 ];
 
@@ -94,7 +141,7 @@ function BusDetails(props) {
             <Button
                 style={{ position: 'absolute', right: '240px', width: '80px' }}
                 type="primary"
-                onClick={() => 
+                onClick={() =>
                     navigate('/buses/' + currentBus.id + '/edit',
                         { state: currentBus }
                     )

@@ -1,14 +1,14 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-import { Button, Descriptions, Table, Typography, Statistic, PageHeader, Row, Col, Divider } from "antd";
+import { Button, Descriptions, Table, Typography, Statistic, PageHeader, Row, Col, Divider, Input, Space } from "antd";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as classActions from '../../redux/classes/actions';
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as teacherActions from './../../redux/teachers/actions';
 import * as scheduleActions from './../../redux/schedule/actions';
 import Spinner from "../../Components/Spinner";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
 
 const days = [{ name: 'Sunday' }, { name: 'Monday' }, { name: 'Tuesday' }, { name: 'Wednesday' }, { name: 'Thursday' }]
 
@@ -59,7 +59,52 @@ function ClassroomsDetails(props) {
                 dataIndex: 'subject_name',
                 key: 'parentName',
                 sorter: (a, b) => a.subject_name.length - b.subject_name.length,
-                sortDirections: ['ascend', 'descend', 'ascend']
+                sortDirections: ['ascend', 'descend', 'ascend'],
+                filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+                    return (
+                        <div style={{ padding: 8 }}>
+                            <Input
+                                style={{ marginBottom: 8, display: 'block' }}
+                                placeholder="Search For Student"
+                                value={selectedKeys[0]}
+                                onChange={(e) => {
+                                    setSelectedKeys(e.target.value ? [e.target.value] : []);
+                                    confirm({ closed: false });
+                                }}
+                                onPressEnter={() => {
+                                    confirm();
+                                }}
+                                onBlur={() => {
+                                    confirm();
+                                }}
+                            />
+                            <Space>
+                                <Button
+                                    size="small"
+                                    style={{ width: 90 }}
+                                    type="primary"
+                                    onClick={() => confirm()}
+                                    icon={<SearchOutlined />}
+                                >
+                                    Search
+                                </Button>
+                                <Button
+                                    size="small"
+                                    style={{ width: '90px' }}
+                                    onClick={() => clearFilters({ confirm: true, closed: false })}
+                                >
+                                    Reset
+                                </Button>
+                            </Space>
+                        </div>
+                    )
+                },
+                filterIcon: () => {
+                    return <SearchOutlined />
+                },
+                onFilter: (value, record) => {
+                    return record.subject_name.toLowerCase().includes(value.toLowerCase());
+                }
             },
             {
                 title: 'Teacher',
@@ -82,8 +127,53 @@ function ClassroomsDetails(props) {
             title: 'Name',
             dataIndex: ['name'],
             key: 'studentName',
-            sorter: (a, b) => a.subject_name.length - b.subject_name.length,
-            sortDirections: ['ascend', 'descend', 'ascend']
+            sorter: (a, b) => a.name.length - b.name.length,
+            sortDirections: ['ascend', 'descend', 'ascend'],
+            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+                return (
+                    <div style={{ padding: 8 }}>
+                        <Input
+                            style={{ marginBottom: 8, display: 'block' }}
+                            placeholder="Search For Student"
+                            value={selectedKeys[0]}
+                            onChange={(e) => {
+                                setSelectedKeys(e.target.value ? [e.target.value] : []);
+                                confirm({ closed: false });
+                            }}
+                            onPressEnter={() => {
+                                confirm();
+                            }}
+                            onBlur={() => {
+                                confirm();
+                            }}
+                        />
+                        <Space>
+                            <Button
+                                size="small"
+                                style={{ width: 90 }}
+                                type="primary"
+                                onClick={() => confirm()}
+                                icon={<SearchOutlined />}
+                            >
+                                Search
+                            </Button>
+                            <Button
+                                size="small"
+                                style={{ width: '90px' }}
+                                onClick={() => clearFilters({ confirm: true, closed: false })}
+                            >
+                                Reset
+                            </Button>
+                        </Space>
+                    </div>
+                )
+            },
+            filterIcon: () => {
+                return <SearchOutlined />
+            },
+            onFilter: (value, record) => {
+                return record.name.toLowerCase().includes(value.toLowerCase());
+            }
         },
         {
             title: 'Phone Number',
@@ -181,6 +271,7 @@ function ClassroomsDetails(props) {
                                     onClick: event => console.log(record)
                                 }
                             }}
+                            pagination={false}
                         />
                     </Descriptions.Item>
                     <Descriptions.Item span={3} label="Students">
@@ -195,6 +286,7 @@ function ClassroomsDetails(props) {
                                     }
                                 }
                             }}
+                            pagination={false}
                         />
                     </Descriptions.Item>
 
@@ -227,7 +319,7 @@ function ClassroomsDetails(props) {
                             </Button>
                         }
                     </Descriptions.Item>
-                </Descriptions> 
+                </Descriptions>
                 <Divider />
                 <div style={{ height: '30px' }}></div>
                 <Button

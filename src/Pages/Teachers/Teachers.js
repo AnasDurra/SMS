@@ -1,4 +1,5 @@
-import { Button, PageHeader, Table } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
+import { Button, PageHeader, Table, Input, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -11,7 +12,52 @@ const columns = [
         dataIndex: 'name',
         key: 'teacherName',
         sorter: (a, b) => a.name.length - b.name.length,
-        sortDirections: ['ascend', 'descend', 'ascend']
+        sortDirections: ['ascend', 'descend', 'ascend'],
+        filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+            return (
+                <div style={{ padding: 8 }}>
+                    <Input
+                        style={{ marginBottom: 8, display: 'block' }}
+                        placeholder="Search For Student"
+                        value={selectedKeys[0]}
+                        onChange={(e) => {
+                            setSelectedKeys(e.target.value ? [e.target.value] : []);
+                            confirm({ closed: false });
+                        }}
+                        onPressEnter={() => {
+                            confirm();
+                        }}
+                        onBlur={() => {
+                            confirm();
+                        }}
+                    />
+                    <Space>
+                        <Button
+                            size="small"
+                            style={{ width: 90 }}
+                            type="primary"
+                            onClick={() => confirm()}
+                            icon={<SearchOutlined />}
+                        >
+                            Search
+                        </Button>
+                        <Button
+                            size="small"
+                            style={{ width: '90px' }}
+                            onClick={() => clearFilters({ confirm: true, closed: false })}
+                        >
+                            Reset
+                        </Button>
+                    </Space>
+                </div>
+            )
+        },
+        filterIcon: () => {
+            return <SearchOutlined />
+        },
+        onFilter: (value, record) => {
+            return record.name.toLowerCase().includes(value.toLowerCase());
+        }
     },
     {
         title: 'Phone Number',
@@ -61,18 +107,18 @@ function Teachers(props) {
 
 const mapStateToProps = state => {
     return {
-      teachers: state.teachersReducer.teachers,
+        teachers: state.teachersReducer.teachers,
     }
-  }
-  
-  const mapDispatchToProps = dispatch => {
+}
+
+const mapDispatchToProps = dispatch => {
     return {
-      getTeachers: () => {
-        dispatch(
-          actions.getTeachers()
-        )
-      },
+        getTeachers: () => {
+            dispatch(
+                actions.getTeachers()
+            )
+        },
     }
-  }
+}
 
 export default connect(mapStateToProps, mapDispatchToProps)(Teachers);

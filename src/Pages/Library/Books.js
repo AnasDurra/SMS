@@ -1,5 +1,5 @@
-import { DeleteOutlined, DownloadOutlined, EditOutlined } from "@ant-design/icons";
-import { Button, PageHeader, Table, Tag } from "antd";
+import { DeleteOutlined, DownloadOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
+import { Button, Input, PageHeader, Table, Tag, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -29,7 +29,7 @@ function Books(props) {
 
     const handleEdit = (record) => {
         console.log(record);
-        navigate('/book/edit/' + record.id, {state: record});
+        navigate('/book/edit/' + record.id, { state: record });
     }
 
     const handleDelete = (record) => {
@@ -43,7 +43,52 @@ function Books(props) {
         {
             title: 'Name',
             dataIndex: 'name',
-            key: 'bookName'
+            key: 'bookName',
+            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+                return (
+                    <div style={{ padding: 8 }}>
+                        <Input
+                            style={{ marginBottom: 8, display: 'block' }}
+                            placeholder="Search For Student"
+                            value={selectedKeys[0]}
+                            onChange={(e) => {
+                                setSelectedKeys(e.target.value ? [e.target.value] : []);
+                                confirm({ closed: false });
+                            }}
+                            onPressEnter={() => {
+                                confirm();
+                            }}
+                            onBlur={() => {
+                                confirm();
+                            }}
+                        />
+                        <Space>
+                            <Button
+                                size="small"
+                                style={{ width: 90 }}
+                                type="primary"
+                                onClick={() => confirm()}
+                                icon={<SearchOutlined />}
+                            >
+                                Search
+                            </Button>
+                            <Button
+                                size="small"
+                                style={{ width: '90px' }}
+                                onClick={() => clearFilters({ confirm: true, closed: false })}
+                            >
+                                Reset
+                            </Button>
+                        </Space>
+                    </div>
+                )
+            },
+            filterIcon: () => {
+                return <SearchOutlined />
+            },
+            onFilter: (value, record) => {
+                return record.name.toLowerCase().includes(value.toLowerCase());
+            }
         },
         {
             title: 'Category',

@@ -1,4 +1,5 @@
-import { Button, PageHeader, Table } from "antd";
+import { Button, PageHeader, Table, Input, Space } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +12,51 @@ const columns = [
         key: 'busName',
         //   sorter: (a, b) => a.name.length - b.name.length,
         //   sortDirections: ['ascend', 'descend', 'ascend'] //To prevent going to default
+        filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+            return (
+                <div style={{ padding: 8 }}>
+                    <Input
+                        style={{ marginBottom: 8, display: 'block' }}
+                        placeholder="Search For Student"
+                        value={selectedKeys[0]}
+                        onChange={(e) => {
+                            setSelectedKeys(e.target.value ? [e.target.value] : []);
+                            confirm({ closed: false });
+                        }}
+                        onPressEnter={() => {
+                            confirm();
+                        }}
+                        onBlur={() => {
+                            confirm();
+                        }}
+                    />
+                    <Space>
+                        <Button
+                            size="small"
+                            style={{ width: 90 }}
+                            type="primary"
+                            onClick={() => confirm()}
+                            icon={<SearchOutlined />}
+                        >
+                            Search
+                        </Button>
+                        <Button
+                            size="small"
+                            style={{ width: '90px' }}
+                            onClick={() => clearFilters({ confirm: true, closed: false })}
+                        >
+                            Reset
+                        </Button>
+                    </Space>
+                </div>
+            )
+        },
+        filterIcon: () => {
+            return <SearchOutlined />
+        },
+        onFilter: (value, record) => {
+            return record.name.toLowerCase().includes(value.toLowerCase());
+        }
     },
     {
         title: 'Supervisor Phone Number',
@@ -31,7 +77,7 @@ function Buses(props) {
     const buses = props.buses;
 
     const toDetails = (record) => {
-        navigate('/buses/' + record.id, {state: record});
+        navigate('/buses/' + record.id, { state: record });
     }
 
     return (
