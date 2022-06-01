@@ -88,7 +88,7 @@ function Parents(props) {
     (parents ?
       <div>
         {/* <PageLabel name={"Parents"} /> */}
-        <PageHeader title='Books' />
+        <PageHeader title='Parents' />
         <Table
           rowKey="id"
           columns={columns}

@@ -1,4 +1,4 @@
-import { Button, Input, Table, Typography, Space } from "antd";
+import { Button, Input, Table, Typography, Space, PageHeader } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -102,7 +102,8 @@ function Categoreis(props) {
     return (
         (categories ?
             <div>
-                <PageLabel name="Categoreis" />
+                {/* <PageLabel name="Categoreis" /> */}
+                <PageHeader title="Categories" />
                 <Table
                     rowKey="id"
                     columns={columns}

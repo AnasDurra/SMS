@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Typography, Divider, Modal, Button, Select, Space, Input } from "antd";
+import { Table, Typography, Divider, Modal, Button, Select, Space, Input, PageHeader } from "antd";
 import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -32,7 +32,11 @@ function ClassDetails(props) {
   currentClass = classes.find(c => c.id == location.state.id);
 
   const changeName = (name) => {
-    props.updateClassName({ id: location.state.id, name: name });
+    if (name == currentClass.name) {
+      console.log(name);
+    } else {
+      props.updateClassName({ id: location.state.id, name: name });
+    }
   };
 
   const columns = [
@@ -163,17 +167,22 @@ function ClassDetails(props) {
   return (
     (currentClass ?
       <div>
-        <Typography.Title
-          editable={{
-            onChange: changeName,
-            tooltip: 'click to edit class name',
-            icon: <EditOutlined style={{ fontSize: '25px' }} />
-          }}
-          style={{ fontSize: '40px' }}
-        >
-          {currentClass.name}
-        </Typography.Title>
-        <Divider />
+        <PageHeader
+          onBack={() => navigate(-1)}
+          title={
+            <Typography.Title
+              editable={{
+                onChange: changeName,
+                tooltip: 'click to edit class name',
+                icon: <EditOutlined style={{ fontSize: '15px' }} />
+              }}
+              style={{ fontSize: '18px', marginTop: '10px' }}
+            >
+              {currentClass.name}
+            </Typography.Title>
+          } />
+
+        {/* <Divider /> */}
         <Table
           rowKey="id"
           dataSource={currentClass.subjects}

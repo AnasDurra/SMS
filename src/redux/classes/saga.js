@@ -1,4 +1,4 @@
-import {all, fork, takeEvery, call, put} from "redux-saga/effects";
+import {all, fork, takeEvery, takeLatest, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import { handleError, handleResponse } from "../helpers";
@@ -140,7 +140,7 @@ function* watchAddClass() {
 }
 
 function* watchUpdateClassName() {
-    yield takeEvery(actionTypes.UPDATE_CLASS_NAME, updateClassNameSaga);
+    yield takeLatest(actionTypes.UPDATE_CLASS_NAME, updateClassNameSaga);
 }
 
 function* watchAddSubjectsToClass() {
