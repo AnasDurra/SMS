@@ -1,0 +1,294 @@
+import React, { useEffect } from "react";
+import { Descriptions, Table, Row, Col, PageHeader, Space, Button, Typography, Input } from 'antd';
+import { useLocation, useNavigate } from "react-router-dom";
+import { connect } from "react-redux";
+import Spinner from '../../../Components/Spinner';
+import * as studentActions from './../../../redux/Students/actions';
+import * as busActions from '../../../redux/buses/actions';
+import * as classroomsActions from '../../../redux/classrooms/actions';
+import * as teacherActions from './../../../redux/teachers/actions';
+import { SearchOutlined } from "@ant-design/icons";
+
+
+const absentsColumns = [
+    {
+        title: 'Unjustified',
+        dataIndex: 'date',
+        key: 'absentDate',
+    },
+];
+
+const absentsColumnsJ = [
+    {
+        title: 'Justified',
+        dataIndex: 'date',
+        key: 'absentDate',
+    },
+];
+
+function ChildrenDetails(props) {
+
+    const location = useLocation();
+    const navigate = useNavigate();
+
+
+    useEffect(() => {
+        props.getStudents();
+        props.getBuses();
+        props.getClassrooms();
+        props.getTeachers();
+    }, [])
+
+    //Student Info
+    let allStudents = [];
+    if (props.students) {
+        allStudents = props.students;
+    }
+    let currentStudent = null;
+    currentStudent = allStudents.find(s => s.id === location.state.id);
+
+    const teachers = props.teachers;
+
+    //Bus Info
+    let busInfo = null;
+    if (props.buses && currentStudent) {
+        busInfo = props.buses.find(b => b.id === currentStudent.student.bus_id);
+    }
+
+    let classroom = null;
+    if (props.classrooms && currentStudent) {
+        classroom = props.classrooms.find(c => c.id === currentStudent.classroom.id);
+    }
+
+    console.log(currentStudent);
+
+    let columns = [];
+    if (teachers.length !== 0 && classroom) {
+        columns = [
+            {
+                title: 'Teacher',
+                dataIndex: 'teacher_id',
+                key: 'tName',
+                render: (teacher_id) => {
+                    const teacher = teachers.find(t => t.id === teacher_id);
+                    return (
+                        <Typography>
+                            {teacher.name}
+                        </Typography>
+                    );
+                },
+            },
+            {
+                title: 'Teacher Phone Number',
+                dataIndex: 'teacher_id',
+                key: 'tPhone',
+                render: (teacher_id) => {
+                    const teacher = teachers.find(t => t.id === teacher_id);
+                    return (
+                        <Typography>
+                            {teacher.phone_num}
+                        </Typography>
+                    );
+                },
+            },
+            {
+                title: 'Subject',
+                dataIndex: 'subject_name',
+                key: 'parentName',
+                // sorter: (a, b) => a.subject_name.length - b.subject_name.length,
+                // sortDirections: ['ascend', 'descend', 'ascend'],
+                // filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+                //     return (
+                //         <div style={{ padding: 8 }}>
+                //             <Input
+                //                 style={{ marginBottom: 8, display: 'block' }}
+                //                 placeholder="Search For Student"
+                //                 value={selectedKeys[0]}
+                //                 onChange={(e) => {
+                //                     setSelectedKeys(e.target.value ? [e.target.value] : []);
+                //                     confirm({ closed: false });
+                //                 }}
+                //                 onPressEnter={() => {
+                //                     confirm();
+                //                 }}
+                //                 onBlur={() => {
+                //                     confirm();
+                //                 }}
+                //             />
+                //             <Space>
+                //                 <Button
+                //                     size="small"
+                //                     style={{ width: 90 }}
+                //                     type="primary"
+                //                     onClick={() => confirm()}
+                //                     icon={<SearchOutlined />}
+                //                 >
+                //                     Search
+                //                 </Button>
+                //                 <Button
+                //                     size="small"
+                //                     style={{ width: '90px' }}
+                //                     onClick={() => clearFilters({ confirm: true, closed: false })}
+                //                 >
+                //                     Reset
+                //                 </Button>
+                //             </Space>
+                //         </div>
+                //     )
+                // },
+                // filterIcon: () => {
+                //     return <SearchOutlined />
+                // },
+                // onFilter: (value, record) => {
+                //     return record.subject_name.toLowerCase().includes(value.toLowerCase());
+                // }
+            },
+        ];
+    }
+
+    let marksColumns = [
+        {
+            title: 'Subject',
+            dataIndex: 'teacher_id',
+            key: 'tName',
+            render: (teacher_id) => {
+                // const teacher = teachers.find(t => t.id === teacher_id);
+                // return (
+                //     <Typography>
+                //         {teacher.name}
+                //     </Typography>
+                // );
+            },
+        },
+        {
+            title: 'Teacher Phone Number',
+            dataIndex: 'teacher_id',
+            key: 'tPhone',
+            render: (teacher_id) => {
+                // const teacher = teachers.find(t => t.id === teacher_id);
+                // return (
+                //     <Typography>
+                //         {teacher.phone_num}
+                //     </Typography>
+                // );
+            },
+        },
+    ];
+
+    return (
+        (currentStudent && classroom ?
+            <div>
+                <Descriptions title={currentStudent.name + ' :'} layout="vertical" bordered>
+                    <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Absents">
+                        <Row>
+                            <Col span={8}>
+                                <Table
+                                    rowKey="id"
+                                    dataSource={currentStudent.student.absents ?? []}
+                                    columns={absentsColumns}
+                                    pagination={false}
+                                />
+                            </Col>
+                            <Col offset={1} span={8} >
+                                <Table
+                                    rowKey="id"
+                                    dataSource={currentStudent.student.absents_j ?? []}
+                                    columns={absentsColumnsJ}
+                                    pagination={false}
+                                />
+                            </Col>
+                        </Row>
+                    </Descriptions.Item>
+                    <Descriptions.Item span={3}>
+                        <Typography style={{ fontSize: '25px' }} >Bus Info : </Typography>
+                    </Descriptions.Item>
+                    {busInfo ?
+                        <Descriptions.Item span={3} label="Bus Supervisor Name">{busInfo.supervisor}</Descriptions.Item>
+                        : null
+                    }
+                    {busInfo ?
+                        <Descriptions.Item span={3} label="Bus Supervisor Phone Number">{busInfo.supervisor_num}</Descriptions.Item>
+                        : null
+                    }
+
+                    <Descriptions.Item span={3}>
+                        <Typography style={{ fontSize: '25px' }} >Teachers : </Typography>
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3}>
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={classroom.teacher_subject ?? []}
+                            onRow={(record) => {
+                                return {
+                                    onClick: event => console.log(record)
+                                }
+                            }}
+                            pagination={false}
+                        />
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3}>
+                        <Typography style={{ fontSize: '25px' }} >Marks : </Typography>
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3}>
+                        <Table
+                            rowKey="id"
+                            columns={marksColumns}
+                            dataSource={currentStudent.student.marks ?? []}
+                            onRow={(record) => {
+                                return {
+                                    onClick: event => console.log(record)
+                                }
+                            }}
+                            pagination={false}
+                        />
+                    </Descriptions.Item>
+                </Descriptions>
+
+                <div style={{ height: '50px' }}></div>
+            </div>
+            : <Spinner />)
+    );
+}
+
+const mapStateToProps = state => {
+    return {
+        classes: state.classesReducer.classes,
+        students: state.studentsReducer.students,
+        buses: state.busesReducer.buses,
+        classrooms: state.classroomsReducer.classrooms,
+        teachers: state.teachersReducer.teachers,
+    }
+}
+
+const mapDispatchToProps = dispatch => {
+    return {
+        getStudents: () => {
+            dispatch(
+                studentActions.getStudents()
+            )
+        },
+        getBuses: () => {
+            dispatch(
+                busActions.getBuses()
+            )
+        },
+        getClassrooms: () => {
+            dispatch(
+                classroomsActions.getCalssrooms()
+            )
+        },
+        getTeachers: () => {
+            dispatch(
+                teacherActions.getTeachers()
+            )
+        },
+    }
+
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(ChildrenDetails);

@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
-import { Descriptions, Button, Table, Row, Col } from 'antd';
+import { Descriptions, Button, Table, Row, Col, Typography, Divider } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as studentActions from './../../redux/Students/actions';
 import * as absentsActions from './../../redux/absents/actions';
+import * as parentsActions from '../../redux/parents/actions';
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import Spinner from '../../Components/Spinner';
 import { DeleteOutlined } from "@ant-design/icons";
@@ -16,6 +17,7 @@ function StudentDetails(props) {
 
     useEffect(() => {
         props.getStudents();
+        props.getParents();
     }, [])
 
     let allStudents = [];
@@ -72,10 +74,10 @@ function StudentDetails(props) {
                     <DeleteOutlined
                         style={{ paddingLeft: '5px' }}
                         onClick={() => handleDeleteAbsent(record.id)} />
-                    <Button 
-                        style={{ marginLeft: '8px' }} 
+                    <Button
+                        style={{ marginLeft: '8px' }}
                         size="small"
-                        onClick={() => handleJustifyAbsent(record.id)} 
+                        onClick={() => handleJustifyAbsent(record.id)}
                     >
                         Justify
                     </Button>
@@ -102,8 +104,17 @@ function StudentDetails(props) {
         },
     ];
 
+    const parents = props.parents;
+    let studentParent = null;
+
+    if (parents && currentStudent) {
+        studentParent = parents.find(p => p.id === currentStudent.parent.user_id);
+    }
+
+    console.log(studentParent);
+
     return (
-        (currentStudent ?
+        (currentStudent && studentParent ?
             <div>
                 <Descriptions title="Student Info : " layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Student Name">{currentStudent.name}</Descriptions.Item>
@@ -132,9 +143,33 @@ function StudentDetails(props) {
                             </Col>
                         </Row>
                     </Descriptions.Item>
+
+                    <Descriptions.Item span={3} label="Username">{currentStudent.username}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Password">{currentStudent.password}</Descriptions.Item>
+
+                    <Descriptions.Item span={3} label={
+                        <Row>
+                            <Typography>
+                                Parent Name
+                            </Typography>
+                            <Button 
+                                style={{ marginLeft: '15px' }} 
+                                size="small"
+                                onClick={() => navigate('/parents/' + studentParent.id, { state: studentParent })}
+                            >
+                                Show Parent
+                            </Button>
+                        </Row>
+                    }>
+                        <Typography>
+                            {studentParent.name}
+                        </Typography>
+                    </Descriptions.Item>
+
                 </Descriptions>
 
-                <div style={{ height: '30px' }}></div>
+                <Divider />
+
                 <Button
                     style={{ position: 'absolute', right: '240px', width: '80px' }}
                     type="primary"
@@ -159,7 +194,7 @@ function StudentDetails(props) {
                         Delete Student
                     </Button>
                 </DeleteConfirm>
-                <div style={{ height: '90px' }}></div>
+                <div style={{ height: '50px' }}></div>
             </div>
             : <Spinner />)
     );
@@ -169,6 +204,7 @@ const mapStateToProps = state => {
     return {
         classes: state.classesReducer.classes,
         students: state.studentsReducer.students,
+        parents: state.parentsReducer.parents,
     }
 }
 
@@ -194,6 +230,11 @@ const mapDispatchToProps = dispatch => {
                 absentsActions.justifyAbsent(paylaod)
             )
         },
+        getParents: () => {
+            dispatch(
+                parentsActions.getParents()
+            )
+        }
     }
 
 }

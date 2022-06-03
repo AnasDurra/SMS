@@ -47,6 +47,8 @@ import Buses from "./Pages/Buses/Buses";
 import BusCreate from "./Pages/Buses/BusCreate";
 import BusDetails from "./Pages/Buses/BusDetails";
 import BusEdit from "./Pages/Buses/BusEdit";
+import HomeParent from "./Pages/ParentPanel/ParentHome/ParentHome";
+import ChildrenDetails from "./Pages/ParentPanel/ChildrenDetail/ChildrenDetails";
 
 
 const ProtectedRoute = ({
@@ -105,6 +107,11 @@ function App(props) {
             <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
             <Route exact path="/events" element={<Cale />} />
           </Route>
+
+          {/* <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} > */}
+            <Route exact path="/parent/home" element={<HomeParent />} />
+            <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
+          {/* </Route>   */}
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
           <Route exact path="/teacher/home/:id" element={<TeacherHome />} />

@@ -11,7 +11,6 @@ function ClassroomEdit(props) {
     const navigate = useNavigate();
     const location = useLocation();
     const currentRoom = location.state;
-    console.log(currentRoom);
 
     const [form] = Form.useForm();
     const { Option } = Select;
@@ -31,7 +30,6 @@ function ClassroomEdit(props) {
 
     let selectedStudents = [];
     currentRoom.students.map(s => selectedStudents = selectedStudents.concat(s.id));
-    console.log(currentRoom);
 
 
     useEffect(() => {
@@ -91,6 +89,8 @@ function ClassroomEdit(props) {
         })
     }
 
+    console.log(currentRoom);
+
     let columns = [];
     if (teachers) {
         columns = [
@@ -115,19 +115,34 @@ function ClassroomEdit(props) {
                         return teacherSubjects.length;
                     })
                     return (
-                        <Select
-                            defaultValue={currentRoom.teacher_subject.find(t => {
-                                return (record.id == t.subject_id)
-                            }).teacher_id}
-                            style={{ width: "70%" }}
-                            onSelect={(value) => selectedTeacher(value, record.id)}
-                        >
-                            {availableTeachers.map(a => {
-                                return (
-                                    <Option key={a.id} value={a.id}>{a.name}</Option>
-                                );
-                            })}
-                        </Select>
+                        (currentRoom.teacher_subject.find(t => {
+                            return (record.id == t.subject_id)
+                        }) ?
+                            <Select
+                                defaultValue={currentRoom.teacher_subject.find(t => {
+                                    return (record.id == t.subject_id)
+                                }).teacher_id}
+                                style={{ width: "70%" }}
+                                onSelect={(value) => selectedTeacher(value, record.id)}
+                            >
+                                {availableTeachers.map(a => {
+                                    return (
+                                        <Option key={a.id} value={a.id}>{a.name}</Option>
+                                    );
+                                })}
+                            </Select>
+                            : <Select
+                                placeholder="Select Teacher"
+                                style={{ width: "70%" }}
+                                onSelect={(value) => selectedTeacher(value, record.id)}
+                            >
+                                {availableTeachers.map(a => {
+                                    return (
+                                        <Option key={a.id} value={a.id}>{a.name}</Option>
+                                    );
+                                })}
+                            </Select>
+                        )
                     );
                 }
             }

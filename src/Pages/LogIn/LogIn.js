@@ -14,10 +14,13 @@ function LogIn(props) {
             console.log(event);
             const user = event.detail;
             if (user.data.role === 0 || user.data.role === 1) {
-                    navigate('/students');
+                navigate('/students');
             }
             else if (user.data.role === 2) {
-                    navigate('/teacher/home/id');
+                navigate('/teacher/home/id');
+            }
+            else if (user.data.role === 3) {
+                navigate('/parent/home');
             }
         })
 

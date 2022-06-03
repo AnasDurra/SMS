@@ -8,13 +8,13 @@ import DeleteConfirm from './../../Components/DeleteConfirm';
 
 const columns = [
     {
-      title: 'Subject Name',
-      dataIndex: 'name',
-      key: 'parentName', 
-      sorter: (a, b) => a.name.length - b.name.length,
-      sortDirections: ['ascend', 'descend', 'ascend'],
+        title: 'Subject Name',
+        dataIndex: 'name',
+        key: 'parentName',
+        sorter: (a, b) => a.name.length - b.name.length,
+        sortDirections: ['ascend', 'descend', 'ascend'],
     },
-  ];
+];
 
 
 function TeacherDetails(props) {
@@ -26,12 +26,12 @@ function TeacherDetails(props) {
     }, [])
 
     let allSubjects = [];
-    if(props.subjects) {
+    if (props.subjects) {
         allSubjects = props.subjects;
     }
 
     let allTeachers = [];
-    if(props.teachers) {
+    if (props.teachers) {
         allTeachers = props.teachers;
     }
 
@@ -39,7 +39,7 @@ function TeacherDetails(props) {
     currentTeacher = allTeachers.find(s => s.id === location.state.id);
     let currentTeacherSubjectsIds = currentTeacher.teacher.subjects.map(s => s.id);
 
-    let teacherSubjects = allSubjects.filter(s => currentTeacherSubjectsIds.includes(s.id)); 
+    let teacherSubjects = allSubjects.filter(s => currentTeacherSubjectsIds.includes(s.id));
 
     const handleDelete = (id) => {
         props.deleteTeacher({
@@ -53,20 +53,24 @@ function TeacherDetails(props) {
         (currentTeacher && allSubjects ?
             <div>
                 <PageHeader onBack={() => navigate(-1)} title="Teacher Info :" />
-                <Descriptions  layout="vertical" bordered>
+                <Descriptions layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Teacher Name">{currentTeacher.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Address">{currentTeacher.address}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Phone Number">{currentTeacher.phone_num}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Subjects">
-                            <Table
-                                showHeader={false} 
-                                rowKey="id"
-                                style={{width: '70%',}}
-                                columns={columns} 
-                                dataSource={teacherSubjects ?? []} 
-                                pagination={false}
-                            />
-                        </Descriptions.Item>
+                        <Table
+                            showHeader={false}
+                            rowKey="id"
+                            style={{ width: '70%', }}
+                            columns={columns}
+                            dataSource={teacherSubjects ?? []}
+                            pagination={false}
+                        />
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3} label="Username">{currentTeacher.username}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Password">{currentTeacher.password}</Descriptions.Item>
+
                 </Descriptions>
 
                 <div style={{ height: '30px' }}></div>

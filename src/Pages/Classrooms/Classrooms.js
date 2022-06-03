@@ -56,7 +56,6 @@ const columns = [
       return <SearchOutlined />
     },
     onFilter: (value, record) => {
-      console.log(record);
       return record.name.toLowerCase().includes(value.toLowerCase());
     }
   },
@@ -79,7 +78,6 @@ function Classrooms(props) {
   const classRooms = props.classrooms;
 
   const toDetails = (record) => {
-    // console.log(record);
     navigate('/classrooms/' + record.id, { state: record });
   }
 

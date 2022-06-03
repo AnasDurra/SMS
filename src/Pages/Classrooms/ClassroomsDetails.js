@@ -24,8 +24,6 @@ function ClassroomsDetails(props) {
         });
     }, [])
 
-    console.log(location.state);
-
     const navigate = useNavigate();
 
     const classes = props.classes;
@@ -186,7 +184,6 @@ function ClassroomsDetails(props) {
 
     let scheduleColumns = [];
     if (schedule) {
-        console.log(schedule);
         scheduleColumns = [
             {
                 title: 'Day',

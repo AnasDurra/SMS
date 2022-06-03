@@ -74,18 +74,25 @@ function Admins(props) {
             key: 'adminAddress',
             sorter: (a, b) => a.name.length - b.name.length,
             sortDirections: ['ascend', 'descend', 'ascend'],
-            width: '40%'
         },
         {
             title: 'Phone Number',
             dataIndex: 'phone_num',
             key: 'phoneNumber',
-            width: '20%'
+        },
+        {
+            title: 'Username',
+            dataIndex: 'username',
+            key: 'userName',
+        },
+        {
+            title: 'Password',
+            dataIndex: 'password',
+            key: 'password',
         },
         {
             title: 'Actions',
             key: 'actions',
-            width: '10%',
             render: (record) => {
                 return (
                     <div>
@@ -103,7 +110,7 @@ function Admins(props) {
                     </div>
                 )
             }
-        }
+        },
     ];
 
     return (

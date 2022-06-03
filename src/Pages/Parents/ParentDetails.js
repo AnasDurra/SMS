@@ -9,22 +9,22 @@ import AlertFeedback from "../../Components/AlertFeedback";
 
 const columns = [
     {
-      title: 'Name',
-      dataIndex: 'name',
-      key: 'parentName', 
-      sorter: (a, b) => a.name.length - b.name.length,
-      sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+        title: 'Name',
+        dataIndex: 'name',
+        key: 'parentName',
+        sorter: (a, b) => a.name.length - b.name.length,
+        sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
     },
     {
         title: 'Class',
         dataIndex: ['class', 'name'],
-        key: 'className', 
+        key: 'className',
         sorter: (a, b) => a.name.length - b.name.length,
         sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
-      },
-  ];
+    },
+];
 
-function ParentDetails (props) {
+function ParentDetails(props) {
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -39,22 +39,22 @@ function ParentDetails (props) {
     }, []);
 
     let students = [];
-    if(props.students) {
+    if (props.students) {
         students = props.students;
     }
     let studentsIds = [];
-    if(props.students) {
+    if (props.students) {
         studentsIds = currentParent.parent.students.map(
             s => students.find(s1 => s1.id === s.user_id)
-            );
+        );
     }
 
     const changeName = (name) => {
         const pattern = /^[a-zA-Z\s]+$/;
-        if(name === currentParent.name) {
+        if (name === currentParent.name) {
             console.log(name);
         }
-        else if(pattern.test(name)) {
+        else if (pattern.test(name)) {
             props.updateParent({
                 id: currentParent.id,
                 name: name,
@@ -68,26 +68,26 @@ function ParentDetails (props) {
 
     const changeAddress = (address) => {
         const pattern = /^[a-zA-Z\s]+$/;
-        if(address === currentParent.address) {
+        if (address === currentParent.address) {
             console.log(address);
         }
-        else if(pattern.test(address)) {
+        else if (pattern.test(address)) {
             props.updateParent({
                 id: currentParent.id,
                 address: address,
             })
             setAddressError(false);
-        } 
+        }
         else {
             setAddressError(true);
         }
     }
     const changeNumber = (number) => {
         const pattern = /^[0-9]+$/;
-        if(number === currentParent.phone_num) {
+        if (number === currentParent.phone_num) {
             console.log(number);
         }
-        else if(pattern.test(number)) {
+        else if (pattern.test(number)) {
             props.updateParent({
                 id: currentParent.id,
                 phone_num: number,
@@ -97,11 +97,11 @@ function ParentDetails (props) {
         else {
             setPhoneError(true);
         }
-        
+
     }
 
     const toDetails = (record) => {
-        navigate('/students/' + record.id, {state: record});
+        navigate('/students/' + record.id, { state: record });
     }
 
     return (
@@ -109,93 +109,101 @@ function ParentDetails (props) {
             <div>
                 <PageHeader title="Parent Info :" onBack={() => navigate(-1)} />
                 <Descriptions layout="vertical" bordered>
-                        <Descriptions.Item span={3} label="Name">
-                            <Typography.Text
-                                editable={{
-                                    onChange: changeName,
-                                    tooltip: 'click to edit name',
-                                    icon: <EditOutlined />
-                                }} 
-                            >
-                                {currentParent.name}
-                            </Typography.Text>
-                            {nameError ? <AlertFeedback
-                                message="name should only contain letters"  
-                                /> : null}
-                        </Descriptions.Item>
-                        <Descriptions.Item span={3} label="Address">
-                            <Typography.Text
-                                editable={{
-                                    onChange: changeAddress,
-                                    tooltip: 'click to edit address',
-                                    icon: <EditOutlined />
-                                }}
-                            >
-                                {currentParent.address}
-                            </Typography.Text>
-                            {addressError ? <AlertFeedback
-                                message="address should only contain letters"  
-                                /> : null}
-                        </Descriptions.Item>
-                        <Descriptions.Item span={3} label="Phone Number">
-                            <Typography.Text
-                                editable={{
-                                    onChange: changeNumber,
-                                    tooltip: 'click to edit phone number',
-                                    icon: <EditOutlined />
-                                }}
-                            >
-                                {currentParent.phone_num}
-                            </Typography.Text>
-                            {phoneError ? <AlertFeedback
-                                message="phone should only contain digits"  
-                                /> : null}
-                        </Descriptions.Item>
-                        <Descriptions.Item span={3} label="Children">
-                            <Table
-                                rowKey="id"
-                                style={{width: '50%',}}
-                                columns={columns} 
-                                dataSource={studentsIds} 
-                                pagination={false}
-                                onRow={(record) => {
-                                    return {
-                                        onClick: event => toDetails(record)
-                                    }
-                                }}
-                            />
-                        </Descriptions.Item>
+                    <Descriptions.Item span={3} label="Name">
+                        <Typography.Text
+                            editable={{
+                                onChange: changeName,
+                                tooltip: 'click to edit name',
+                                icon: <EditOutlined />
+                            }}
+                        >
+                            {currentParent.name}
+                        </Typography.Text>
+                        {nameError ? <AlertFeedback
+                            message="name should only contain letters"
+                        /> : null}
+                    </Descriptions.Item>
+                    <Descriptions.Item span={3} label="Address">
+                        <Typography.Text
+                            editable={{
+                                onChange: changeAddress,
+                                tooltip: 'click to edit address',
+                                icon: <EditOutlined />
+                            }}
+                        >
+                            {currentParent.address}
+                        </Typography.Text>
+                        {addressError ? <AlertFeedback
+                            message="address should only contain letters"
+                        /> : null}
+                    </Descriptions.Item>
+                    <Descriptions.Item span={3} label="Phone Number">
+                        <Typography.Text
+                            editable={{
+                                onChange: changeNumber,
+                                tooltip: 'click to edit phone number',
+                                icon: <EditOutlined />
+                            }}
+                        >
+                            {currentParent.phone_num}
+                        </Typography.Text>
+                        {phoneError ? <AlertFeedback
+                            message="phone should only contain digits"
+                        /> : null}
+                    </Descriptions.Item>
+                    <Descriptions.Item span={3} label="Children">
+                        <Table
+                            rowKey="id"
+                            style={{ width: '50%', }}
+                            columns={columns}
+                            dataSource={studentsIds}
+                            pagination={false}
+                            onRow={(record) => {
+                                return {
+                                    onClick: event => toDetails(record)
+                                }
+                            }}
+                        />
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3} label="Username">
+                        {currentParent.username}
+                    </Descriptions.Item>
+
+                    <Descriptions.Item span={3} label="Password">
+                        {currentParent.password}
+                    </Descriptions.Item>
                 </Descriptions>
-        </div>
-        : null)
+            </div>
+            : null)
     );
 }
 
 const mapStateToProps = state => {
     return {
-      parents: state.parentsReducer.parents,
-      students: state.studentsReducer.students,
+        parents: state.parentsReducer.parents,
+        students: state.studentsReducer.students,
     }
-  }
-  
-  const mapDispatchToProps = dispatch => {
+}
+
+const mapDispatchToProps = dispatch => {
     return {
-      getParents: () => {
-        dispatch(
-          parentsActions.getParents()
-        )
-      },
-      updateParent: (payload) => {
-          dispatch(
-              parentsActions.updateParent(payload),
-          )
-      },
-      getStudents: () => {
-          dispatch(
-              studentsActions.getStudents()
-          )
-      }
+        getParents: () => {
+            dispatch(
+                parentsActions.getParents()
+            )
+        },
+        updateParent: (payload) => {
+            dispatch(
+                parentsActions.updateParent(payload),
+            )
+        },
+        getStudents: () => {
+            dispatch(
+                studentsActions.getStudents()
+            )
+        }
     }
-  }
+}
 
 export default connect(mapStateToProps, mapDispatchToProps)(ParentDetails);
