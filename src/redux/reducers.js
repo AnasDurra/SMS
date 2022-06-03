@@ -13,11 +13,10 @@ import teacherSubjectsReducer from "./teacherSubjects/reducer";
 import teacherClassroomsReducer from "./teacherClassrooms/reducer";
 import absentsReducer from "./absents/reducer";
 import assignmentsReducer from "./assignments/reducer";
-
 import categoriesReducer from "./category/reducer";
 import booksReducer from "./books/reducer";
 import busesReducer from "./buses/reducer";
-
+import teacherScheduleReducer from "./teacherSchedule/reducer"
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -37,4 +36,5 @@ export default combineReducers({
     categoriesReducer: categoriesReducer,
     booksReducer: booksReducer,
     busesReducer: busesReducer,
+    teacherScheduleReducer: teacherScheduleReducer,
 });

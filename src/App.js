@@ -26,11 +26,10 @@ import LogIn from "./Pages/LogIn/LogIn";
 import TeacherHome from "./Pages/TeacherPanel/TeacherHome";
 import TeacherPanel from "./Pages/TeacherPanel/TeacherPanel";
 import TeacherClassroomDetails from "./Pages/TeacherPanel/TeacherClassroomDetails";
-import AddMarks from "./Pages/TeacherPanel/AddMarks";
 
 import Assignments from "./Pages/TeacherPanel/TeacherAssignments/Assignments";
 import AssignmentCreate from "./Pages/TeacherPanel/TeacherAssignments/AssignmentCreate";
-import AssignmentDetails from "./Pages/TeacherPanel/TeacherAssignments/AssignmentDetails";
+import AssignmentEdit from "./Pages/TeacherPanel/TeacherAssignments/AssignmentEdit";
 
 import { connect } from "react-redux";
 import Cale from "./Pages/Events/Calendar";
@@ -49,6 +48,7 @@ import BusDetails from "./Pages/Buses/BusDetails";
 import BusEdit from "./Pages/Buses/BusEdit";
 import HomeParent from "./Pages/ParentPanel/ParentHome/ParentHome";
 import ChildrenDetails from "./Pages/ParentPanel/ChildrenDetail/ChildrenDetails";
+
 
 
 const ProtectedRoute = ({
@@ -117,10 +117,9 @@ function App(props) {
           <Route exact path="/teacher/home/:id" element={<TeacherHome />} />
             <Route exact path="/teacher/area/:id" element={<TeacherPanel />} />
             <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
-            <Route exact path="/marks/add" element={<AddMarks />} />
             <Route exact path="/assignments/create" element={<AssignmentCreate />} />
             <Route exact path="/assignments" element={<Assignments />} />
-            <Route exact path="/assignments/:id" element={<AssignmentDetails />} />
+            <Route exact path="/assignment/:id/edit" element={<AssignmentEdit />} />
           </Route>
         </Routes>
       </Layout>

@@ -18,9 +18,12 @@ function TeacherClassroomDetails(props) {
         props.getTeacherClassrooms({
             teacher_id: user.data.id
         });
-    }, [])
+    }, []);
+
+ 
 
     const teacherClassrooms = props.teacherClassrooms;
+    console.log(teacherClassrooms);
     const classes = props.classes;
 
     let currentClassroom = null;
@@ -32,8 +35,10 @@ function TeacherClassroomDetails(props) {
         teacherRoomClass = classes.find(c => c.id === location.state.class_id);
     }
     if(currentClassroom){
-        console.log(currentClassroom);
+        // console.log(currentClassroom);
     }
+
+    console.log(currentClassroom);
 
     let studentsColumn = [
         {
@@ -63,6 +68,12 @@ function TeacherClassroomDetails(props) {
         },
     ]
 
+    // console.log(currentClassroom);
+    let ts = [];
+    ts =  ts.concat(currentClassroom.teacher_subject);
+    console.log(currentClassroom.teacher_subject);
+    console.log(ts);
+
     return ( 
         (currentClassroom 
             && classes.length !== 0 
@@ -85,7 +96,7 @@ function TeacherClassroomDetails(props) {
                             <Table
                                 rowKey="user_id"
                                 columns={subjectsColumn}                                
-                                dataSource={currentClassroom.teacher_subject ?? []}
+                                dataSource={ts ?? []}
                                 />
                         </Descriptions.Item>
                         <Descriptions.Item span={3} label="Students">

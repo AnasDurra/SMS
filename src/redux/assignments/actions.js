@@ -29,3 +29,33 @@ export const addAssignmentFailed = (payload) => ({
     type: actionTypes.ADD_ASSIGNMENT_FAILED,
     payload: payload
 });
+
+export const deleteAssignment = (payload) => ({
+    type: actionTypes.DELETE_ASSIGNMENT,
+    payload: payload
+});
+
+export const deleteAssignmentSuccess = (payload) => ({
+    type: actionTypes.DELETE_ASSIGNMENT_SUCCESS,
+    payload: payload
+});
+
+export const deleteAssignmentFailed = (payload) => ({
+    type: actionTypes.DELETE_ASSIGNMENT_FAILED,
+    payload: payload
+});
+
+export const updateAssignment = (payload) => ({
+    type: actionTypes.UPDATE_ASSIGNMENT,
+    payload: payload
+})
+
+export const updateAssignmentSuccess = (payload) => ({
+    type: actionTypes.UPDATE_ASSIGNMENT_SUCCESS,
+    payload: payload
+})
+
+export const updateAssignmentFailed = (payload) => ({
+    type: actionTypes.UPDATE_ASSIGNMENT_FAILED ,
+    payload: payload
+})

@@ -198,7 +198,7 @@ function BasicLayout(props) {
             style={{ background: '#7595a8', padding: 0, margin: '0px 50px' }}>
             <Menu.Item key={"home"} onClick={() => navigate('/teacher/home/id')}>Home</Menu.Item>
             <Menu.Item key={"subjects_classrooms"} onClick={() => navigate('/teacher/area/id')}>My Area</Menu.Item>
-            <Menu.Item key={"marks"} onClick={() => navigate('/marks/add')}>Set Marks</Menu.Item>
+            <Menu.Item key={"marks"} onClick={() => navigate('/marks/create')}>Set Marks</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Set Assignments</Menu.Item>
           </Menu>
         </Header>

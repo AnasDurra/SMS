@@ -39,14 +39,14 @@ function AssignmetsCreate(props) {
             props.addAssignment(values);
             navigate('/assignments');
     }
-
+    
     const onChange = (date, dateString) => {
         setSelectedDate(date.format("YYYY-MM-DD"));
     }
     
     return ( 
             <div>
-                <PageHeader onBack={() => navigate('/assignments')} title="Set Assignment" />
+                <PageHeader onBack={() => navigate('/assignments')} title="Assignment" />
                 <Row justify="space-around" align="middle">
                     <Col span={10}>
                         <Form
@@ -58,7 +58,7 @@ function AssignmetsCreate(props) {
                             span: 20
                         }}
                         >
-                            <Typography style={{ fontSize: '25px' }}>Assignment Data</Typography>
+                            <Typography style={{ fontSize: '25px' }}>Add Assignment</Typography>
                             <Divider />
                             <Form.Item
                             name="classroom_id"
@@ -126,7 +126,6 @@ function AssignmetsCreate(props) {
                                     form
                                         .validateFields()
                                         .then((values) => {
-                                            // form.resetFields();
                                             onCreate(values);
                                         })
                                         .catch((info) => {

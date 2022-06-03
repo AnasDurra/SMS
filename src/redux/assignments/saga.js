@@ -2,9 +2,9 @@ import {all, fork, takeEvery, call, put} from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import AxiosInstance from "../axiosInstance";
+import { handleResponse } from "../helpers";
 
 const getAssignments= (payload) => {
-    console.log(payload)
     return AxiosInstance().post('assignment/get_teacher', payload);
 }
 
@@ -12,10 +12,18 @@ const addAssignment = (payload) => {
     return AxiosInstance().post('assignment/add', payload);
 }
 
+const deleteAssignment = (payload) => {
+    return AxiosInstance().post('assignment/delete', payload);
+}
+
+const updateAssignment = (payload) => {
+    return AxiosInstance().post('assignment/update', payload);
+}
+
 function* getAssignmentsSaga ({payload}) {
     try {
         const response = yield call(getAssignments, payload);
-        console.log(response);
+        //console.log(response);
         yield put(actions.getAssignmentsSuccess({
             assignments: response.data.teacher.assignments
         }));
@@ -41,6 +49,37 @@ function* addAssignmentSaga ({payload}) {
     }
 }
 
+function* deleteAssignmentSaga ({payload}) {
+    try {
+        const response = yield call(deleteAssignment, payload);
+        //console.log(response);
+        yield call (handleResponse, 'Deleted');
+        yield put(actions.deleteAssignmentSuccess({
+            assignment: response.data.data,
+        }));
+    }
+    catch(error) {
+        yield put(actions.deleteAssignmentFailed({
+            error: error
+        }))
+    }
+}
+
+function* updateAssignmentSaga ({payload}) {
+    try {
+        const response = yield call(updateAssignment, payload);
+        console.log(response);
+        yield put(actions.updateAssignmentSuccess({
+            assignment: response,
+        }));
+    }
+    catch(error) {
+        yield put(actions.updateAssignmentFailed({
+            error: error
+        }))
+    }
+}
+
 function* watchGetAssignments() {
     yield takeEvery(actionTypes.GET_ASSIGNMENTS, getAssignmentsSaga);
 }
@@ -49,10 +88,20 @@ function* watchAddAssignment() {
     yield takeEvery(actionTypes.ADD_ASSIGNMENT, addAssignmentSaga);
 }
 
+function* watchDeleteAssignment() {
+    yield takeEvery(actionTypes.DELETE_ASSIGNMENT, deleteAssignmentSaga);
+}
+
+function* watchUpdateAssignment() {
+    yield takeEvery(actionTypes.DELETE_ASSIGNMENT, updateAssignmentSaga);
+}
+
 function* AssignmentsSaga() {
     yield all([
-        fork( watchGetAssignments),
-        fork( watchAddAssignment),
+        fork( watchGetAssignments ),
+        fork( watchAddAssignment ),
+        fork( watchDeleteAssignment ),
+        fork( watchUpdateAssignment ),
     ]);
 }
 

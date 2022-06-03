@@ -26,6 +26,32 @@ const assignmentsReducer = (state = initialState, action) => {
         case actionTypes.ADD_ASSIGNMENT_FAILED:
             return {...state, loading: false, error: action.payload.message}; 
 
+        case actionTypes.DELETE_ASSIGNMENT:
+            return {...state, loading: true};
+        case actionTypes.DELETE_ASSIGNMENT_SUCCESS:
+            const deletedAssignment = action.payload.assignment;
+            console.log(deletedAssignment)  
+            return {...state, 
+                assignments: state.assignments.filter(a => a.id !== deletedAssignment.id),
+                loading: false, 
+            };
+        case actionTypes.DELETE_ASSIGNMENT_FAILED:
+                return {...state, loading: false, error: action.payload.error}; 
+
+        case actionTypes.UPDATE_ASSIGNMENT:
+            return { ...state, loading: true };
+        case actionTypes.UPDATE_ASSIGNMENT_SUCCESS:
+            const updatedAssignment = action.payload.assignment;
+            return {
+                ...state,
+                loading: false,
+                assignments: state.assignments.map(a => 
+                    a.id === updatedAssignment.id ? updatedAssignment : a 
+                )
+            };
+        case actionTypes.UPDATE_ASSIGNMENT_FAILED :
+            return { ...state, loading: false, error: action.payload.error };
+
         default:
             return state;
     }

@@ -1,11 +1,134 @@
 import { React, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { connect } from "react-redux";
+import { Button, Image , Table, Typography, PageHeader, Row, Col, Divider } from "antd";
+import DeleteConfirm from "../../Components/DeleteConfirm";
+import * as classActions from '../../redux/classes/actions';
+import * as classRoomsActions from './../../redux/classrooms/actions';
+import * as teacherActions from './../../redux/teachers/actions';
+import * as teacherScheduleActions from './../../redux/teacherSchedule/actions';
+import Spinner from "../../Components/Spinner";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
-function TeacherHome() {
+const days = [{ name: 'Sunday' }, { name: 'Monday' }, { name: 'Tuesday' }, { name: 'Wednesday' }, { name: 'Thursday' }]
+
+function TeacherHome(props) {
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const user = props.user;
+        props.getTeachers();
+        props.getTeacherSchedule({
+            teacher_id: user.data.id 
+        });
+    }, [])
+    
+
+    const teacherSchedule = props.teacherSchedule;
+    console.log(props.teacherSchedule);
+
+    let scheduleColumns = [];
+    if (teacherSchedule) {
+        scheduleColumns = [
+            {
+                title: 'Day',
+                dataIndex: ['day'],
+                key: 'day',
+            },
+            {
+                title: 'First Session',
+                dataIndex: ['1', 'subject'],
+                key: 'fs',
+            },
+            {
+                title: 'Second Session',
+                dataIndex: ['2', 'subject'],
+                key: 'ss',
+            },
+            {
+                title: 'Third Session',
+                dataIndex: ['3', 'subject'],
+                key: 'ts',
+            },
+            {
+                title: 'Fourth Session',
+                dataIndex: ['4', 'subject'],
+                key: 'fos',
+            },
+            {
+                title: 'Fifth Session',
+                dataIndex: ['5', 'subject'],
+                key: 'fis',
+            },
+            {
+                title: 'Sixth Session',
+                dataIndex: ['6', 'subject'],
+                key: 'ss',
+            },
+            {
+                title: 'Seventh Session',
+                dataIndex: ['7', 'subject'],
+                key: 'ses',
+            },
+            {
+                title: 'Eigth Session',
+                dataIndex: ['8', 'subject'],
+                key: 'es',
+            },
+        ]
+    }
+
     return ( 
-        <div>
-            Home page
-        </div>
+        (teacherSchedule.length !==0 ?
+            <div>
+                <Row>
+                    <Col span={14}>
+                        <PageHeader title="Teacher Schedule :" />
+                        <Divider />
+                        <Table
+                            rowKey="day"
+                            pagination={false}
+                            columns={scheduleColumns}
+                            dataSource={teacherSchedule ?? [] }
+                        />
+                    </Col>
+                    <Col push={1}>
+                    <div style={{ height: '40px' }}></div>
+                    <Image
+                        preview={false}
+                        width={500}
+                        src="/Calendar-rafiki.png"
+                    />
+                    </Col>
+                </Row>
+            </div>
+        : <Spinner />)
     );
 }
 
-export default TeacherHome;
+const mapStateToProps = state => {
+    return {
+        teachers: state.teachersReducer.teachers,
+        user: state.userReducer.user,
+        teacherSchedule: state.teacherScheduleReducer.teacherSchedule,
+    }
+}
+
+const mapDispatchToProps = dispatch => {
+    return {
+        getTeachers: () => {
+            dispatch(
+                teacherActions.getTeachers()
+            )
+        },
+        getTeacherSchedule: (payload) => {
+            dispatch(
+                teacherScheduleActions.getTeacherSchedule(payload)
+            )
+        },
+    }
+}
+export default connect(mapStateToProps, mapDispatchToProps)(TeacherHome);
+
+
