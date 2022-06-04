@@ -7,8 +7,7 @@ import * as studentActions from './../../../redux/Students/actions';
 import * as busActions from '../../../redux/buses/actions';
 import * as classroomsActions from '../../../redux/classrooms/actions';
 import * as teacherActions from './../../../redux/teachers/actions';
-import { SearchOutlined } from "@ant-design/icons";
-
+import * as parentsAction from '../../../redux/parents/actions';
 
 const absentsColumns = [
     {
@@ -30,21 +29,28 @@ function ChildrenDetails(props) {
 
     const location = useLocation();
     const navigate = useNavigate();
+    let currentStudent = null;
 
+    console.log(location.state.id);
 
     useEffect(() => {
         props.getStudents();
         props.getBuses();
         props.getClassrooms();
         props.getTeachers();
-    }, [])
+        props.getMarks({
+            student_id: location.state.id
+        });
+    }, []);
+
+    console.log(props.marks);
+
 
     //Student Info
     let allStudents = [];
     if (props.students) {
         allStudents = props.students;
     }
-    let currentStudent = null;
     currentStudent = allStudents.find(s => s.id === location.state.id);
 
     const teachers = props.teachers;
@@ -59,8 +65,6 @@ function ChildrenDetails(props) {
     if (props.classrooms && currentStudent) {
         classroom = props.classrooms.find(c => c.id === currentStudent.classroom.id);
     }
-
-    console.log(currentStudent);
 
     let columns = [];
     if (teachers.length !== 0 && classroom) {
@@ -149,31 +153,37 @@ function ChildrenDetails(props) {
     let marksColumns = [
         {
             title: 'Subject',
-            dataIndex: 'teacher_id',
-            key: 'tName',
-            render: (teacher_id) => {
-                // const teacher = teachers.find(t => t.id === teacher_id);
-                // return (
-                //     <Typography>
-                //         {teacher.name}
-                //     </Typography>
-                // );
-            },
+            dataIndex: 'subject_name',
+            key: 'sName',
         },
         {
-            title: 'Teacher Phone Number',
-            dataIndex: 'teacher_id',
-            key: 'tPhone',
-            render: (teacher_id) => {
-                // const teacher = teachers.find(t => t.id === teacher_id);
-                // return (
-                //     <Typography>
-                //         {teacher.phone_num}
-                //     </Typography>
-                // );
-            },
+            title: 'Activities',
+            dataIndex: '1',
+            key: 'A',
+        },
+        {
+            title: 'Quizzes',
+            dataIndex: '2',
+            key: 'B',
+        },
+        {
+            title: 'Midterm Exam',
+            dataIndex: '3',
+            key: 'C',
+        },
+        {
+            title: 'Final Exam',
+            dataIndex: '4',
+            key: 'D',
+        },
+        {
+            title: 'Sum',
+            dataIndex: 'avg',
+            key: 'E',
         },
     ];
+
+    console.log(props.marks);
 
     return (
         (currentStudent && classroom ?
@@ -238,7 +248,7 @@ function ChildrenDetails(props) {
                         <Table
                             rowKey="id"
                             columns={marksColumns}
-                            dataSource={currentStudent.student.marks ?? []}
+                            dataSource={props.marks ?? []}
                             onRow={(record) => {
                                 return {
                                     onClick: event => console.log(record)
@@ -262,6 +272,7 @@ const mapStateToProps = state => {
         buses: state.busesReducer.buses,
         classrooms: state.classroomsReducer.classrooms,
         teachers: state.teachersReducer.teachers,
+        marks: state.parentsReducer.marks,
     }
 }
 
@@ -287,6 +298,11 @@ const mapDispatchToProps = dispatch => {
                 teacherActions.getTeachers()
             )
         },
+        getMarks: (payload) => {
+            dispatch(
+                parentsAction.getMarks(payload)
+            )
+        }
     }
 
 }

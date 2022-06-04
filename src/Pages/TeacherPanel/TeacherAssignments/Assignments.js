@@ -84,7 +84,7 @@ function Assignments(props) {
             >
             <Button type="primary"
             onClick={() => navigate('/assignments/create')}
-        >Create Now</Button>
+        >Add Assignment</Button>
     </Empty>)
     );
 }

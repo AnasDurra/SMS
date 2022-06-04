@@ -80,7 +80,7 @@ function TeacherHome(props) {
     }
 
     return ( 
-        (teacherSchedule.length !==0 ?
+        (teacherSchedule ?
             <div>
                 <Row>
                     <Col span={14}>

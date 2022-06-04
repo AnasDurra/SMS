@@ -20,7 +20,7 @@ function TeacherClassroomDetails(props) {
         });
     }, []);
 
- 
+
 
     const teacherClassrooms = props.teacherClassrooms;
     console.log(teacherClassrooms);
@@ -34,7 +34,7 @@ function TeacherClassroomDetails(props) {
     if (classes) {
         teacherRoomClass = classes.find(c => c.id === location.state.class_id);
     }
-    if(currentClassroom){
+    if (currentClassroom) {
         // console.log(currentClassroom);
     }
 
@@ -60,7 +60,7 @@ function TeacherClassroomDetails(props) {
 
     let subjectsColumn = [
         {
-            title: 'Name',
+            title: 'Name (click to show marks)',
             dataIndex: 'subject_name',
             key: 'subjectName',
             sorter: (a, b) => a.subject_name.length - b.subject_name.length,
@@ -68,49 +68,63 @@ function TeacherClassroomDetails(props) {
         },
     ]
 
+    console.log(currentClassroom.teacher_subject);
     // console.log(currentClassroom);
     let ts = [];
-    ts =  ts.concat(currentClassroom.teacher_subject);
+    ts = ts.concat(currentClassroom.teacher_subject);
     console.log(currentClassroom.teacher_subject);
     console.log(ts);
 
-    return ( 
-        (currentClassroom 
-            && classes.length !== 0 
-            && currentClassroom.students !==0 
-            && currentClassroom.teacher_subject !==0 ?
-        <div>
-            <Row justify="space-around" align="middle">
-                <Col span={14}>           
-                    <PageHeader
+    const toMarks = (record) => {
+        console.log(record);
+        record.classroom_id = currentClassroom.id;
+        navigate('/teacher/marks/view', {state: record});
+    }
+
+    return (
+        (currentClassroom
+            && classes.length !== 0
+            && currentClassroom.students !== 0
+            && currentClassroom.teacher_subject !== 0 ?
+            <div>
+                <Row justify="space-around" align="middle">
+                    <Col span={14}>
+                        <PageHeader
                             onBack={() => navigate(-1)}
                             title="Teacher Classroom Details"
-                    />
-                    <Descriptions layout="vertical" bordered>
-                        <Descriptions.Item span={3} label="Classroom Name">{currentClassroom.name}</Descriptions.Item>
-                        <Descriptions.Item span={3} label="Class">{teacherRoomClass.name}</Descriptions.Item>
-                        <Descriptions.Item span={3} label="Capacity">
-                            <Statistic title="Students / Capacity" value={currentClassroom.students.length} suffix={' / ' + currentClassroom.capacity} />
-                        </Descriptions.Item>
-                        <Descriptions.Item span={3} label="Subjects">
-                            <Table
-                                rowKey="user_id"
-                                columns={subjectsColumn}                                
-                                dataSource={ts ?? []}
+                        />
+                        <Descriptions layout="vertical" bordered>
+                            <Descriptions.Item span={3} label="Classroom Name">{currentClassroom.name}</Descriptions.Item>
+                            <Descriptions.Item span={3} label="Class">{teacherRoomClass.name}</Descriptions.Item>
+                            <Descriptions.Item span={3} label="Capacity">
+                                <Statistic title="Students / Capacity" value={currentClassroom.students.length} suffix={' / ' + currentClassroom.capacity} />
+                            </Descriptions.Item>
+                            <Descriptions.Item span={3} label="Subjects">
+                                <Table
+                                    rowKey="subject_id"
+                                    columns={subjectsColumn}
+                                    dataSource={ts ?? []}
+                                    onRow={(record, rowIndex) => {
+                                        return {
+                                            onClick: event => toMarks(record)
+                                        };
+                                    }}
+                                    pagination={false}
                                 />
-                        </Descriptions.Item>
-                        <Descriptions.Item span={3} label="Students">
-                            <Table
-                                rowKey="user_id"
-                                columns={studentsColumn}                                
-                                dataSource={currentClassroom.students ?? []}
-                            />
-                        </Descriptions.Item>
-                    </Descriptions>
-                </Col>
-            </Row>
-        </div>
-        : <Spinner />)
+                            </Descriptions.Item>
+                            <Descriptions.Item span={3} label="Students">
+                                <Table
+                                    rowKey="user_id"
+                                    columns={studentsColumn}
+                                    dataSource={currentClassroom.students ?? []}
+                                    pagination={false}
+                                />
+                            </Descriptions.Item>
+                        </Descriptions>
+                    </Col>
+                </Row>
+            </div>
+            : <Spinner />)
     );
 }
 

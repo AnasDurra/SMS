@@ -60,6 +60,7 @@ function TeacherPanel(props) {
                             rowKey="id"
                             columns={teacherSubjectscolumns}
                             dataSource={ teacherSubjects ?? [] }
+                            pagination={false}
                         />
                     </Col>
                 </Row>
@@ -76,6 +77,7 @@ function TeacherPanel(props) {
                                     onClick: event => toDetails(record)
                                 };
                             }}
+                            pagination={false}
                         /> 
                     </Col>
                 </Row>
