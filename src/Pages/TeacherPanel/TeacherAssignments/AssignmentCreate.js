@@ -1,6 +1,6 @@
 import { Button, Divider, Form, Input, DatePicker, Select, Option, Typography, Row, Col, PageHeader, Result } from "antd";
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import moment from 'moment';
 import { connect } from "react-redux";
 import * as assignmentActions from '../../../redux/assignments/actions';
@@ -14,7 +14,8 @@ function AssignmetsCreate(props) {
     const { Option } = Select;
     const { TextArea } = Input;
     const { RangePicker } = DatePicker;
-    const [selectedDate, setSelectedDate] = useState(moment().format("YYYY-MM-DD"));
+    const [selectedDate, setSelectedDate] = useState();
+    //let datee = moment().format("YYYY-MM-DD");
 
     useEffect(() => {
         const user = props.user;
@@ -35,13 +36,14 @@ function AssignmetsCreate(props) {
             const user = props.user;
             values.teacher_id = user.data.id;
             values.date = values.date.format("YYYY-MM-DD");
-            console.log(values);
+            //console.log(values);
             props.addAssignment(values);
             navigate('/assignments');
     }
     
     const onChange = (date, dateString) => {
         setSelectedDate(date.format("YYYY-MM-DD"));
+        //datee = date.format("YYYY-MM-DD")
     }
     
     return ( 
@@ -110,7 +112,7 @@ function AssignmetsCreate(props) {
                             >
                             
                             <DatePicker
-                                defaultValue={moment}
+                                //defaultValue={moment}
                                 onSelect={onChange}
                             />
                             </Form.Item>

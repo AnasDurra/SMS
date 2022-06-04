@@ -11,8 +11,11 @@ function AssignmentEdit(props) {
 
     const navigate = useNavigate();
     const location = useLocation();
+    const currentAssignment = location.state;
+
     const [form] = Form.useForm();
     const [classroomId, setClassroomId] = useState(0);
+    const [assignmentId, setassignmentId] = useState(currentAssignment);
     const { Option } = Select;
     const { TextArea } = Input;
     const { RangePicker } = DatePicker;
@@ -28,18 +31,25 @@ function AssignmentEdit(props) {
 
     const teacherClassrooms = props.teacherClassrooms;
     let updateAssignment = location.state;
-    console.log(location.state);
-
-    let selectedClassroom = teacherClassrooms.find(c => c.id === classroomId);
+    let selectedClassroom = teacherClassrooms.find(c => c.id === classroomId); 
 
     const getValues = (values) => {
         setClassroomId(values.classroom_id);
     }
 
     const onEdit = (values) => {
+        const user = props.user;
+        values.teacher_id = user.data.id;
+        values.date = values.date.format("YYYY-MM-DD");
+        console.log(values);
+
         values.id = updateAssignment.id;
         props.updateAssignment(values);
         navigate(-1);
+    }
+
+    const onChange = (date, dateString) => {
+        setSelectedDate(date.format("YYYY-MM-DD"));
     }
 
     return ( 
@@ -59,6 +69,7 @@ function AssignmentEdit(props) {
                             <Typography style={{ fontSize: '25px' }}>Edit Assignment</Typography>
                             <Divider />
                             <Form.Item
+                            initialValue={updateAssignment.classroom_id}
                             name="classroom_id"
                             label="Select Classroom :"
                             rules={[
@@ -79,12 +90,14 @@ function AssignmentEdit(props) {
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                            initialValue={updateAssignment.title}
                             name="title"
                             label="Title"
                             >
                                 <Input placeholder="assignment title..." />
                             </Form.Item>
                             <Form.Item
+                            initialValue={updateAssignment.content}
                             name="content"
                             label="Content"
                             rules={[
@@ -97,6 +110,7 @@ function AssignmentEdit(props) {
                                 <TextArea rows={4} placeholder="assignment content..."  />
                             </Form.Item>
                             <Form.Item
+                            //initialValue={updateAssignment.date}
                             name="date"
                             label="Date"
                             rules={[
@@ -108,8 +122,8 @@ function AssignmentEdit(props) {
                             >
                             
                             <DatePicker
-                                defaultValue={moment}
-                                //onSelect={onChange}
+                                //defaultValue={moment}
+                                onSelect={onChange}
                             />
                             </Form.Item>
                             <div style={{ height: '60px' }}></div>
@@ -121,17 +135,29 @@ function AssignmentEdit(props) {
                                     width: '110px'
                                 }}
                                 onClick={() => {
-                                    // form
-                                    //     .validateFields()
-                                    //     .then((values) => {
-                                    //         // form.resetFields();
-                                    //         onCreate(values);
-                                    //     })
-                                    //     .catch((info) => {
-                                    //         console.log('Validate Failed:', info);
-                                    //     });
+                                    form
+                                        .validateFields()
+                                        .then((values) => {
+                                            onEdit(values);
+                                        })
+                                        .catch((info) => {
+                                            console.log('Validate Failed:', info);
+                                    });
                                 }}
                             >Submit</Button>
+                            <Button
+                                type="default"
+                                style={{
+                                    position: 'absolute',
+                                    right: '220px',
+                                    width: '110px'
+                                }}
+                                onClick={() => {
+                                    navigate(-1);
+                                }}
+                            >
+                                Cancel
+                            </Button>
                             <div style={{ height: '60px' }}></div>
                         </Form>
                     </Col>
@@ -142,7 +168,6 @@ function AssignmentEdit(props) {
 
 const mapStateToProps = state => {
     return {
-        assignments: state.assignmentsReducer.assignments,
         teacherClassrooms: state.teacherClassroomsReducer.teacherClassrooms,
         teachers: state.teachersReducer.teachers,
         user: state.userReducer.user,

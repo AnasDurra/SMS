@@ -17,6 +17,7 @@ const deleteAssignment = (payload) => {
 }
 
 const updateAssignment = (payload) => {
+    console.log('hello');
     return AxiosInstance().post('assignment/update', payload);
 }
 
@@ -70,7 +71,7 @@ function* updateAssignmentSaga ({payload}) {
         const response = yield call(updateAssignment, payload);
         console.log(response);
         yield put(actions.updateAssignmentSuccess({
-            assignment: response,
+            assignment: response.data.data,
         }));
     }
     catch(error) {
@@ -93,7 +94,7 @@ function* watchDeleteAssignment() {
 }
 
 function* watchUpdateAssignment() {
-    yield takeEvery(actionTypes.DELETE_ASSIGNMENT, updateAssignmentSaga);
+    yield takeEvery(actionTypes.UPDATE_ASSIGNMENT, updateAssignmentSaga);
 }
 
 function* AssignmentsSaga() {
