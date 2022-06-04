@@ -28,3 +28,18 @@ export const updateParentFailed = (payload) => ({
     type: actionTypes.UPDATE_PARENT_FAILED,
     payload: payload
 })
+
+export const getMarks = (payload) => ({
+    type: actionTypes.GET_MARKS,
+    payload: payload
+})
+
+export const getMarksSuccess = (payload) => ({
+    type: actionTypes.GET_MARKS_SUCCESS,
+    payload: payload
+})
+
+export const getMarksFailed = (payload) => ({
+    type: actionTypes.GET_MARKS_FAILED,
+    payload: payload
+})

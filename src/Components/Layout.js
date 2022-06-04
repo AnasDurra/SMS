@@ -196,9 +196,10 @@ function BasicLayout(props) {
             mode="horizontal"
             defaultSelectedKeys={['home']}
             style={{ background: '#7595a8', padding: 0, margin: '0px 50px' }}>
-            <Menu.Item key={"home"} onClick={() => navigate('/teacher/home/id')}>Home</Menu.Item>
-            <Menu.Item key={"subjects_classrooms"} onClick={() => navigate('/teacher/area/id')}>My Area</Menu.Item>
-            <Menu.Item key={"marks"} onClick={() => navigate('/marks/create')}>Set Marks</Menu.Item>
+            <Menu.Item key={"home"} onClick={() => navigate('/teacher/home')}>Home</Menu.Item>
+            <Menu.Item key={"subjects_classrooms"} onClick={() => navigate('/teacher/area')}>My Area</Menu.Item>
+            <Menu.Item key={"marks"} onClick={() => navigate('/teacher/marks/add')}>Set Marks</Menu.Item>
+            <Menu.Item key={"marksEdit"} onClick={() => navigate('/teacher/marks/edit')}>Edit Marks</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Set Assignments</Menu.Item>
           </Menu>
         </Header>

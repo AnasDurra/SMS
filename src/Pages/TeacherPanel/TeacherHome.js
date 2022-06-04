@@ -152,7 +152,7 @@ function TeacherHome(props) {
     }
 
     return ( 
-        (teacherSchedule.length !==0 ?
+        (teacherSchedule ?
             <div>
                 <Row style={{ paddingLeft: '20px' }}>
                     <Col >

@@ -12,6 +12,11 @@ const updateParent = (payload) => {
     return AxiosInstance().post('parents/update', payload);
 }
 
+const getMarks = (payload) => {
+    console.log(payload);
+    return AxiosInstance().post('marks/student', payload);
+}
+
 function* getParentsSaga () {
     try {
         const response = yield call(getParents);
@@ -42,6 +47,22 @@ function* updateParentSaga ({payload}) {
     }
 }
 
+function* getMarksSaga ({payload}) {
+    try {
+        console.log(payload);
+        const response = yield call(getMarks, payload);
+        yield put(actions.getMarksSuccess({
+            marks: response.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleError, error);
+        yield put(actions.getMarksFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetParents () {
     yield takeEvery(actionTypes.GET_PARENTS, getParentsSaga);
 }
@@ -50,10 +71,16 @@ function* watchUpdateParent () {
     yield takeLatest(actionTypes.UPDATE_PARENT, updateParentSaga);
 }
 
+function* watchGetMarks () {
+    yield takeEvery(actionTypes.GET_MARKS, getMarksSaga);
+}
+
+
 function* ParentsSaga() {
     yield all([
         fork(watchGetParents),
         fork(watchUpdateParent),
+        fork(watchGetMarks),
     ]);
 }
 

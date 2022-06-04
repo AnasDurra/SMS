@@ -48,6 +48,9 @@ import BusDetails from "./Pages/Buses/BusDetails";
 import BusEdit from "./Pages/Buses/BusEdit";
 import HomeParent from "./Pages/ParentPanel/ParentHome/ParentHome";
 import ChildrenDetails from "./Pages/ParentPanel/ChildrenDetail/ChildrenDetails";
+import TeacherAddMark from "./Pages/TeacherPanel/TeacherAddMark";
+import TeacherEditMark from "./Pages/TeacherPanel/TeacherEditMark";
+import TeacherViewMarks from "./Pages/TeacherPanel/TeacherViewMarks";
 
 
 
@@ -114,12 +117,15 @@ function App(props) {
           {/* </Route>   */}
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
-          <Route exact path="/teacher/home/:id" element={<TeacherHome />} />
-            <Route exact path="/teacher/area/:id" element={<TeacherPanel />} />
+          <Route exact path="/teacher/home" element={<TeacherHome />} />
+            <Route exact path="/teacher/area" element={<TeacherPanel />} />
             <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
             <Route exact path="/assignments/create" element={<AssignmentCreate />} />
             <Route exact path="/assignments" element={<Assignments />} />
             <Route exact path="/assignment/:id/edit" element={<AssignmentEdit />} />
+            <Route exact path="/teacher/marks/add" element={<TeacherAddMark />} />
+            <Route exact path="/teacher/marks/edit" element={<TeacherEditMark />} />
+            <Route exact path="/teacher/marks/view" element={<TeacherViewMarks />} />
           </Route>
         </Routes>
       </Layout>
