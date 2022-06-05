@@ -68,7 +68,7 @@ const columns = [
                 <Typography
                     style={{ marginLeft: '25px' }}
                 >
-                    {books.length}
+                    {books ? books.length : 0}
                 </Typography>
             );
         }

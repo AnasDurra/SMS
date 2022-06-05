@@ -40,6 +40,7 @@ function* addEventSaga({payload}) {
         }));
     }
     catch (error) {
+        console.log(error);
         yield call(handleError, error);
         yield put(actions.addEventFailed({
             error: error
