@@ -59,3 +59,18 @@ export const updateAssignmentFailed = (payload) => ({
     type: actionTypes.UPDATE_ASSIGNMENT_FAILED ,
     payload: payload
 })
+
+export const getStudentAssignments = (payload) => ({
+    type: actionTypes.GET_STUDENT_ASSIGNMENTS,
+    payload: payload
+});
+
+export const getStudentAssignmentsSuccess = (payload) => ({
+    type: actionTypes.GET_STUDENT_ASSIGNMENTS_SUCCESS,
+    payload: payload
+});
+
+export const getStudentAssignmentsFailed = (payload) => ({
+    type: actionTypes.GET_STUDENT_ASSIGNMENTS_FAILED,
+    payload: payload
+});

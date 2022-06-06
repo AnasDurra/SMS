@@ -51,6 +51,10 @@ import ChildrenDetails from "./Pages/ParentPanel/ChildrenDetail/ChildrenDetails"
 import TeacherAddMark from "./Pages/TeacherPanel/TeacherAddMark";
 import TeacherEditMark from "./Pages/TeacherPanel/TeacherEditMark";
 import TeacherViewMarks from "./Pages/TeacherPanel/TeacherViewMarks";
+import StudentHome from "./Pages/StudentPanel/StudentHome";
+import StudentAssignments from "./Pages/StudentPanel/StudentAssignments";
+import StudentMarks from "./Pages/StudentPanel/StudentMarks";
+import StudentSchedule from "./Pages/StudentPanel/StudentSchedule";
 
 
 
@@ -127,6 +131,13 @@ function App(props) {
             <Route exact path="/teacher/marks/edit" element={<TeacherEditMark />} />
             <Route exact path="/teacher/marks/view" element={<TeacherViewMarks />} />
           </Route>
+
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 4 )} />} >
+          <Route exact path="/student/home" element={<StudentHome />} />
+            <Route exact path="/student/assignments" element={<StudentAssignments />} />
+            <Route exact path="/student/marks" element={<StudentMarks />} />
+            <Route exact path="/student/schedule" element={<StudentSchedule />} />
+          </Route>  
         </Routes>
       </Layout>
     </Router>

@@ -17,14 +17,17 @@ const deleteAssignment = (payload) => {
 }
 
 const updateAssignment = (payload) => {
-    console.log('hello');
     return AxiosInstance().post('assignment/update', payload);
+}
+
+const getStudentAssignments= (payload) => {
+    return AxiosInstance().post('assignment/get_student', payload);
 }
 
 function* getAssignmentsSaga ({payload}) {
     try {
         const response = yield call(getAssignments, payload);
-        //console.log(response);
+        console.log(response);
         yield put(actions.getAssignmentsSuccess({
             assignments: response.data.teacher.assignments
         }));
@@ -81,6 +84,21 @@ function* updateAssignmentSaga ({payload}) {
     }
 }
 
+function* getStudentAssignmentsSaga ({payload}) {
+    try {
+        const response = yield call(getStudentAssignments, payload);
+        //console.log(response);
+        yield put(actions.getStudentAssignmentsSuccess({
+            assignments: response.data
+        }));
+    }
+    catch(error) {
+        yield put(actions.getStudentAssignmentsFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetAssignments() {
     yield takeEvery(actionTypes.GET_ASSIGNMENTS, getAssignmentsSaga);
 }
@@ -97,12 +115,17 @@ function* watchUpdateAssignment() {
     yield takeEvery(actionTypes.UPDATE_ASSIGNMENT, updateAssignmentSaga);
 }
 
+function* watchGetStudentAssignments() {
+    yield takeEvery(actionTypes.GET_STUDENT_ASSIGNMENTS, getStudentAssignmentsSaga);
+}
+
 function* AssignmentsSaga() {
     yield all([
         fork( watchGetAssignments ),
         fork( watchAddAssignment ),
         fork( watchDeleteAssignment ),
         fork( watchUpdateAssignment ),
+        fork( watchGetStudentAssignments ),
     ]);
 }
 

@@ -34,7 +34,7 @@ function Cale(props) {
     return (
         <div>
             <Calendar
-                style={{width: '70%'}}
+                style={{width: '850px'}}
                 fullscreen={false}
                 dateCellRender={dateCell}
                 headerRender={({ value, type, onChange, onTypeChange }) => {
