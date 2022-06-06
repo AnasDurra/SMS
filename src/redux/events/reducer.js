@@ -11,7 +11,11 @@ const eventsReducer = (state = initialState, action) => {
         case actionTypes.GET_EVENTS:
             return { ...state, loading: true };
         case actionTypes.GET_EVENTS_SUCCESS:
-            return { ...state, loading: false, events: action.payload.events };
+            let e = action.payload.events;
+            console.log(e);
+            if (!Array.isArray(action.payload.events))
+                e = [];
+            return { ...state, loading: false, events: e };
         case actionTypes.GET_EVENTS_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
