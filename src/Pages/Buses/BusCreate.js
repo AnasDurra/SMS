@@ -2,6 +2,7 @@ import { Button, Col, Divider, Form, Input, InputNumber, notification, PageHeade
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
+import Spinner from '../../Components/Spinner';
 import * as busActions from '../../redux/buses/actions';
 import * as studentActions from '../../redux/Students/actions';
 
@@ -9,7 +10,7 @@ function BusCreate(props) {
     const [form] = Form.useForm();
     const navigate = useNavigate();
     const { Option } = Select;
-
+    const [capacityError, setcapacityError] = useState("");
     const [selectedAddress, setSelectedAddress] = useState([]);
 
     useEffect(() => {
@@ -23,17 +24,32 @@ function BusCreate(props) {
 
     const handleAddressSelect = (v) => {
         setSelectedAddress(selectedAddress.concat(v));
-        console.log(selectedAddress);
     }
 
     const handleAddressDeSelect = (v) => {
         setSelectedAddress(selectedAddress.filter(a => a != v));
-        console.log(selectedAddress);
+        let ss = form.getFieldValue('students_id');
+        let so = [];
+        students.map(s => {
+            if(ss.includes(s.id)) {
+                so = so.concat(s);
+            }
+        });
+        so = so.filter(s => s.address != v);
+
+        let si = [];
+        so.map(s => {
+            si = si.concat(s.id);
+        })
+
+        form.setFieldsValue({
+            'students_id': si
+        });
     }
 
 
     const onCreate = (values) => {
-        if(values.students_id.length > values.capacity) {
+        if (values.students_id.length > values.capacity) {
             notification.error({
                 message: 'Too Much Students',
                 placement: 'bottomRight'
@@ -45,6 +61,16 @@ function BusCreate(props) {
         }
         console.log(values);
     }
+
+    const checkError = (v) => {
+        if (v > 50 || v < 0) {
+            setcapacityError('error');
+        }
+        else {
+            setcapacityError('');
+        }
+    }
+
 
     return (
         (students && addresses && addresses[0] ?
@@ -89,7 +115,11 @@ function BusCreate(props) {
                                     },
                                 ]}
                             >
-                                <InputNumber />
+                                <InputNumber
+                                    onChange={(e) => checkError(e)}
+                                    controls={false}
+                                    status={capacityError}
+                                />
                             </Form.Item>
 
                             <Form.Item
@@ -172,14 +202,9 @@ function BusCreate(props) {
                             <Divider />
 
                             <Form.Item
+                                initialValue={[]}
                                 name="students_id"
                                 label="Students : "
-                                rules={[
-                                    // {
-                                    //     required: true,
-                                    //     message: 'The category is required',
-                                    // },
-                                ]}
                             >
                                 <Select
                                     placeholder={'select students'}
@@ -187,7 +212,6 @@ function BusCreate(props) {
                                     disabled={selectedAddress.length === 0}
                                 >
                                     {students.map(s => {
-                                        console.log(s);
                                         if (!s.student.bus_id && selectedAddress.includes(s.address)) {
                                             return (
                                                 <Option key={s.id} value={s.id}>{s.name}</Option>
@@ -224,7 +248,7 @@ function BusCreate(props) {
                     </Col>
                 </Row>
             </div>
-            : null)
+            : <Spinner />)
     );
 }
 
