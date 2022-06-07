@@ -1,4 +1,4 @@
-import { PageHeader, Table } from "antd";
+import { PageHeader, Table, Row, Col, Image, Divider } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import Calender from './Events';
@@ -52,22 +52,44 @@ function HomeParent(props) {
     return (
         (students.length ?
             <div>
-                <Calender />
-                <div style={{ height: '30px' }}></div>
-                <PageHeader title='childrens' />
-                <Table
-                    style={{ width: '70%', cursor: cursor }}
-                    columns={columns}
-                    dataSource={students ?? []}
-                    rowKey='id'
-                    onRow={(record, rowIndex) => {
-                        return {
-                            onClick: event => toDetails(record),
-                            onMouseEnter: event => changeCursor 
-                        };
-                    }}
-                    pagination={false}
-                />
+                <Row  style={{ padding: '20px 40px' }}>
+                    <Col>
+                        <Calender />
+                        <div style={{ height: '50px' }}></div>
+                    </Col>
+                    <Col push={2}>
+                        <Image
+                            preview={false}
+                            width={400}
+                            src="/event-parent.png"
+                        />
+                    </Col>
+                </Row>
+                <Row style={{ padding: '20px 40px' }}>
+                    <Col span={14}>
+                        <PageHeader title='childrens' />
+                        <Table
+                            style={{ width: '100%', cursor: cursor }}
+                            columns={columns}
+                            dataSource={students ?? []}
+                            rowKey='id'
+                            onRow={(record, rowIndex) => {
+                                return {
+                                    onClick: event => toDetails(record),
+                                    onMouseEnter: event => changeCursor 
+                                };
+                            }}
+                            pagination={false}
+                        />
+                    </Col>
+                    <Col push={2}>
+                        <Image
+                            preview={false}
+                            width={400}
+                            src="/Kids Studying from Home-pana.png"
+                        />
+                    </Col>
+                </Row>
             </div>
             : null)
     );

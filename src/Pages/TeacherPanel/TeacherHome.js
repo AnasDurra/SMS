@@ -32,58 +32,130 @@ function TeacherHome(props) {
     if (teacherSchedule) {
         scheduleColumns = [
             {
-                title: 'Day',
-                dataIndex: ['day'],
-                key: 'day',
+                    title: 'Day',
+                    dataIndex: ['day'],
+                    key: 'day',
             },
             {
-                title: 'First Session',
-                dataIndex: ['1', 'subject'],
-                key: 'fs',
-            },
+                title: "First Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['1', 'subject'],
+                    key: 'fs'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['1', 'classroom'],
+                    key: 'fs'
+                },
+            ]},
             {
-                title: 'Second Session',
-                dataIndex: ['2', 'subject'],
-                key: 'ss',
-            },
+                title: "Second Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['2', 'subject'],
+                    key: 'ss'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['2', 'classroom'],
+                    key: 'ss'
+                },
+            ]},
             {
-                title: 'Third Session',
-                dataIndex: ['3', 'subject'],
-                key: 'ts',
-            },
+                title: "Third Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['3', 'subject'],
+                    key: 'ts'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['3', 'classroom'],
+                    key: 'ts'
+                },
+            ]},
             {
-                title: 'Fourth Session',
-                dataIndex: ['4', 'subject'],
-                key: 'fos',
-            },
+                title: "Fourth Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['4', 'subject'],
+                    key: 'fos'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['4', 'classroom'],
+                    key: 'fos'
+                },
+            ]},
             {
-                title: 'Fifth Session',
-                dataIndex: ['5', 'subject'],
-                key: 'fis',
-            },
+                title: "Fifth Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['5', 'subject'],
+                    key: 'fis'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['5', 'classroom'],
+                    key: 'fis'
+                },
+            ]},
             {
-                title: 'Sixth Session',
-                dataIndex: ['6', 'subject'],
-                key: 'ss',
-            },
+                title: "Sixth Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['6', 'subject'],
+                    key: 'sis'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['6', 'classroom'],
+                    key: 'sis'
+                },
+            ]},
             {
-                title: 'Seventh Session',
-                dataIndex: ['7', 'subject'],
-                key: 'ses',
-            },
+                title: "Seventh Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['7', 'subject'],
+                    key: 'ses'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['7', 'classroom'],
+                    key: 'ses'
+                },
+            ]},
             {
-                title: 'Eigth Session',
-                dataIndex: ['8', 'subject'],
-                key: 'es',
-            },
+                title: "Eigth Session",
+                children: [
+                {
+                    title: "Subject",
+                    dataIndex:  ['8', 'subject'],
+                    key: 'es'
+                },
+                {
+                    title: "Classroom",
+                    dataIndex:  ['8', 'classroom'],
+                    key: 'es'
+                },
+            ]},
         ]
     }
 
     return ( 
         (teacherSchedule ?
             <div>
-                <Row>
-                    <Col span={14}>
+                <Row style={{ paddingLeft: '20px' }}>
+                    <Col >
                         <PageHeader title="Teacher Schedule :" />
                         <Divider />
                         <Table
@@ -93,17 +165,18 @@ function TeacherHome(props) {
                             dataSource={teacherSchedule ?? [] }
                         />
                     </Col>
-                    <Col push={1}>
-                    <div style={{ height: '40px' }}></div>
-                    <Image
-                        preview={false}
-                        width={500}
-                        src="/Calendar-rafiki.png"
-                    />
-                    </Col>
                 </Row>
             </div>
-        : <Spinner />)
+        :<Row justify="space-around">
+        <Col>
+            <div style={{ height: '40px' }}></div>
+            <Image
+                preview={false}
+                width={500}
+                src="/Calendar-rafiki.png"
+            />
+            </Col>
+        </Row>)
     );
 }
 

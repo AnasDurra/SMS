@@ -188,6 +188,8 @@ function ChildrenDetails(props) {
     return (
         (currentStudent && classroom ?
             <div>
+                <Row justify="space-around">
+                    <Col span={15}>
                 <Descriptions title={currentStudent.name + ' :'} layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Absents">
@@ -260,6 +262,8 @@ function ChildrenDetails(props) {
                 </Descriptions>
 
                 <div style={{ height: '50px' }}></div>
+                </Col>
+                </Row>
             </div>
             : <Spinner />)
     );

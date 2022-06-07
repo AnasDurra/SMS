@@ -20,10 +20,14 @@ const updateAssignment = (payload) => {
     return AxiosInstance().post('assignment/update', payload);
 }
 
+const getStudentAssignments= (payload) => {
+    return AxiosInstance().post('assignment/get_student', payload);
+}
+
 function* getAssignmentsSaga ({payload}) {
     try {
         const response = yield call(getAssignments, payload);
-        //console.log(response);
+        console.log(response);
         yield put(actions.getAssignmentsSuccess({
             assignments: response.data.teacher.assignments
         }));
@@ -70,13 +74,28 @@ function* updateAssignmentSaga ({payload}) {
         const response = yield call(updateAssignment, payload);
         console.log(response);
         yield put(actions.updateAssignmentSuccess({
-            assignment: response,
+            assignment: response.data.data,
         }));
     }
     catch(error) {
         yield put(actions.updateAssignmentFailed({
             error: error
         }))
+    }
+}
+
+function* getStudentAssignmentsSaga ({payload}) {
+    try {
+        const response = yield call(getStudentAssignments, payload);
+        //console.log(response);
+        yield put(actions.getStudentAssignmentsSuccess({
+            assignments: response.data
+        }));
+    }
+    catch(error) {
+        yield put(actions.getStudentAssignmentsFailed({
+            error: error
+        }));
     }
 }
 
@@ -93,7 +112,11 @@ function* watchDeleteAssignment() {
 }
 
 function* watchUpdateAssignment() {
-    yield takeEvery(actionTypes.DELETE_ASSIGNMENT, updateAssignmentSaga);
+    yield takeEvery(actionTypes.UPDATE_ASSIGNMENT, updateAssignmentSaga);
+}
+
+function* watchGetStudentAssignments() {
+    yield takeEvery(actionTypes.GET_STUDENT_ASSIGNMENTS, getStudentAssignmentsSaga);
 }
 
 function* AssignmentsSaga() {
@@ -102,6 +125,7 @@ function* AssignmentsSaga() {
         fork( watchAddAssignment ),
         fork( watchDeleteAssignment ),
         fork( watchUpdateAssignment ),
+        fork( watchGetStudentAssignments ),
     ]);
 }
 

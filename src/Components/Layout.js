@@ -229,7 +229,7 @@ function BasicLayout(props) {
             {/* <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Set Assignments</Menu.Item> */}
           </Menu>
         </Header>
-        <Content style={contentStyle}>
+        <Content >
           <div style={{ padding: 24 }}>{props.children}</div>
           {/* {props.children} */}
         </Content>
@@ -245,8 +245,17 @@ function BasicLayout(props) {
           <Dropdown overlay={profile} placement="bottomRight" arrow>
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
+          <Menu theme="dark"
+            mode="horizontal"
+            defaultSelectedKeys={['home']}
+            style={{ background: '#7595a8', padding: 0, margin: '0px 50px' }}>
+            <Menu.Item key={"home"} onClick={() => navigate('/student/home')}>Home</Menu.Item>
+            <Menu.Item key={"schedule"} onClick={() => navigate('/student/schedule')}>Schedule</Menu.Item>
+            <Menu.Item key={"marks"} onClick={() => navigate('/student/marks')}>Marks</Menu.Item>
+            <Menu.Item key={"assignments"} onClick={() => navigate('/student/assignments')}>Assignments</Menu.Item>
+          </Menu>
         </Header>
-        <Content style={contentStyle}>
+        <Content>
           <div style={{ padding: 24 }}>{props.children}</div>
           {/* {props.children} */}
         </Content>

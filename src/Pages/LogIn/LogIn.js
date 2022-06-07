@@ -22,6 +22,9 @@ function LogIn(props) {
             else if (user.data.role === 3) {
                 navigate('/parent/home');
             }
+            else if (user.data.role === 4) {
+                navigate('/student/home');
+            }
         })
 
     };

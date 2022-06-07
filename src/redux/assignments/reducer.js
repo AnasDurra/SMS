@@ -52,6 +52,13 @@ const assignmentsReducer = (state = initialState, action) => {
         case actionTypes.UPDATE_ASSIGNMENT_FAILED :
             return { ...state, loading: false, error: action.payload.error };
 
+        case actionTypes.GET_STUDENT_ASSIGNMENTS:
+            return {...state, loading: true};
+        case actionTypes.GET_STUDENT_ASSIGNMENTS_SUCCESS:
+            return {...state, loading: false, assignments: action.payload.assignments};
+        case actionTypes.GET_STUDENT_ASSIGNMENTS_FAILED:
+            return {...state, loading: false, error: action.message};            
+
         default:
             return state;
     }

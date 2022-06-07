@@ -18,10 +18,6 @@ function Assignments(props) {
     }, []);
 
     const assignments = props.assignments;
-    if(assignments)
-    {
-        console.log(assignments)
-    }
 
     const toEdit = (record) => {
         navigate('/assignment/' + record.id + '/edit', { state: record });
@@ -49,7 +45,7 @@ function Assignments(props) {
                                 <Card 
                                 style={{minWidth: 200}}
                                 actions={[
-                                    <EditOutlined key="edit" onClick={e => toEdit(item.id)}/>,
+                                    <EditOutlined key="edit" onClick={e => toEdit(item)}/>,
                                     <DeleteOutlined key="ellipsis" onClick={e => deleteAssignment(item.id)} />,
                                 ]}
                                 hoverable
