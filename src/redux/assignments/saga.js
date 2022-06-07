@@ -87,9 +87,8 @@ function* updateAssignmentSaga ({payload}) {
 function* getStudentAssignmentsSaga ({payload}) {
     try {
         const response = yield call(getStudentAssignments, payload);
-        //console.log(response);
         yield put(actions.getStudentAssignmentsSuccess({
-            assignments: response.data
+            assignments: response.data.classroom.assignments
         }));
     }
     catch(error) {
