@@ -57,16 +57,23 @@ function HomeParent(props) {
                         <Calender />
                         <div style={{ height: '50px' }}></div>
                     </Col>
-                    <Col push={2}>
+                    <Col push={3}>
                         <Image
                             preview={false}
-                            width={400}
+                            width={350}
                             src="/event-parent.png"
                         />
                     </Col>
                 </Row>
                 <Row style={{ padding: '20px 40px' }}>
-                    <Col span={14}>
+                <Col>
+                        <Image
+                            preview={false}
+                            width={350}
+                            src="/Kids Studying from Home-pana.png"
+                        />
+                    </Col>
+                    <Col span={14} push={3}>
                         <PageHeader title='childrens' />
                         <Table
                             style={{ width: '100%', cursor: cursor }}
@@ -80,13 +87,6 @@ function HomeParent(props) {
                                 };
                             }}
                             pagination={false}
-                        />
-                    </Col>
-                    <Col push={2}>
-                        <Image
-                            preview={false}
-                            width={400}
-                            src="/Kids Studying from Home-pana.png"
                         />
                     </Col>
                 </Row>

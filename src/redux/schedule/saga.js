@@ -9,6 +9,7 @@ const createSchedule = (payload) => {
 }
 
 const getSchedule = (payload) => {
+    console.log(payload);
     return AxiosInstance().post('weeklySchedule/get', payload);
 }
 

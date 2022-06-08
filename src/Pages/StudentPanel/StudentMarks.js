@@ -9,21 +9,20 @@ import * as parentsAction from '../../redux/parents/actions';
 function StudentMarks(props) {
 
     useEffect(() => {
-        // props.getStudents();
-        // props.getMarks({
-        //     //student_id: location.state.id
-        // });
+        props.getStudents();
     }, []);
 
     let currentStudent = null;
-    let allStudents = [];
     const user = props.user;
 
-    if (props.students) {
-        allStudents = props.students;
-    }
-    currentStudent = allStudents.find(s => s.id === user.data.id);
-    console.log(currentStudent);
+    useEffect(() => {
+        if (props.students.length) {
+            currentStudent = props.students.find(s => s.id === user.data.id);
+            props.getMarks({
+                student_id: currentStudent.id
+            });
+        }
+    }, [props.students]);
 
     let marksColumns = [
         {
@@ -58,7 +57,7 @@ function StudentMarks(props) {
         },
     ];
 
-    //console.log(props.marks);
+    console.log(props.marks);
 
     return ( 
         //(currentStudent ?
@@ -71,7 +70,7 @@ function StudentMarks(props) {
                             rowKey="id"
                             style={{ width: '800px' }}
                             columns={marksColumns}
-                            //dataSource={props.marks ?? []}
+                            dataSource={props.marks ?? []}
                             onRow={(record) => {
                             return {
                                 onClick: event => console.log(record)

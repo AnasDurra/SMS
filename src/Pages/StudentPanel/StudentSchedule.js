@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { Table, Typography, Image, PageHeader, Row, Col, Divider } from "antd";
-import * as classRoomsActions from './../../redux/classrooms/actions';
+import * as studentActions from '../../redux/Students/actions';
 import * as scheduleActions from './../../redux/schedule/actions';
 import Spinner from "../../Components/Spinner";
 
@@ -11,22 +11,24 @@ const days = [{ name: 'Sunday' }, { name: 'Monday' }, { name: 'Tuesday' }, { nam
 function StudentSchedule(props) {
 
     useEffect(() => {
-        // props.getClassrooms();
-        // props.getSchedule({
-        //     //classroom_id: location.state.id
-        // });
+        props.getStudents();
     }, [])
 
-    const classRooms = props.classrooms;
+    let currentStudent = null;
+    const user = props.user;
     const schedule = props.schedule;
 
-    let currentClassroom = null;
-    if (classRooms) {
-       // currentClassroom = classRooms.find(c => c.id === location.state.id);
-    }
+    useEffect(() => {
+        if (props.students.length) {
+            currentStudent = props.students.find(s => s.id === user.data.id);
+            props.getSchedule({
+                classroom_id: currentStudent.classroom.id
+            });
+        }
+    }, [props.students]);
 
     let scheduleColumns = [];
-    //if (schedule) {
+    if (schedule) {
         scheduleColumns = [
             {
                 title: 'Day',
@@ -74,10 +76,10 @@ function StudentSchedule(props) {
                 key: 'es',
             },
         ]
-    //}
+    }
 
     return ( 
-        //(currentClassroom ?
+        //(currentStudent ?
             <div>
                 <Row style={{ paddingLeft: '20px' }}>
                     <Col span={16}>
@@ -87,7 +89,7 @@ function StudentSchedule(props) {
                             rowKey="day"
                             //style={{ width: '900px'}}
                             columns={scheduleColumns}
-                            //dataSource={schedule ?? []}
+                            dataSource={schedule ?? []}
                             pagination={false}
                         />
                     </Col>
@@ -107,16 +109,17 @@ function StudentSchedule(props) {
 
 const mapStateToProps = state => {
     return {
-        classrooms: state.classroomsReducer.classrooms,
+        students: state.studentsReducer.students,
+        user: state.userReducer.user,
         schedule: state.scheduleReducer.schedule,
     }
 }
 
 const mapDispatchToProps = dispatch => {
     return {
-        getClassrooms: () => {
+        getStudents: () => {
             dispatch(
-                classRoomsActions.getCalssrooms()
+                studentActions.getStudents()
             )
         },
         getSchedule: (payload) => {
