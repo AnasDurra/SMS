@@ -94,7 +94,7 @@ function StudentSchedule(props) {
                         />
                     </Col>
                     <Col push={1}>
-                    <div style={{ height: '40px' }}></div>
+                    <div style={{ height: '80px' }}></div>
                         <Image
                             preview={false}
                             width={400}
