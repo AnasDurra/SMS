@@ -66,7 +66,6 @@ function* downloadBookSaga({ payload }) {
 function* addBookSaga({ payload }) {
     try {
         const response = yield call(addBook, payload);
-        console.log(response);
         yield call(handleResponse, 'Added');
         yield put(actions.addBookSuccess({
             book: response.data.data
@@ -83,7 +82,6 @@ function* addBookSaga({ payload }) {
 function* deleteBookSaga({ payload }) {
     try {
         const response = yield call(deleteBook, payload);
-        console.log(response);
         yield call(handleResponse, 'Deleted');
         yield put(actions.deleteBookSuccess({
             book: response.data.data
@@ -100,7 +98,6 @@ function* deleteBookSaga({ payload }) {
 function* editBookSaga({ payload }) {
     try {
         const response = yield call(editBook, payload);
-        console.log(response);
         yield call(handleResponse, 'Updated');
         yield put(actions.editBookSuccess({
             book: response.data.book

@@ -19,7 +19,6 @@ function CategoryDetails(props) {
 
 
     const category = props.categories.find(c => c.id === location.state.id);
-    console.log(category);
 
 
     const handleDelete = (id) => {
@@ -31,7 +30,6 @@ function CategoryDetails(props) {
 
     const onEdit = (values) => {
         values.id = category.id;
-        console.log(values);
         props.updateCategory(values);
         setIsModalVisible(false);
     }
@@ -40,16 +38,13 @@ function CategoryDetails(props) {
         props.downloadBook({
             fileName: record.file
         })
-        console.log(record);
     }
 
     const handleEditBook = (record) => {
-        console.log(record);
         navigate('/book/edit/' + record.id, { state: record });
     }
 
     const handleDeleteBook = (record) => {
-        console.log(record);
         props.deleteBook({
             id: record.id
         })

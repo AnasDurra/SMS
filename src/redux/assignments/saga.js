@@ -27,7 +27,6 @@ const getStudentAssignments= (payload) => {
 function* getAssignmentsSaga ({payload}) {
     try {
         const response = yield call(getAssignments, payload);
-        console.log(response);
         yield put(actions.getAssignmentsSuccess({
             assignments: response.data.teacher.assignments
         }));
@@ -56,7 +55,6 @@ function* addAssignmentSaga ({payload}) {
 function* deleteAssignmentSaga ({payload}) {
     try {
         const response = yield call(deleteAssignment, payload);
-        //console.log(response);
         yield call (handleResponse, 'Deleted');
         yield put(actions.deleteAssignmentSuccess({
             assignment: response.data.data,
@@ -72,7 +70,6 @@ function* deleteAssignmentSaga ({payload}) {
 function* updateAssignmentSaga ({payload}) {
     try {
         const response = yield call(updateAssignment, payload);
-        console.log(response);
         yield put(actions.updateAssignmentSuccess({
             assignment: response.data.data,
         }));

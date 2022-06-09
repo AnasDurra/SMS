@@ -9,7 +9,6 @@ const createSchedule = (payload) => {
 }
 
 const getSchedule = (payload) => {
-    console.log(payload);
     return AxiosInstance().post('weeklySchedule/get', payload);
 }
 
@@ -24,7 +23,6 @@ const deleteSchedule = (payload) => {
 function* createScheduleSaga({ payload }) {
     try {
         const response = yield call(createSchedule, payload);
-        console.log(response);
         yield call(handleResponse, 'Added');
         yield put(actions.createScheduleSuccess({
             schedule: response.data

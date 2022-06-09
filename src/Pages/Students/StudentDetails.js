@@ -28,8 +28,6 @@ function StudentDetails(props) {
     let currentStudent = null;
     currentStudent = allStudents.find(s => s.id === location.state.id);
 
-    console.log(currentStudent);
-
     const handleDelete = (id) => {
         props.deleteStudent({
             id: id
@@ -56,14 +54,6 @@ function StudentDetails(props) {
             title: 'Unjustified',
             dataIndex: 'date',
             key: 'absentDate',
-            //   render: (record) => {
-            //       console.log(record);
-            //       return( record.is_justified === 0 ?
-            //         <Typography>
-            //             {record.date}
-            //         </Typography>
-            //     : null);
-            //   }
         },
         {
             title: 'Actions',
@@ -110,8 +100,6 @@ function StudentDetails(props) {
     if (parents && currentStudent) {
         studentParent = parents.find(p => p.id === currentStudent.parent.user_id);
     }
-
-    console.log(studentParent);
 
     return (
         (currentStudent && studentParent ?

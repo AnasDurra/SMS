@@ -29,9 +29,7 @@ function TeacherEditMark(props) {
     const types = props.types;
 
     const handleSelectedClass = (value) => {
-        console.log(value);
         setSelectedC(teacherClassrooms.find(c => c.id === value));
-        console.log(selectedC);
     }
 
     const handleSelectedSubject = (value) => {
@@ -39,12 +37,10 @@ function TeacherEditMark(props) {
     }
 
     const handleSelectedType = (value) => {
-        console.log(value);
         setSelectedType(value);
     }
 
     const onEdit = (values) => {
-        console.log(values);
         if (values.value < 0 || values.value > 100) {
             notification.error({
                 message: 'Invalid Input',
@@ -57,9 +53,6 @@ function TeacherEditMark(props) {
             navigate('/teacher/home');
         }
     }
-
-    if (selectedC)
-        console.log(selectedC.students);
 
     return (
         (teacherClassrooms && types ?

@@ -55,7 +55,6 @@ function Schedule(props) {
             values.thursday = values.thursday.map(v => v.subject);
         }
         values.classroom_id = location.state.id;
-        console.log(values);
         props.addSchedule(values);
         navigate(-1);
     };

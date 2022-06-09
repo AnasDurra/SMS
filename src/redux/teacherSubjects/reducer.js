@@ -21,5 +21,3 @@ const teacherSubjectsReducer = (state = initialState, action) => {
 }
 
 export default teacherSubjectsReducer;
-
-//console.log(action.payload)

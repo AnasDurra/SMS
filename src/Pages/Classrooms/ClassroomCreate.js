@@ -53,7 +53,6 @@ function ClassroomCreate(props) {
         }
         else {
             values.teachers_id = toBeSent;
-            console.log(values);
             props.addClassroom(values);
             navigate('/classrooms');
         }

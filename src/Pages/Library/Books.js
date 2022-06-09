@@ -18,22 +18,17 @@ function Books(props) {
 
     const books = props.books;
 
-    console.log(books);
-
     const handleDownload = (record) => {
         props.downloadBook({
             fileName: record.file
         })
-        console.log(record);
     }
 
     const handleEdit = (record) => {
-        console.log(record);
         navigate('/book/edit/' + record.id, { state: record });
     }
 
     const handleDelete = (record) => {
-        console.log(record);
         props.deleteBook({
             id: record.id
         })

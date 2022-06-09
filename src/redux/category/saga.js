@@ -17,7 +17,6 @@ const editCategory = (payload) => {
 }
 
 const deleteCategory = (payload) => {
-    console.log(payload);
     return AxiosInstance().post('categories/delete', payload);
 }
 
@@ -39,7 +38,6 @@ function* getCategoriesSaga () {
 function* addCategorySaga ({payload}) {
     try {
         const response = yield call(addCategory, payload);
-        console.log(response);
         yield call(handleResponse, 'Added');
         yield put(actions.addCategorySuccess({
             category: response.data.data,
@@ -56,7 +54,6 @@ function* addCategorySaga ({payload}) {
 function* editCategorySaga ({payload}) {
     try {
         const response = yield call(editCategory, payload);
-        console.log(response);
         yield call(handleResponse, 'Updated');
         yield put(actions.editCategorySuccess({
             category: response.data.data,
@@ -73,7 +70,6 @@ function* editCategorySaga ({payload}) {
 function* deleteCategorySaga ({payload}) {
     try {
         const response = yield call(deleteCategory, payload);
-        console.log(response);
         yield call(handleResponse, 'Deleted');
         yield put(actions.deleteCategorySuccess({
             category: response.data.data,

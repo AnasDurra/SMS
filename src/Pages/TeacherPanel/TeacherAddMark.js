@@ -46,9 +46,7 @@ function TeacherAddMark(props) {
     }
 
     const handleSelectedClass = (value) => {
-        console.log(value);
         setSelectedC(teacherClassrooms.find(c => c.id === value));
-        console.log(selectedC);
     }
 
     const handleSelectedSubject = (value) => {
@@ -56,7 +54,6 @@ function TeacherAddMark(props) {
     }
 
     const handleSelectedType = (value) => {
-        console.log(value);
         setSelectedType(value);
     }
 
@@ -72,11 +69,8 @@ function TeacherAddMark(props) {
         })
     }
 
-    console.log(toBeSent);
 
     const setValue = (record, value) => {
-        console.log(value.target.value);
-        console.log(record);
         if(value.target.value >= 0 && value.target.value <= 100) {
             setError(false);
             toBeSent.map(s => {

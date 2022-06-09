@@ -106,7 +106,6 @@ function BookAdd(props) {
                                         accept=".pdf"
                                         beforeUpload={(file) => {
                                             filee = file;
-                                            console.log({ file });
                                         }}
                                         listType="picture"
                                         // showUploadList={{pr}}

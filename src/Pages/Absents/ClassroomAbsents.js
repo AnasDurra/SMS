@@ -29,10 +29,7 @@ function ClassroomAbsents(props) {
     const [selectedDate, setSelectedDate] = useState(moment().format("YYYY-MM-DD"));
     let datee = moment().format("YYYY-MM-DD");
 
-    console.log(selected);
-
     const currentClassroom = location.state;
-
 
     const rowSelection = {
         onChange: (selectedRowKeys, selectedRows) => {
@@ -57,15 +54,11 @@ function ClassroomAbsents(props) {
         values.students_id = selected;
         props.addAbsents(values);
         navigate('/absents');
-        console.log(values);
     }
 
     const onChange = (date, dateString) => {
         setSelectedDate(date.format("YYYY-MM-DD"));
         datee = date.format("YYYY-MM-DD")
-        // console.log(date.format("YYYY-MM-DD"));
-        // console.log(selectedDate);
-        // console.log(datee);
     }
 
     return (

@@ -13,7 +13,6 @@ const updateParent = (payload) => {
 }
 
 const getMarks = (payload) => {
-    console.log(payload);
     return AxiosInstance().post('marks/student', payload);
 }
 
@@ -49,7 +48,6 @@ function* updateParentSaga ({payload}) {
 
 function* getMarksSaga ({payload}) {
     try {
-        console.log(payload);
         const response = yield call(getMarks, payload);
         yield put(actions.getMarksSuccess({
             marks: response.data,

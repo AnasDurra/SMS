@@ -36,7 +36,6 @@ function AssignmetsCreate(props) {
             const user = props.user;
             values.teacher_id = user.data.id;
             values.date = values.date.format("YYYY-MM-DD");
-            //console.log(values);
             props.addAssignment(values);
             navigate('/assignments');
     }

@@ -26,7 +26,6 @@ function TeacherHome(props) {
     
 
     const teacherSchedule = props.teacherSchedule;
-    console.log(props.teacherSchedule);
 
     let scheduleColumns = [];
     if (teacherSchedule) {

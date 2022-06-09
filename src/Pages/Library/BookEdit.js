@@ -14,7 +14,6 @@ function BookEdit(props) {
     const location = useLocation();
 
     const currentBook = location.state;
-    console.log(currentBook);
     let bookCategories = [];
     currentBook.categories.map(c => 
         bookCategories = bookCategories.concat(c.id)
@@ -97,16 +96,6 @@ function BookEdit(props) {
                                     })}
                                 </Select>
                             </Form.Item>
-
-                            {/* <Upload
-                                accept=".pdf"
-                                beforeUpload={(file) => {
-                                    filee = file;
-                                    console.log({ file });
-                                }}
-                            >
-                                <Button icon={<UploadOutlined />}>Click to Upload</Button>
-                            </Upload> */}
 
                             <div style={{ height: '30px' }}></div>
                             <Button

@@ -35,7 +35,6 @@ function EditSchedule(props) {
     const { Option } = Select;
 
     const onFinish = values => {
-        console.log(values);
         values.classroom_id = location.state.id;
         props.editSchedule(values);
         navigate(-1);

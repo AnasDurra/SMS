@@ -86,10 +86,7 @@ function Categoreis(props) {
 
     const categories = props.categories;
 
-    console.log(categories);
-
     const onCreate = (values) => {
-        console.log(values);
         props.addCategory(values);
         setIsModalVisible(false);
     }

@@ -23,7 +23,6 @@ function TeacherClassroomDetails(props) {
 
 
     const teacherClassrooms = props.teacherClassrooms;
-    console.log(teacherClassrooms);
     const classes = props.classes;
 
     let currentClassroom = null;
@@ -35,10 +34,8 @@ function TeacherClassroomDetails(props) {
         teacherRoomClass = classes.find(c => c.id === location.state.class_id);
     }
     if (currentClassroom) {
-        // console.log(currentClassroom);
     }
 
-    console.log(currentClassroom);
 
     let studentsColumn = [
         {
@@ -68,15 +65,10 @@ function TeacherClassroomDetails(props) {
         },
     ]
 
-    console.log(currentClassroom.teacher_subject);
-    // console.log(currentClassroom);
     let ts = [];
     ts = ts.concat(currentClassroom.teacher_subject);
-    console.log(currentClassroom.teacher_subject);
-    console.log(ts);
 
     const toMarks = (record) => {
-        console.log(record);
         record.classroom_id = currentClassroom.id;
         navigate('/teacher/marks/view', {state: record});
     }

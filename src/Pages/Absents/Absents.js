@@ -3,7 +3,6 @@ import { PageHeader, Table, Input, Button, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../Components/PageLabel";
 import * as classRoomsActions from './../../redux/classrooms/actions';
 
 

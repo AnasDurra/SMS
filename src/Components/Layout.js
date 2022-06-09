@@ -1,17 +1,36 @@
-import { React, useState } from 'react';
-import { Button, Dropdown, Layout, Menu } from 'antd';
-import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { React, useEffect, useState } from 'react';
+import { Badge, Button, Dropdown, Layout, Menu } from 'antd';
+import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { connect } from "react-redux";
 import * as userActions from '../redux/user/actions';
+import * as complainsActions from '../redux/complains/actions';
 
 
 function BasicLayout(props) {
   const [collapse, setCollapse] = useState(false);
   const navigate = useNavigate();
   const { Header, Sider, Content } = Layout;
+  const user = props.user;
+
+  useEffect(() => {
+    if (user.data.role === 0 || user.data.role === 1) {
+      props.getComplains();
+    }
+  }, []);
+
+
+  const complains = props.complains;
+  let notSeenComplains = [];
+  if(complains) {
+    complains.map(c => {
+      if(c.seen === 0) {
+        notSeenComplains = notSeenComplains.concat(c);
+      }
+    })
+  }
 
   const SubMenu = Menu.SubMenu;
 
@@ -27,7 +46,6 @@ function BasicLayout(props) {
     </Menu>
   );
 
-  const user = props.user;
 
   let contentStyle = {};
   if (!collapse) {
@@ -168,6 +186,12 @@ function BasicLayout(props) {
             <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
           </SubMenu>
 
+          <Menu.Item key='21' onClick={() => navigate('/complains')}>
+            <FileExclamationOutlined />
+            <span>Complains</span>
+            <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
+          </Menu.Item>
+
         </Menu>
       </Sider>
       <Layout>
@@ -224,9 +248,7 @@ function BasicLayout(props) {
             defaultSelectedKeys={['home']}
             style={{ background: '#7595a8', padding: 0, margin: '0px 50px' }}>
             <Menu.Item key={"home"} onClick={() => navigate('/parent/home')}>Home</Menu.Item>
-            {/* <Menu.Item key={"subjects_classrooms"} onClick={() => navigate('/teacher/area/id')}>My Area</Menu.Item> */}
-            {/* <Menu.Item key={"marks"} onClick={() => navigate('/marks/add')}>Set Marks</Menu.Item> */}
-            {/* <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Set Assignments</Menu.Item> */}
+            <Menu.Item key={"complains"} onClick={() => navigate('/parent/complains')}>Complains</Menu.Item>
           </Menu>
         </Header>
         <Content >
@@ -302,6 +324,7 @@ function BasicLayout(props) {
 const mapStateToProps = state => {
   return {
     user: state.userReducer.user,
+    complains: state.complainsReducer.complains,
   }
 }
 
@@ -310,6 +333,11 @@ const mapDispatchToProps = dispatch => {
     userLogOut: () => {
       dispatch(
         userActions.logOutUser()
+      )
+    },
+    getComplains: () => {
+      dispatch(
+        complainsActions.getComplains()
       )
     },
   }

@@ -30,7 +30,6 @@ const assignmentsReducer = (state = initialState, action) => {
             return {...state, loading: true};
         case actionTypes.DELETE_ASSIGNMENT_SUCCESS:
             const deletedAssignment = action.payload.assignment;
-            console.log(deletedAssignment)  
             return {...state, 
                 assignments: state.assignments.filter(a => a.id !== deletedAssignment.id),
                 loading: false, 

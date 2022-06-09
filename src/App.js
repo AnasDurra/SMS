@@ -55,6 +55,9 @@ import StudentHome from "./Pages/StudentPanel/StudentHome";
 import StudentAssignments from "./Pages/StudentPanel/StudentAssignments";
 import StudentMarks from "./Pages/StudentPanel/StudentMarks";
 import StudentSchedule from "./Pages/StudentPanel/StudentSchedule";
+import ParentComplains from "./Pages/ParentPanel/ParentComplains/ParentComplains";
+import Complains from "./Pages/Complains/Complains";
+import ComplainDetails from "./Pages/Complains/ComplainDetails";
 
 
 
@@ -113,11 +116,14 @@ function App(props) {
             <Route exact path="/admin/create" element={<AdminCreate />} />
             <Route exact path="/admin/:id/edit" element={<AdminEdit />} />
             <Route exact path="/events" element={<Cale />} />
+            <Route exact path="/complains" element={<Complains />} />
+            <Route exact path="/complains/:id" element={<ComplainDetails />} />
           </Route>
 
           {/* <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} > */}
             <Route exact path="/parent/home" element={<HomeParent />} />
             <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
+            <Route exact path="/parent/complains" element={<ParentComplains />} />
           {/* </Route>   */}
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >

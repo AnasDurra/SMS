@@ -18,6 +18,7 @@ import BooksSaga from './books/saga';
 import BusesSaga from './buses/saga';
 import TeacherScheduleSaga from './teacherSchedule/saga';
 import TeacherMarksSaga from './teacherMarks/saga';
+import ComplainSaga from './complains/saga';
 
 export default function* rootSaga() {
 yield all([
@@ -40,5 +41,6 @@ yield all([
         BusesSaga(),
         TeacherScheduleSaga(),
         TeacherMarksSaga(),
+        ComplainSaga(),
 ]);
 }

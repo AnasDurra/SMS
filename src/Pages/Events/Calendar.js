@@ -51,7 +51,6 @@ function Cale(props) {
     }
 
     const onDelete = (values) => {
-        console.log(values);
         props.deleteEvent(values);
         setIsDeleteVisible(false);
     }

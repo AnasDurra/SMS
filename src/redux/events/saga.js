@@ -33,14 +33,12 @@ function* getEventsSaga() {
 function* addEventSaga({payload}) {
     try {
         const response = yield call(addEvent, payload);
-        console.log(response);
         yield call(handleResponse, 'Added');
         yield put(actions.addEventSuccess({
             event: response.data,
         }));
     }
     catch (error) {
-        console.log(error);
         yield call(handleError, error);
         yield put(actions.addEventFailed({
             error: error

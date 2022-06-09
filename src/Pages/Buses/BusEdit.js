@@ -13,7 +13,6 @@ function BusEdit(props) {
     const { Option } = Select;
 
     const currentBus = location.state;
-    console.log(currentBus);
 
     let currentStudents = [];
     currentBus.students.map(s => 
@@ -40,12 +39,10 @@ function BusEdit(props) {
 
     const handleAddressSelect = (v) => {
         setSelectedAddress(selectedAddress.concat(v));
-        console.log(selectedAddress);
     }
 
     const handleAddressDeSelect = (v) => {
         setSelectedAddress(selectedAddress.filter(a => a != v));
-        console.log(selectedAddress);
     }
 
 

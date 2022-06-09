@@ -19,8 +19,6 @@ function Students(props) {
 
   const students = props.students;
 
-  console.log(students);
-
   const columns = [
     {
       title: 'Student Name',

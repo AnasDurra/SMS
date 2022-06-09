@@ -11,7 +11,6 @@ function LogIn(props) {
     const onFinish = (values) => {
         props.logIn(values);
         document.addEventListener('logged', function (event) {
-            console.log(event);
             const user = event.detail;
             if (user.data.role === 0 || user.data.role === 1) {
                 navigate('/students');

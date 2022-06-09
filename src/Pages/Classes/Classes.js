@@ -1,11 +1,9 @@
 import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/classes/actions';
-
 import { Table, Button, PageHeader, Input, Space } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
-import PageLabel from "../../Components/PageLabel";
 import { SearchOutlined } from "@ant-design/icons";
 
 const columns = [

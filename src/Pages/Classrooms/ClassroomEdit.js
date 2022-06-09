@@ -89,8 +89,6 @@ function ClassroomEdit(props) {
         })
     }
 
-    console.log(currentRoom);
-
     let columns = [];
     if (teachers) {
         columns = [

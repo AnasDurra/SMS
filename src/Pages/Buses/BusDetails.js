@@ -56,7 +56,6 @@ const columns = [
             return <SearchOutlined />
         },
         onFilter: (value, record) => {
-            // console.log(record);
             return record.user.name.toLowerCase().includes(value.toLowerCase());
         }
     },
@@ -88,7 +87,6 @@ function BusDetails(props) {
     const navigate = useNavigate();
 
     const currentBus = location.state;
-    console.log(currentBus);
 
     let addresses = [];
     currentBus.students.map(s => {
@@ -96,8 +94,6 @@ function BusDetails(props) {
             addresses = addresses.concat(s.user.address);
         }
     })
-
-    console.log(addresses);
 
     const handleDelete = (id) => {
         props.deleteBus({

@@ -43,9 +43,6 @@ function ChildrenDetails(props) {
         });
     }, []);
 
-    console.log(props.marks);
-
-
     //Student Info
     let allStudents = [];
     if (props.students) {
@@ -182,8 +179,6 @@ function ChildrenDetails(props) {
             key: 'E',
         },
     ];
-
-    console.log(props.marks);
 
     return (
         (currentStudent && classroom ?

@@ -40,8 +40,6 @@ function ClassroomsDetails(props) {
         roomClass = classes.find(c => c.id === currentClassroom.class_id);
     }
 
-    console.log(currentClassroom);
-
     const handleDelete = (id) => {
         props.deleteClassroom({
             id: id

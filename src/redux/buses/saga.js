@@ -58,7 +58,6 @@ function* getAddressesSaga() {
 function* addBusSaga ({payload}) {
     try {
         const response = yield call(addBus, payload);
-        console.log(response);
         yield call(handleResponse, 'Added');
         yield put(actions.addBusSuccess({
             bus: response.data.data,
@@ -75,7 +74,6 @@ function* addBusSaga ({payload}) {
 function* deleteBusSaga ({payload}) {
     try {
         const response = yield call(deleteBus, payload);
-        console.log(response);
         yield call(handleResponse, 'Deleted');
         yield put(actions.deleteBusSuccess({
             bus: response.data.data,
@@ -92,7 +90,6 @@ function* deleteBusSaga ({payload}) {
 function* editBusSaga ({payload}) {
     try {
         const response = yield call(editBus, payload);
-        console.log(response);
         yield call(handleResponse, 'Updated');
         yield put(actions.editBusSuccess({
             bus: response.data.data,

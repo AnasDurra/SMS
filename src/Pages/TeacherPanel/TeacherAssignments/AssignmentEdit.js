@@ -41,7 +41,6 @@ function AssignmentEdit(props) {
         const user = props.user;
         values.teacher_id = user.data.id;
         values.date = values.date.format("YYYY-MM-DD");
-        console.log(values);
 
         values.id = updateAssignment.id;
         props.updateAssignment(values);

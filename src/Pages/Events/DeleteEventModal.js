@@ -48,7 +48,6 @@ export default function DeleteEventModal({ visible, onCancel, events, onDelete }
                         onSelect={() => console.log(form.getFieldsValue())}
                     >
                         {currentEvents.map(e => {
-                            console.log(e.content);
                             return (
                                 <Option key={e.id} value={e.id}>{e.content}</Option>
                             );

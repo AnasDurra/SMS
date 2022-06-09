@@ -101,8 +101,6 @@ function TeacherViewMarks(props) {
 
     const subjectMarks = props.subjectMarks;
 
-    console.log(subjectMarks);
-
     return(
         <div>
             <PageHeader onBack={() => navigate(-1)} title={location.state.subject_name + ' :'} />
