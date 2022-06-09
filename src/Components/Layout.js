@@ -16,7 +16,7 @@ function BasicLayout(props) {
   const user = props.user;
 
   useEffect(() => {
-    if (user.data.role === 0 || user.data.role === 1) {
+    if (user && (user.data.role === 0 || user.data.role === 1)) {
       props.getComplains();
     }
   }, []);

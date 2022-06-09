@@ -13,6 +13,8 @@ export const handleError = (error) => {
     let msg = '';
     let statusCode = error.response.status;
 
+    console.log(error);
+
     if (error.response) {
         msg = 'Task Can\'t Be Completed';
         if (statusCode === 400) {
@@ -31,6 +33,13 @@ export const handleError = (error) => {
             message: "Invalid UserName",
             placement: "bottomRight",
             description: "try using another userName"
+        })
+    }
+    else if(statusCode === 414) {
+        notification.error({
+            message: "Wrong Password",
+            placement: "bottomRight",
+            description: "try another password"
         })
     }
     else {

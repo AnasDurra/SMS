@@ -17,6 +17,8 @@ const logOut = (payload) => {
 function* logInUserSaga({payload}) {
     try {
         const response = yield call(logIn, payload);
+        const eventS = new Event('validUser');
+        document.dispatchEvent(eventS);
         yield call(handleResponse, 'Logged In');
         const event = new CustomEvent('logged', {'detail': response.data});
         document.dispatchEvent(event);
@@ -25,7 +27,8 @@ function* logInUserSaga({payload}) {
         }));
     }
     catch(error) {
-        yield call(handleResponse, error);
+        console.log(error);
+        yield call(handleError, error);
         yield put(actions.logInUserFailed({
             error: error
         }));

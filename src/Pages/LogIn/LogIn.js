@@ -10,22 +10,23 @@ function LogIn(props) {
 
     const onFinish = (values) => {
         props.logIn(values);
-        document.addEventListener('logged', function (event) {
-            const user = event.detail;
-            if (user.data.role === 0 || user.data.role === 1) {
-                navigate('/students');
-            }
-            else if (user.data.role === 2) {
-                navigate('/teacher/home');
-            }
-            else if (user.data.role === 3) {
-                navigate('/parent/home');
-            }
-            else if (user.data.role === 4) {
-                navigate('/student/home');
-            }
+        document.addEventListener('validUser', function () {
+            document.addEventListener('logged', function (event) {
+                const user = event.detail;
+                if (user.data.role === 0 || user.data.role === 1) {
+                    navigate('/students');
+                }
+                else if (user.data.role === 2) {
+                    navigate('/teacher/home');
+                }
+                else if (user.data.role === 3) {
+                    navigate('/parent/home');
+                }
+                else if (user.data.role === 4) {
+                    navigate('/student/home');
+                }
+            })
         })
-
     };
 
     const onFinishFailed = (errorInfo) => {
