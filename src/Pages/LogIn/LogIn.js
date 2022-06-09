@@ -16,7 +16,7 @@ function LogIn(props) {
                 navigate('/students');
             }
             else if (user.data.role === 2) {
-                navigate('/teacher/home/id');
+                navigate('/teacher/home');
             }
             else if (user.data.role === 3) {
                 navigate('/parent/home');

@@ -1,4 +1,4 @@
-import { Divider, Table, Row, Col , PageHeader} from 'antd';
+import { Divider, Table, Row, Col, PageHeader } from 'antd';
 import PageLabel from "../../Components/PageLabel";
 import { React, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -6,6 +6,7 @@ import { connect } from "react-redux";
 import * as teacherSubjectActions from '../../redux/teacherSubjects/actions';
 import * as teacherClassroomActions from '../../redux/teacherClassrooms/actions';
 import * as teacherActions from '../../redux/teachers/actions';
+import Spinner from '../../Components/Spinner';
 
 function TeacherPanel(props) {
     const navigate = useNavigate();
@@ -29,11 +30,11 @@ function TeacherPanel(props) {
     }
 
     const teacherSubjectscolumns = [
-    {
-        title: 'Name',
-        dataIndex: 'name',
-        key: 'subjectName',
-    }];
+        {
+            title: 'Name',
+            dataIndex: 'name',
+            key: 'subjectName',
+        }];
 
     const teacherClassroomscolumns = [
         {
@@ -51,7 +52,8 @@ function TeacherPanel(props) {
         }
     ];
 
-    return ( 
+    return (
+        (teacherSubjects.length !== 0 || teacherClassrooms.length !== 0 ?
             <div>
                 <Row justify="space-around" align="middle">
                     <Col span={12}>
@@ -59,7 +61,7 @@ function TeacherPanel(props) {
                         <Table
                             rowKey="id"
                             columns={teacherSubjectscolumns}
-                            dataSource={ teacherSubjects ?? [] }
+                            dataSource={teacherSubjects ?? []}
                             pagination={false}
                         />
                     </Col>
@@ -71,17 +73,19 @@ function TeacherPanel(props) {
                         <Table
                             rowKey="id"
                             columns={teacherClassroomscolumns}
-                            dataSource={teacherClassrooms ?? [] }
+                            dataSource={teacherClassrooms ?? []}
                             onRow={(record, rowIndex) => {
                                 return {
                                     onClick: event => toDetails(record)
                                 };
                             }}
                             pagination={false}
-                        /> 
+                        />
                     </Col>
                 </Row>
             </div>
+            : <Spinner />)
+
     );
 }
 
@@ -99,17 +103,17 @@ const mapDispatchToProps = dispatch => {
         getTeachers: () => {
             dispatch(
                 teacherActions.getTeachers()
-        )
+            )
         },
         getTeacherSubjects: (paylaod) => {
             dispatch(
                 teacherSubjectActions.getTeacherSubjects(paylaod)
-        )
+            )
         },
         getTeacherClassrooms: (paylaod) => {
             dispatch(
                 teacherClassroomActions.getTeacherClassrooms(paylaod)
-        )
+            )
         },
     }
 }

@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Card, List, Row, Col } from 'antd';
+import { Card, List, Row, Col, Typography } from 'antd';
 import * as actions from '../../redux/assignments/actions';
 import { connect } from "react-redux";
 import Spinner from "../../Components/Spinner";
@@ -43,8 +43,13 @@ function StudentAssignments(props) {
                                         <Card
                                             style={{ minWidth: 200 }}
                                             hoverable
-                                            title={item.title}>{item.content}
-                                            {/* <br /> in {item.date} */}
+                                            title={
+                                                <Row>
+                                                    <Typography>{item.title}</Typography>
+                                                    <Typography style={{ fontSize: '12px', marginLeft: '60px', marginTop: '5px' }} >{item.date}</Typography>
+                                                </Row>
+                                            }>
+                                            {item.content}
                                         </Card>
                                     </div>
                                 </List.Item>

@@ -1,5 +1,5 @@
 import React, {useEffect} from "react";
-import { Button, Space, Card, List, Row, Col, Empty } from 'antd';
+import { Button, Space, Card, List, Row, Col, Empty, Typography } from 'antd';
 import { useNavigate, useLocation } from "react-router-dom";
 import * as actions from '../../../redux/assignments/actions';
 import { connect } from "react-redux";
@@ -49,7 +49,13 @@ function Assignments(props) {
                                     <DeleteOutlined key="ellipsis" onClick={e => deleteAssignment(item.id)} />,
                                 ]}
                                 hoverable
-                                title={item.title}>{item.content} <br /> in {item.date}
+                                title={
+                                <Row>
+                                    <Typography>{item.title}</Typography>
+                                    <Typography style={{fontSize: '12px', marginLeft: '60px', marginTop: '5px'}} >{item.date}</Typography>
+                                </Row>
+                                }>
+                                    {item.content}
                                 </Card>
                                 </div>
                             </List.Item>
@@ -57,7 +63,7 @@ function Assignments(props) {
                     />
                 </Col>
             </Row>
-            <Row>
+            {/* <Row>
                 <Col>
                     <div style={{ height: '40px' }}></div>
                         <Button
@@ -70,7 +76,8 @@ function Assignments(props) {
                         >Add Assignment</Button>
                     <div style={{ height: '200px' }}></div>
                 </Col>
-            </Row>
+            </Row> */}
+            <div style={{height: '400px'}}></div>
         </div>
         :<Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE} 
@@ -78,9 +85,9 @@ function Assignments(props) {
                 height: 60,
             }}
             >
-            <Button type="primary"
+            {/* <Button type="primary"
             onClick={() => navigate('/assignments/create')}
-        >Add Assignment</Button>
+        >Add Assignment</Button> */}
     </Empty>)
     );
 }
