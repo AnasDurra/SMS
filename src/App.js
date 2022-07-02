@@ -58,6 +58,7 @@ import StudentSchedule from "./Pages/StudentPanel/StudentSchedule";
 import ParentComplains from "./Pages/ParentPanel/ParentComplains/ParentComplains";
 import Complains from "./Pages/Complains/Complains";
 import ComplainDetails from "./Pages/Complains/ComplainDetails";
+import Dashboard from "./Pages/Dashboard/Dashboard";
 
 
 
@@ -81,6 +82,7 @@ function App(props) {
         <Routes>
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
+            <Route exact path="/" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
             <Route exact path="/categories" element={<Categoreis />} />
             <Route exact path="/categories/:id" element={<CategoryDetails />} />

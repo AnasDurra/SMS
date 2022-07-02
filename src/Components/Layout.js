@@ -1,5 +1,5 @@
 import { React, useEffect, useState } from 'react';
-import { Badge, Button, Dropdown, Layout, Menu } from 'antd';
+import { Badge, Button, Dropdown, Layout, Menu, Select } from 'antd';
 import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { connect } from "react-redux";
 import * as userActions from '../redux/user/actions';
 import * as complainsActions from '../redux/complains/actions';
+import * as archiveActions from '../redux/archive/actions';
 
 
 function BasicLayout(props) {
@@ -18,21 +19,39 @@ function BasicLayout(props) {
   useEffect(() => {
     if (user && (user.data.role === 0 || user.data.role === 1)) {
       props.getComplains();
+      props.getYears();
+      props.getActiveYear();
+      props.check();
     }
   }, []);
+
+  const changeYear = (v) => {
+    console.log(v);
+    if (props.activeYear.year == v) {
+      console.log(v);
+    }
+    else {
+      props.changeYearN({
+        year: v
+      });
+      navigate('/');
+      setTimeout(() => window.location.reload(true), 500);
+    }
+  }
 
 
   const complains = props.complains;
   let notSeenComplains = [];
-  if(complains) {
+  if (complains) {
     complains.map(c => {
-      if(c.seen === 0) {
+      if (c.seen === 0) {
         notSeenComplains = notSeenComplains.concat(c);
       }
     })
   }
 
   const SubMenu = Menu.SubMenu;
+  const { Option } = Select;
 
   const logOut = () => {
     props.userLogOut();
@@ -87,18 +106,22 @@ function BasicLayout(props) {
               </span>
             }>
             <Menu.Item key='2' onClick={() => navigate('/admins')} >All Admins</Menu.Item>
-            <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
+              : null : null}
           </SubMenu>
 
-          <Menu.Item
-            key='16'
-            onClick={() => navigate('/absents')}
-          >
-            <span>
-              <FormOutlined />
-              <span>Absents</span>
-            </span>
-          </Menu.Item>
+          {props.checkYear ? props.checkYear.result == 1 ?
+            <Menu.Item
+              key='16'
+              onClick={() => navigate('/absents')}
+            >
+              <span>
+                <FormOutlined />
+                <span>Absents</span>
+              </span>
+            </Menu.Item>
+            : null : null}
 
           <Menu.Item
             key='4'
@@ -119,7 +142,9 @@ function BasicLayout(props) {
               </span>}
           >
             <Menu.Item key='6' onClick={() => navigate('/teachers')}>All Teachers</Menu.Item>
-            <Menu.Item key='7' onClick={() => navigate('/teacher/create')}>Add Teacher</Menu.Item>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <Menu.Item key='7' onClick={() => navigate('/teacher/create')}>Add Teacher</Menu.Item>
+              : null : null}
           </SubMenu>
 
 
@@ -137,7 +162,9 @@ function BasicLayout(props) {
               </span>}
           >
             <Menu.Item key='10' onClick={() => navigate('/students')}>All Students</Menu.Item>
-            <Menu.Item key='11' onClick={() => navigate('/student/create')} >Add Student</Menu.Item>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <Menu.Item key='11' onClick={() => navigate('/student/create')} >Add Student</Menu.Item>
+              : null : null}
           </SubMenu>
 
           <Menu.Item key='12' onClick={() => navigate('/parents')}>
@@ -154,7 +181,9 @@ function BasicLayout(props) {
               </span>}
           >
             <Menu.Item key='13' onClick={() => navigate('/classrooms')}>All Classrooms</Menu.Item>
-            <Menu.Item key='14' onClick={() => navigate('/classroom/create')}>Add Classroom</Menu.Item>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <Menu.Item key='14' onClick={() => navigate('/classroom/create')}>Add Classroom</Menu.Item>
+              : null : null}
           </SubMenu>
 
           <Menu.Item key='15' onClick={() => navigate('/events')}>
@@ -162,17 +191,19 @@ function BasicLayout(props) {
             <span>Events</span>
           </Menu.Item>
 
-          <SubMenu
-            key='sub7'
-            title={
-              <span>
-                <ReadOutlined />
-                <span>Library</span>
-              </span>
-            }>
-            <Menu.Item key='17' onClick={() => navigate('/categories')} >Categories</Menu.Item>
-            <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
-          </SubMenu>
+          {props.checkYear ? props.checkYear.result == 1 ?
+            <SubMenu
+              key='sub7'
+              title={
+                <span>
+                  <ReadOutlined />
+                  <span>Library</span>
+                </span>
+              }>
+              <Menu.Item key='17' onClick={() => navigate('/categories')} >Categories</Menu.Item>
+              <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
+            </SubMenu>
+            : null : null}
 
           <SubMenu
             key='sub8'
@@ -183,7 +214,9 @@ function BasicLayout(props) {
               </span>
             }>
             <Menu.Item key='19' onClick={() => navigate('/buses')} >Buses</Menu.Item>
-            <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
+              : null : null}
           </SubMenu>
 
           <Menu.Item key='21' onClick={() => navigate('/complains')}>
@@ -199,6 +232,19 @@ function BasicLayout(props) {
           <Dropdown overlay={profile} placement="bottomRight" arrow>
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
+          <Select
+            style={{ position: 'absolute', right: '80px', top: '15px' }}
+            bordered={false}
+            value={props.activeYear ?
+              props.activeYear.year.toString() + '-' + (props.activeYear.year + 1).toString()
+              : null
+            }
+            onSelect={(v) => changeYear(v)}
+          >
+            {props.years.map((year) => {
+              return <Option key={year.year}>{year.year.toString() + '-' + (year.year + 1).toString()}</Option>
+            })}
+          </Select>
         </Header>
         <Content style={contentStyle}>
           <div style={{ padding: 24 }}>{props.children}</div>
@@ -326,6 +372,9 @@ const mapStateToProps = state => {
   return {
     user: state.userReducer.user,
     complains: state.complainsReducer.complains,
+    years: state.archiveReducer.years,
+    activeYear: state.archiveReducer.activeYear,
+    checkYear: state.archiveReducer.check,
   }
 }
 
@@ -339,6 +388,26 @@ const mapDispatchToProps = dispatch => {
     getComplains: () => {
       dispatch(
         complainsActions.getComplains()
+      )
+    },
+    getYears: () => {
+      dispatch(
+        archiveActions.getYears()
+      )
+    },
+    getActiveYear: () => {
+      dispatch(
+        archiveActions.getActiveYear()
+      )
+    },
+    changeYearN: (payload) => {
+      dispatch(
+        archiveActions.changeActiveYear(payload)
+      )
+    },
+    check: () => {
+      dispatch(
+        archiveActions.checkActiveYear()
       )
     },
   }

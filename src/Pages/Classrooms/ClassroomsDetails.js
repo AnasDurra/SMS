@@ -9,6 +9,7 @@ import * as teacherActions from './../../redux/teachers/actions';
 import * as scheduleActions from './../../redux/schedule/actions';
 import Spinner from "../../Components/Spinner";
 import { DeleteOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
+import * as archiveActions from '../../redux/archive/actions';
 
 const days = [{ name: 'Sunday' }, { name: 'Monday' }, { name: 'Tuesday' }, { name: 'Wednesday' }, { name: 'Thursday' }]
 
@@ -19,6 +20,7 @@ function ClassroomsDetails(props) {
         props.getClasses();
         props.getTeachers();
         props.getClassrooms();
+        props.check();
         props.getSchedule({
             classroom_id: location.state.id
         });
@@ -292,10 +294,13 @@ function ClassroomsDetails(props) {
                                 <Col offset={0}>
                                     <Typography>Schedule</Typography>
                                 </Col>
-                                <Col offset={21}>
-                                    <EditOutlined onClick={toEdit} />
-                                    <DeleteOutlined onClick={handleScheduleDelete} style={{ marginLeft: '16px' }} />
-                                </Col>
+                                {props.checkYear ? props.checkYear.result == 1 ?
+
+                                    <Col offset={21}>
+                                        <EditOutlined onClick={toEdit} />
+                                        <DeleteOutlined onClick={handleScheduleDelete} style={{ marginLeft: '16px' }} />
+                                    </Col>
+                                    : null : null}
                             </Row>
                         }>
                         {schedule.length !== 0 ?
@@ -317,30 +322,35 @@ function ClassroomsDetails(props) {
                 </Descriptions>
                 <Divider />
                 <div style={{ height: '30px' }}></div>
-                <Button
-                    style={{ position: 'absolute', right: '255px', width: '120px' }}
-                    type="primary"
-                    onClick={() =>
-                        navigate('/classroom/' + currentClassroom.id + '/edit',
-                            { state: currentClassroom }
-                        )
-                    }
-                >
-                    Edit Classroom
-                </Button>
-                <DeleteConfirm confirm={() => handleDelete(currentClassroom.id)}>
+                {props.checkYear ? props.checkYear.result == 1 ?
                     <Button
-                        style={{
-                            position: 'absolute',
-                            right: '100px',
-                            background: '#ff4c4c',
-                            borderColor: '#ff4c4c',
-                        }}
+                        style={{ position: 'absolute', right: '255px', width: '120px' }}
                         type="primary"
+                        onClick={() =>
+                            navigate('/classroom/' + currentClassroom.id + '/edit',
+                                { state: currentClassroom }
+                            )
+                        }
                     >
-                        Delete Classroom
+                        Edit Classroom
                     </Button>
-                </DeleteConfirm>
+                    : null : null}
+                {props.checkYear ? props.checkYear.result == 1 ?
+                    <DeleteConfirm confirm={() => handleDelete(currentClassroom.id)}>
+                        <Button
+                            style={{
+                                position: 'absolute',
+                                right: '100px',
+                                background: '#ff4c4c',
+                                borderColor: '#ff4c4c',
+                            }}
+                            type="primary"
+                        >
+                            Delete Classroom
+                        </Button>
+                    </DeleteConfirm>
+                    : null : null}
+
                 <div style={{ height: '50px' }}></div>
             </div>
             : <Spinner />)
@@ -353,6 +363,7 @@ const mapStateToProps = state => {
         classes: state.classesReducer.classes,
         teachers: state.teachersReducer.teachers,
         schedule: state.scheduleReducer.schedule,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -387,7 +398,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 scheduleActions.deleteSchedule(payload)
             )
-        }
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
+            )
+        },
     }
 }
 

@@ -5,6 +5,7 @@ import { Table, Button, PageHeader, Input, Space } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 import { SearchOutlined } from "@ant-design/icons";
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
   {
@@ -63,6 +64,7 @@ function Classes(props) {
 
   useEffect(() => {
     props.getClasses();
+    props.check();
   }, []);
 
   const navigate = useNavigate();
@@ -80,7 +82,6 @@ function Classes(props) {
   const classes = props.classes
   return (
     <div>
-      {/* <PageLabel name='All Classes' /> */}
       <PageHeader title='Classes' />
       <Table
         rowKey='id'
@@ -96,11 +97,13 @@ function Classes(props) {
         }}
       />
       <div style={{ height: '60px' }}></div>
-      <Button
-        style={{ position: 'absolute', right: '60px' }}
-        type="primary"
-        onClick={() => setIsModalVisible(true)}
-      >Add Class</Button>
+      {props.checkYear ? props.checkYear.result == 1 ?
+        <Button
+          style={{ position: 'absolute', right: '60px' }}
+          type="primary"
+          onClick={() => setIsModalVisible(true)}
+        >Add Class</Button>
+        : null : null}
       <div style={{ height: '200px' }}></div>
 
       <NewClassModal
@@ -115,6 +118,7 @@ function Classes(props) {
 const mapStateToProps = state => {
   return {
     classes: state.classesReducer.classes,
+    checkYear: state.archiveReducer.check,
   }
 }
 
@@ -133,6 +137,11 @@ const mapDispatchToProps = dispatch => {
     addClass: (payload) => {
       dispatch(
         actions.addClass(payload)
+      )
+    },
+    check: () => {
+      dispatch(
+        archiveActions.checkActiveYear()
       )
     }
   }

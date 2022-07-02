@@ -2,14 +2,15 @@ import { Button, PageHeader, Table, Input, Space } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import * as subjectActions from '../../redux/subjects/actions';
-import PageLabel from "../../Components/PageLabel";
 import NewSubjectModal from "./NewSubjectModal";
 import { DeleteOutlined, SearchOutlined } from "@ant-design/icons";
 import Spinner from "../../Components/Spinner";
+import * as archiveActions from '../../redux/archive/actions';
 
 function Subjects(props) {
   useEffect(() => {
     props.getSubjects();
+    props.check();
   }, []);
 
   let subjects = props.subjects;
@@ -88,9 +89,14 @@ function Subjects(props) {
       key: 'subjectDelete',
       width: '40px',
       render: (record) => (
-        <DeleteOutlined
-          style={{ paddingLeft: '10px' }}
-          onClick={() => deleteSubject(record)} />
+        <div>
+          {props.checkYear ? props.checkYear.result == 1 ?
+            <DeleteOutlined
+              style={{ paddingLeft: '10px' }}
+              onClick={() => deleteSubject(record)} />
+            : null : null}
+        </div>
+
       )
     }
   ];
@@ -109,11 +115,13 @@ function Subjects(props) {
           }}
         />
         <div style={{ height: '60px' }}></div>
-        <Button
-          style={{ position: 'absolute', right: '60px' }}
-          type="primary"
-          onClick={() => setIsModalVisible(true)}
-        >Add Subject</Button>
+        {props.checkYear ? props.checkYear.result == 1 ?
+          <Button
+            style={{ position: 'absolute', right: '60px' }}
+            type="primary"
+            onClick={() => setIsModalVisible(true)}
+          >Add Subject</Button>
+          : null : null}
         <div style={{ height: '150px' }}></div>
 
         <NewSubjectModal
@@ -129,6 +137,7 @@ function Subjects(props) {
 const mapStateToProps = state => {
   return {
     subjects: state.subjectsReducer.subjects,
+    checkYear: state.archiveReducer.check,
   }
 }
 
@@ -147,6 +156,11 @@ const mapDispatchToProps = dispatch => {
     deleteSubject: (payload) => {
       dispatch(
         subjectActions.deleteSubject(payload)
+      )
+    },
+    check: () => {
+      dispatch(
+        archiveActions.checkActiveYear()
       )
     }
   }

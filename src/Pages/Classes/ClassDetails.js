@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Typography, Divider, Modal, Button, Select, Space, Input, PageHeader } from "antd";
+import { Table, Typography, Modal, Button, Select, Space, Input, PageHeader } from "antd";
 import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +8,7 @@ import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as subjectActions from '../../redux/subjects/actions';
 import * as classActions from './../../redux/classes/actions';
 import { connect } from "react-redux";
+import * as archiveActions from '../../redux/archive/actions';
 
 function ClassDetails(props) {
 
@@ -20,6 +21,7 @@ function ClassDetails(props) {
   useEffect(() => {
     props.getSubjects();
     props.getClasses();
+    props.check();
   }, []);
 
   let allSubjects = [];
@@ -39,7 +41,7 @@ function ClassDetails(props) {
     }
   };
 
-  const columns = [
+  let columns = [
     {
       title: 'Subject Name',
       dataIndex: 'name',
@@ -102,6 +104,61 @@ function ClassDetails(props) {
     }
   ];
 
+  if (props.checkYear && props.checkYear.result != 1) {
+    columns = [
+      {
+        title: 'Subject Name',
+        dataIndex: 'name',
+        key: 'subjectName',
+        filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+          return (
+            <div style={{ padding: 8 }}>
+              <Input
+                style={{ marginBottom: 8, display: 'block' }}
+                placeholder="Search For Student"
+                value={selectedKeys[0]}
+                onChange={(e) => {
+                  setSelectedKeys(e.target.value ? [e.target.value] : []);
+                  confirm({ closed: false });
+                }}
+                onPressEnter={() => {
+                  confirm();
+                }}
+                onBlur={() => {
+                  confirm();
+                }}
+              />
+              <Space>
+                <Button
+                  size="small"
+                  style={{ width: 90 }}
+                  type="primary"
+                  onClick={() => confirm()}
+                  icon={<SearchOutlined />}
+                >
+                  Search
+                </Button>
+                <Button
+                  size="small"
+                  style={{ width: '90px' }}
+                  onClick={() => clearFilters({ confirm: true, closed: false })}
+                >
+                  Reset
+                </Button>
+              </Space>
+            </div>
+          )
+        },
+        filterIcon: () => {
+          return <SearchOutlined />
+        },
+        onFilter: (value, record) => {
+          return record.name.toLowerCase().includes(value.toLowerCase());
+        }
+      }
+    ];
+  }
+
   const deleteSubject = (record) => {
     props.deleteClassSubject({
       class_id: currentClass.id,
@@ -153,17 +210,6 @@ function ClassDetails(props) {
     addAbleSubjects = allSubjects.filter(a => currentClass.subjects.every(b => b.id !== a.id));
   }
 
-
-  // const expandedRowRender = () => {
-  //   const columns = [
-  //     { title: 'Subfield', dataIndex: 'name', key: 'subfieldName' },
-  //   ];
-  //   return <Table columns={columns} dataSource={currentClass.subjects.subfields} pagination={false} />;
-  // };
-
-  const subColumns = [
-    { dataIndex: 'name', key: 'subfieldName' },
-  ];
   return (
     (currentClass ?
       <div>
@@ -182,36 +228,32 @@ function ClassDetails(props) {
             </Typography.Title>
           } />
 
-        {/* <Divider /> */}
         <Table
           rowKey="id"
           dataSource={currentClass.subjects}
           columns={columns}
           pagination={false}
-        // expandable={{
-        //   expandedRowRender: record => (<Table rowKey="id" size="middle" columns={subColumns} dataSource={record.subfields} pagination={false}/>),
-        //   // expandedRowRender: record => (record.subfields.map(s => <div key={s.id} style={{marginLeft: '80px'}}>{s.name}</div>)),
-        //   rowExpandable: record => record.subfields.length !== 0,
-        //   }
-        // }
         />
 
         <div style={{ height: '100px' }}></div>
-        <Button
-          style={{ position: 'absolute', right: '180px' }}
-          type="primary"
-          onClick={showModal}
-          disabled={addAbleSubjects.length === 0}
-        >
-          Add New Subject
-        </Button>
-        {/* <Popconfirm onConfirm={deleteClassHandler} placement="bottomRight" title="Are You Sure You Want To Delete?"> */}
-        <DeleteConfirm confirm={deleteClassHandler}>
-          <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor: '#ff4c4c' }} type="primary">
-            Delete Class
+        {props.checkYear ? props.checkYear.result == 1 ?
+          <Button
+            style={{ position: 'absolute', right: '180px' }}
+            type="primary"
+            onClick={showModal}
+            disabled={addAbleSubjects.length === 0}
+          >
+            Add New Subject
           </Button>
-        </DeleteConfirm>
-        {/* </Popconfirm> */}
+          : null : null}
+        {props.checkYear ? props.checkYear.result == 1 ?
+          <DeleteConfirm confirm={deleteClassHandler}>
+            <Button style={{ position: 'absolute', right: '60px', background: '#ff4c4c', borderColor: '#ff4c4c' }} type="primary">
+              Delete Class
+            </Button>
+          </DeleteConfirm>
+          : null : null}
+
         <div style={{ height: '100px' }}></div>
 
         <Modal title="Select Subject" visible={isModalVisible} onOk={handleOk} onCancel={handleCancel}>
@@ -243,6 +285,7 @@ const mapStateToProps = state => {
   return {
     subjects: state.subjectsReducer.subjects,
     classes: state.classesReducer.classes,
+    checkYear: state.archiveReducer.check,
   }
 }
 
@@ -278,6 +321,11 @@ const mapDispatchToProps = dispatch => {
         classActions.deleteClassSubject(payload)
       )
     },
+    check: () => {
+      dispatch(
+        archiveActions.checkActiveYear()
+      )
+    }
   }
 }
 

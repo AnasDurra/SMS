@@ -1,6 +1,5 @@
 import { PageHeader, Table, Input, Space, Button } from "antd";
 import React, { useEffect } from "react";
-import PageLabel from './../../Components/PageLabel';
 import { connect } from "react-redux";
 import * as parentsActions from './../../redux/parents/actions';
 import { useNavigate } from "react-router-dom";

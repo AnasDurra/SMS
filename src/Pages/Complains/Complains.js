@@ -1,4 +1,4 @@
-import { Table, Typography } from "antd";
+import { PageHeader, Table, Typography } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -120,6 +120,7 @@ function Complains(props) {
 
     return (
         <div>
+            <PageHeader title="Complains" />
             <Table
                 dataSource={complains ?? []}
                 columns={columns}
