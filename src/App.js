@@ -58,7 +58,7 @@ import StudentSchedule from "./Pages/StudentPanel/StudentSchedule";
 import ParentComplains from "./Pages/ParentPanel/ParentComplains/ParentComplains";
 import Complains from "./Pages/Complains/Complains";
 import ComplainDetails from "./Pages/Complains/ComplainDetails";
-
+import Home from "./Pages/Home/Home";
 
 
 const ProtectedRoute = ({
@@ -79,6 +79,7 @@ function App(props) {
     <Router>
       <Layout>
         <Routes>
+          <Route exact path="/" element={<Home />} />
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/absents" element={<Absents />} />

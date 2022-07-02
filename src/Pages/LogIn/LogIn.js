@@ -1,4 +1,4 @@
-import { Row, Col, Form, Input, Button, Typography, Image, notification } from 'antd';
+import { Row, Col, Form, Input, Button, Typography, Image, PageHeader } from 'antd';
 import React from "react";
 import { connect } from "react-redux";
 import { useNavigate } from 'react-router-dom';
@@ -35,7 +35,8 @@ function LogIn(props) {
 
     return (
         <div>
-            <div style={{ height: '227px' }}></div>
+            <PageHeader onBack={() => navigate('/')} title="Home Page" />
+            <div style={{ height: '124px' }}></div>
             <Row justify="space-around" align="middle">
                 <Col offset={3} span={9}>
                     <Form
@@ -90,13 +91,13 @@ function LogIn(props) {
                 </Col>
                 <Col span={12}>
                     <Image
-                        src="./id1.png"
+                        src="/Fingerprint-pana.png"
                         preview={false}
-                        width={300}>
+                        width={400}>
                     </Image>
                 </Col>
             </Row>
-            <div style={{ height: '227px' }}></div>
+            <div style={{ height: '124px' }}></div>
         </div>
     );
 };
