@@ -1,6 +1,6 @@
 import { React, useEffect, useState } from 'react';
 import { Badge, Button, Dropdown, Layout, Menu, Select } from 'antd';
-import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -224,6 +224,14 @@ function BasicLayout(props) {
             <span>Complains</span>
             <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
           </Menu.Item>
+
+          {props.checkYear ? props.checkYear.result == 1 && !!user && user.data.role === 0 ?
+            <Menu.Item key='22' onClick={() => navigate('/import')}>
+              <DownCircleOutlined />
+              <span>Import</span>
+            </Menu.Item>
+          : null : null}
+
 
         </Menu>
       </Sider>

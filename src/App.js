@@ -59,6 +59,7 @@ import ParentComplains from "./Pages/ParentPanel/ParentComplains/ParentComplains
 import Complains from "./Pages/Complains/Complains";
 import ComplainDetails from "./Pages/Complains/ComplainDetails";
 import Dashboard from "./Pages/Dashboard/Dashboard";
+import ImportStudents from "./Pages/ImportStudents/ImportStudents";
 
 
 
@@ -120,6 +121,7 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
             <Route exact path="/complains" element={<Complains />} />
             <Route exact path="/complains/:id" element={<ComplainDetails />} />
+            <Route exact path="/import" element={<ImportStudents />} />
           </Route>
 
           {/* <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} > */}
