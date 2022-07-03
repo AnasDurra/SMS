@@ -3,14 +3,15 @@ import { Button, Input, PageHeader, Space, Table } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../Components/PageLabel";
 import * as adminActions from '../../redux/admins/actions';
+import * as archiveActions from '../../redux/archive/actions';
 
 function Admins(props) {
     const navigate = useNavigate();
 
     useEffect(() => {
         props.getAdmins();
+        props.check();
     }, [])
 
     const admins = props.admins;
@@ -114,7 +115,7 @@ function Admins(props) {
     ];
 
     return (
-        (admins ?
+        (admins && props.checkYear ?
             <div>
                 {/* <PageLabel name="All Admins" /> */}
                 <PageHeader title='Admins' />
@@ -124,13 +125,15 @@ function Admins(props) {
                     dataSource={admins}
                 />
                 <div style={{ height: '100px' }}></div>
-                <Button
-                    style={{ position: 'absolute', right: '60px' }}
-                    type="primary"
-                    onClick={() => navigate('/admin/create')}
-                >
-                    Add Admin
-                </Button>
+                {props.checkYear.result == 1 ?
+                    <Button
+                        style={{ position: 'absolute', right: '60px' }}
+                        type="primary"
+                        onClick={() => navigate('/admin/create')}
+                    >
+                        Add Admin
+                    </Button>
+                    : null}
                 <div style={{ height: '160px' }}></div>
             </div>
             : null)
@@ -140,6 +143,7 @@ function Admins(props) {
 const mapStateToProps = state => {
     return {
         admins: state.adminsReducer.admins,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -153,6 +157,11 @@ const mapDispatchToProps = dispatch => {
         deleteAdmin: (payload) => {
             dispatch(
                 adminActions.deleteAdmin(payload)
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         }
     }

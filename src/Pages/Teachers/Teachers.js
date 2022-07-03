@@ -3,8 +3,8 @@ import { Button, PageHeader, Table, Input, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../Components/PageLabel";
 import * as actions from './../../redux/teachers/actions';
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
     {
@@ -72,6 +72,7 @@ function Teachers(props) {
 
     useEffect(() => {
         props.getTeachers();
+        props.check();
     }, []);
 
     let teachers = props.teachers;
@@ -95,11 +96,13 @@ function Teachers(props) {
                 }}
             />
             <div style={{ height: '100px' }}></div>
-            <Button
-                style={{ position: 'absolute', right: '60px' }}
-                type="primary"
-                onClick={() => navigate('/teacher/create')}
-            >Add Teacher</Button>
+            {props.checkYear ? props.checkYear.result == 1 ?
+                <Button
+                    style={{ position: 'absolute', right: '60px' }}
+                    type="primary"
+                    onClick={() => navigate('/teacher/create')}
+                >Add Teacher</Button>
+                : null : null}
             <div style={{ height: '160px' }}></div>
         </div>
     );
@@ -108,6 +111,7 @@ function Teachers(props) {
 const mapStateToProps = state => {
     return {
         teachers: state.teachersReducer.teachers,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -118,6 +122,11 @@ const mapDispatchToProps = dispatch => {
                 actions.getTeachers()
             )
         },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
+            )
+        }
     }
 }
 

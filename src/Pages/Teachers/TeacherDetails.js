@@ -3,8 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as teacherActions from './../../redux/teachers/actions';
 import * as subjectActions from './../../redux/subjects/actions';
-import { Button, Descriptions, PageHeader, Table, Typography } from "antd";
+import { Button, Descriptions, PageHeader, Table } from "antd";
 import DeleteConfirm from './../../Components/DeleteConfirm';
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
     {
@@ -23,6 +24,7 @@ function TeacherDetails(props) {
 
     useEffect(() => {
         props.getSubjects();
+        props.check();
     }, [])
 
     let allSubjects = [];
@@ -74,30 +76,34 @@ function TeacherDetails(props) {
                 </Descriptions>
 
                 <div style={{ height: '30px' }}></div>
-                <Button
-                    style={{ position: 'absolute', right: '240px', width: '80px' }}
-                    type="primary"
-                    onClick={() =>
-                        navigate('/teacher/' + currentTeacher.id + '/edit',
-                            { state: currentTeacher }
-                        )
-                    }
-                >
-                    Edit
-                </Button>
-                <DeleteConfirm confirm={() => handleDelete(currentTeacher.id)}>
+                {props.checkYear ? props.checkYear.result == 1 ?
                     <Button
-                        style={{
-                            position: 'absolute',
-                            right: '100px',
-                            background: '#ff4c4c',
-                            borderColor: '#ff4c4c',
-                        }}
+                        style={{ position: 'absolute', right: '240px', width: '80px' }}
                         type="primary"
+                        onClick={() =>
+                            navigate('/teacher/' + currentTeacher.id + '/edit',
+                                { state: currentTeacher }
+                            )
+                        }
                     >
-                        Delete Teacher
+                        Edit
                     </Button>
-                </DeleteConfirm>
+                    : null : null}
+                {props.checkYear ? props.checkYear.result == 1 ?
+                    <DeleteConfirm confirm={() => handleDelete(currentTeacher.id)}>
+                        <Button
+                            style={{
+                                position: 'absolute',
+                                right: '100px',
+                                background: '#ff4c4c',
+                                borderColor: '#ff4c4c',
+                            }}
+                            type="primary"
+                        >
+                            Delete Teacher
+                        </Button>
+                    </DeleteConfirm>
+                    : null : null}
                 <div style={{ height: '50px' }}></div>
             </div>
             : null)
@@ -109,6 +115,7 @@ const mapStateToProps = state => {
         classes: state.classesReducer.classes,
         teachers: state.teachersReducer.teachers,
         subjects: state.subjectsReducer.subjects,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -127,6 +134,11 @@ const mapDispatchToProps = dispatch => {
         getSubjects: () => {
             dispatch(
                 subjectActions.getSubjects()
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         }
     }

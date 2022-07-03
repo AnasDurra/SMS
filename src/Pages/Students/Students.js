@@ -1,16 +1,18 @@
-import { React, useEffect, useState } from "react";
+import { React, useEffect } from "react";
 import { connect } from "react-redux";
 import * as actions from '../../redux/Students/actions';
-import PageLabel from "../../Components/PageLabel";
 import { Table, Button, Input, Space, PageHeader } from "antd";
 import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
+import * as archiveActions from '../../redux/archive/actions';
+
 
 function Students(props) {
   const navigate = useNavigate();
 
   useEffect(() => {
     props.getStudents();
+    props.check();
   }, [])
 
   const toDetails = (record) => {
@@ -111,11 +113,13 @@ function Students(props) {
         }}
       />
       <div style={{ height: '100px' }}></div>
-      <Button
-        style={{ position: 'absolute', right: '60px' }}
-        type="primary"
-        onClick={() => navigate('/student/create')}
-      >Add Student</Button>
+      {props.checkYear ? props.checkYear.result == 1 ?
+        <Button
+          style={{ position: 'absolute', right: '60px' }}
+          type="primary"
+          onClick={() => navigate('/student/create')}
+        >Add Student</Button>
+        : null : null}
       <div style={{ height: '100px' }}></div>
     </div>
   );
@@ -124,6 +128,7 @@ function Students(props) {
 const mapStateToProps = state => {
   return {
     students: state.studentsReducer.students,
+    checkYear: state.archiveReducer.check,
   }
 }
 
@@ -134,6 +139,11 @@ const mapDispatchToProps = dispatch => {
         actions.getStudents()
       )
     },
+    check: () => {
+      dispatch(
+        archiveActions.checkActiveYear()
+      )
+    }
   }
 }
 

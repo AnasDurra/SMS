@@ -19,6 +19,8 @@ import busesReducer from "./buses/reducer";
 import teacherScheduleReducer from "./teacherSchedule/reducer"
 import teacherMarksReducer from "./teacherMarks/reducer";
 import complainsReducer from "./complains/reducer";
+import archiveReducer from "./archive/reducer";
+import importReducer from "./import/reducer";
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -41,4 +43,6 @@ export default combineReducers({
     teacherScheduleReducer: teacherScheduleReducer,
     teacherMarksReducer: teacherMarksReducer,
     complainsReducer: complainsReducer,
+    archiveReducer: archiveReducer,
+    importReducer: importReducer,
 });

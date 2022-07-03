@@ -59,6 +59,9 @@ import ParentComplains from "./Pages/ParentPanel/ParentComplains/ParentComplains
 import Complains from "./Pages/Complains/Complains";
 import ComplainDetails from "./Pages/Complains/ComplainDetails";
 import Home from "./Pages/Home/Home";
+import Dashboard from "./Pages/Dashboard/Dashboard";
+import ImportStudents from "./Pages/ImportStudents/ImportStudents";
+
 
 
 const ProtectedRoute = ({
@@ -82,6 +85,7 @@ function App(props) {
           <Route exact path="/" element={<Home />} />
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
+            <Route exact path="/" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
             <Route exact path="/categories" element={<Categoreis />} />
             <Route exact path="/categories/:id" element={<CategoryDetails />} />
@@ -119,13 +123,14 @@ function App(props) {
             <Route exact path="/events" element={<Cale />} />
             <Route exact path="/complains" element={<Complains />} />
             <Route exact path="/complains/:id" element={<ComplainDetails />} />
+            <Route exact path="/import" element={<ImportStudents />} />
           </Route>
 
-          {/* <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} > */}
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} >
             <Route exact path="/parent/home" element={<HomeParent />} />
             <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
             <Route exact path="/parent/complains" element={<ParentComplains />} />
-          {/* </Route>   */}
+          </Route>  
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
           <Route exact path="/teacher/home" element={<TeacherHome />} />

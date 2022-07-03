@@ -4,6 +4,7 @@ import NewEventModal from './NewEventModal';
 import { connect } from "react-redux";
 import * as eventsActions from '../../redux/events/actions';
 import DeleteEventModal from "./DeleteEventModal";
+import * as archiveActions from '../../redux/archive/actions';
 
 function Cale(props) {
     const [isModalVisible, setIsModalVisible] = useState(false);
@@ -12,13 +13,14 @@ function Cale(props) {
 
     useEffect(() => {
         props.getEvents();
+        props.check();
     }, [])
 
     const events = props.events;
 
     const dateCell = (value) => {
         let day = null;
-        if(events.length) {
+        if (events.length) {
             day = events.find(d => d.date === value.format('YYYY-MM-DD').toString());
         }
         if (day) {
@@ -38,7 +40,7 @@ function Cale(props) {
 
     const onSelect = (v) => {
         let foundEvent = events.find(e => e.date == v.format('YYYY-MM-DD'));
-        if(foundEvent) {
+        if (foundEvent && props.checkYear && props.checkYear.result == 1) {
             setSelectedEvent(foundEvent);
             setIsDeleteVisible(true);
         }
@@ -93,7 +95,7 @@ function Cale(props) {
                     }
                     return (
                         <div style={{ padding: 8 }}>
-                            <Typography.Title style={{marginLeft: '10px'}} level={4}>Events</Typography.Title>
+                            <Typography.Title style={{ marginLeft: '10px' }} level={4}>Events</Typography.Title>
                             <Row gutter={8}>
                                 <Col>
                                     <Radio.Group size="small" onChange={e => onTypeChange(e.target.value)} value={type}>
@@ -129,6 +131,7 @@ function Cale(props) {
                                         {monthOptions}
                                     </Select>
                                 </Col>
+                                {props.checkYear ? props.checkYear.result == 1 ?
                                 <Col offset={17} >
                                     <Button
                                         size="small"
@@ -138,6 +141,7 @@ function Cale(props) {
                                         Add Event
                                     </Button>
                                 </Col>
+                                : null : null }
                             </Row>
                         </div>
                     );
@@ -152,7 +156,7 @@ function Cale(props) {
                 visible={isDeleteVisible}
                 onCancel={() => setIsDeleteVisible(false)}
                 events={selectedEvent}
-                onDelete={onDelete} 
+                onDelete={onDelete}
             />
         </div>
     );
@@ -161,6 +165,7 @@ function Cale(props) {
 const mapStateToProps = state => {
     return {
         events: state.eventsReducer.events,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -181,6 +186,11 @@ const mapDispatchToProps = dispatch => {
                 eventsActions.deleteEvent(payload)
             )
         },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
+            )
+        }
     }
 }
 

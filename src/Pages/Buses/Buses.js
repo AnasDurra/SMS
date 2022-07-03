@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import * as busActions from '../../redux/buses/actions';
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
     {
@@ -72,6 +73,7 @@ function Buses(props) {
 
     useEffect(() => {
         props.getBuses();
+        props.check();
     }, []);
 
     const buses = props.buses;
@@ -95,6 +97,7 @@ function Buses(props) {
             />
             <div style={{ height: '100px' }}></div>
 
+            {props.checkYear ? props.checkYear.result == 1 ?
             <Button
                 style={{ position: 'absolute', right: '60px' }}
                 type="primary"
@@ -102,6 +105,7 @@ function Buses(props) {
             >
                 Add New Bus
             </Button>
+            : null : null}
 
             <div style={{ height: '180px' }}></div>
         </div>
@@ -111,6 +115,7 @@ function Buses(props) {
 const mapStateToProps = state => {
     return {
         buses: state.busesReducer.buses,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -119,6 +124,11 @@ const mapDispatchToProps = dispatch => {
         getBuses: () => {
             dispatch(
                 busActions.getBuses()
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         },
     }

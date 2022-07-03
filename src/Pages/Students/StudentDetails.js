@@ -8,6 +8,7 @@ import * as parentsActions from '../../redux/parents/actions';
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import Spinner from '../../Components/Spinner';
 import { DeleteOutlined } from "@ant-design/icons";
+import * as archiveActions from '../../redux/archive/actions';
 
 
 function StudentDetails(props) {
@@ -18,6 +19,7 @@ function StudentDetails(props) {
     useEffect(() => {
         props.getStudents();
         props.getParents();
+        props.check();
     }, [])
 
     let allStudents = [];
@@ -61,16 +63,20 @@ function StudentDetails(props) {
             width: '30%',
             render: (record) => (
                 <div>
-                    <DeleteOutlined
-                        style={{ paddingLeft: '5px' }}
-                        onClick={() => handleDeleteAbsent(record.id)} />
-                    <Button
-                        style={{ marginLeft: '8px' }}
-                        size="small"
-                        onClick={() => handleJustifyAbsent(record.id)}
-                    >
-                        Justify
-                    </Button>
+                    {props.checkYear ? props.checkYear.result == 1 ?
+                        <DeleteOutlined
+                            style={{ paddingLeft: '5px' }}
+                            onClick={() => handleDeleteAbsent(record.id)} />
+                    : null : null}
+                    {props.checkYear ? props.checkYear.result == 1 ?
+                        <Button
+                            style={{ marginLeft: '8px' }}
+                            size="small"
+                            onClick={() => handleJustifyAbsent(record.id)}
+                        >
+                            Justify
+                        </Button>
+                    : null : null}
                 </div>
             )
         },
@@ -140,8 +146,8 @@ function StudentDetails(props) {
                             <Typography>
                                 Parent Name
                             </Typography>
-                            <Button 
-                                style={{ marginLeft: '15px' }} 
+                            <Button
+                                style={{ marginLeft: '15px' }}
                                 size="small"
                                 onClick={() => navigate('/parents/' + studentParent.id, { state: studentParent })}
                             >
@@ -157,31 +163,35 @@ function StudentDetails(props) {
                 </Descriptions>
 
                 <Divider />
-
-                <Button
-                    style={{ position: 'absolute', right: '240px', width: '80px' }}
-                    type="primary"
-                    onClick={() =>
-                        navigate('/student/' + currentStudent.id + '/edit',
-                            { state: currentStudent }
-                        )
-                    }
-                >
-                    Edit
-                </Button>
-                <DeleteConfirm confirm={() => handleDelete(currentStudent.id)}>
+                {props.checkYear ? props.checkYear.result == 1 ?
                     <Button
-                        style={{
-                            position: 'absolute',
-                            right: '100px',
-                            background: '#ff4c4c',
-                            borderColor: '#ff4c4c',
-                        }}
+                        style={{ position: 'absolute', right: '240px', width: '80px' }}
                         type="primary"
+                        onClick={() =>
+                            navigate('/student/' + currentStudent.id + '/edit',
+                                { state: currentStudent }
+                            )
+                        }
                     >
-                        Delete Student
+                        Edit
                     </Button>
-                </DeleteConfirm>
+                    : null : null}
+                {props.checkYear ? props.checkYear.result == 1 ?
+
+                    <DeleteConfirm confirm={() => handleDelete(currentStudent.id)}>
+                        <Button
+                            style={{
+                                position: 'absolute',
+                                right: '100px',
+                                background: '#ff4c4c',
+                                borderColor: '#ff4c4c',
+                            }}
+                            type="primary"
+                        >
+                            Delete Student
+                        </Button>
+                    </DeleteConfirm>
+                    : null : null}
                 <div style={{ height: '50px' }}></div>
             </div>
             : <Spinner />)
@@ -193,6 +203,7 @@ const mapStateToProps = state => {
         classes: state.classesReducer.classes,
         students: state.studentsReducer.students,
         parents: state.parentsReducer.parents,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -221,6 +232,11 @@ const mapDispatchToProps = dispatch => {
         getParents: () => {
             dispatch(
                 parentsActions.getParents()
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         }
     }
