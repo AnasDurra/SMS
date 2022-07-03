@@ -85,7 +85,7 @@ function App(props) {
           <Route exact path="/" element={<Home />} />
           <Route exact path="/login" element={<LogIn />} />
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
-            <Route exact path="/" element={<Dashboard />} />
+            <Route exact path="/dashboard" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
             <Route exact path="/categories" element={<Categoreis />} />
             <Route exact path="/categories/:id" element={<CategoryDetails />} />
