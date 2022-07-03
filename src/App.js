@@ -124,11 +124,11 @@ function App(props) {
             <Route exact path="/import" element={<ImportStudents />} />
           </Route>
 
-          {/* <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} > */}
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} >
             <Route exact path="/parent/home" element={<HomeParent />} />
             <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
             <Route exact path="/parent/complains" element={<ParentComplains />} />
-          {/* </Route>   */}
+          </Route>  
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
           <Route exact path="/teacher/home" element={<TeacherHome />} />
