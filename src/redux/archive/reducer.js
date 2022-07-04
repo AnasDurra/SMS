@@ -27,7 +27,6 @@ const archiveReducer = (state = initialState, action) => {
         case actionTypes.CHECK_ACTIVE_YEAR:
             return { ...state, loading: true };
         case actionTypes.CHECK_ACTIVE_YEAR_SUCCESS:
-            console.log(action.payload.activeYear);
             return { ...state, loading: false, check: action.payload.check };
         case actionTypes.CHECK_ACTIVE_YEAR_FAILED:
             return { ...state, loading: false, error: action.payload.error };

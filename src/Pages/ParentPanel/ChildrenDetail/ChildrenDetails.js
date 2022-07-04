@@ -31,8 +31,6 @@ function ChildrenDetails(props) {
     const navigate = useNavigate();
     let currentStudent = null;
 
-    console.log(location.state.id);
-
     useEffect(() => {
         props.getStudents();
         props.getBuses();
@@ -228,11 +226,11 @@ function ChildrenDetails(props) {
                             rowKey="id"
                             columns={columns}
                             dataSource={classroom.teacher_subject ?? []}
-                            onRow={(record) => {
-                                return {
-                                    onClick: event => console.log(record)
-                                }
-                            }}
+                            // onRow={(record) => {
+                            //     return {
+                            //         onClick: event => console.log(record)
+                            //     }
+                            // }}
                             pagination={false}
                         />
                     </Descriptions.Item>
@@ -246,11 +244,11 @@ function ChildrenDetails(props) {
                             rowKey="id"
                             columns={marksColumns}
                             dataSource={props.marks ?? []}
-                            onRow={(record) => {
-                                return {
-                                    onClick: event => console.log(record)
-                                }
-                            }}
+                            // onRow={(record) => {
+                            //     return {
+                            //         onClick: event => console.log(record)
+                            //     }
+                            // }}
                             pagination={false}
                         />
                     </Descriptions.Item>

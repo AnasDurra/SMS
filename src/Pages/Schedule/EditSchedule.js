@@ -45,7 +45,7 @@ function EditSchedule(props) {
             <Form name="dynamic_form_nest_item" onFinish={onFinish} autoComplete="off">
                 <PageHeader title="Edit Schedule" onBack={() => navigate(-1)} />
                 <Row>
-                    <Col offset={7}>
+                    <Col offset={5}>
                         <div style={{ height: '20px' }} ></div>
                         <Form.Item
                             // label="Sunday"
@@ -96,12 +96,12 @@ function EditSchedule(props) {
                         </Form.Item>
                     </Col>
                 </Row>
-                <div style={{height: '40px'}}></div>
+                <div style={{height: '120px'}}></div>
                 <Form.Item>
                     <Button
                         style={{
                             position: 'absolute',
-                            right: '240px',
+                            right: '320px',
                             width: '110px'
                         }}
                         type="primary"
@@ -110,7 +110,7 @@ function EditSchedule(props) {
                         Submit
                     </Button>
                 </Form.Item>
-                <div style={{ height: '250px' }} ></div>
+                <div style={{ height: '170px' }} ></div>
             </Form>
         </div>
     );

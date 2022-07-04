@@ -50,7 +50,6 @@ function* getActiveYearSaga() {
 
 function* changeActiveYearSaga({payload}) {
     try {
-        console.log(payload);
         const response = yield call(changeActiveYear, payload);
         yield put(actions.changeActiveYearSuccess({
             activeYear: response.data,

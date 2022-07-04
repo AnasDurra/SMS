@@ -29,7 +29,6 @@ function TeacherAddMark(props) {
     const types = props.types;
 
     const onCreate = (values) => {
-        console.log(values);
         if(error) {
             notification.error({
                 message: 'Invalid Input',

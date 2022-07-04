@@ -13,8 +13,6 @@ export const handleError = (error) => {
     let msg = '';
     let statusCode = error.response.status;
 
-    console.log(error);
-
     if (error.response) {
         msg = 'Task Can\'t Be Completed';
         if (statusCode === 400) {

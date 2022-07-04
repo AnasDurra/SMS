@@ -59,7 +59,6 @@ function BusCreate(props) {
             props.addBus(values);
             navigate('/buses');
         }
-        console.log(values);
     }
 
     const checkError = (v) => {

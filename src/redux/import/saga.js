@@ -13,7 +13,6 @@ const getClassStudents = (payload) => {
 }
 
 const importStudents = (payload) => {
-    console.log(payload);
     return AxiosInstance().post('import/addStudent', payload);
 }
 

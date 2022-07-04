@@ -26,7 +26,6 @@ function BasicLayout(props) {
   }, []);
 
   const changeYear = (v) => {
-    console.log(v);
     if (props.activeYear.year == v) {
       console.log(v);
     }

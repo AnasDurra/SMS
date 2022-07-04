@@ -58,7 +58,6 @@ function BusEdit(props) {
             props.editBus(values);
             navigate('/buses');
         }
-        console.log(values);
     }
 
     return (

@@ -5,6 +5,7 @@ import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as archiveActions from '../../redux/archive/actions';
+import * as classActions from '../../redux/classes/actions';
 
 const columns = [
   {
@@ -74,6 +75,7 @@ function Classrooms(props) {
   useEffect(() => {
     props.getClassrooms();
     props.check();
+    props.getClasses();
   }, [])
 
   const classRooms = props.classrooms;
@@ -98,14 +100,14 @@ function Classrooms(props) {
       <div style={{ height: '100px' }}></div>
 
       {props.checkYear ? props.checkYear.result == 1 ?
-      <Button
-        style={{ position: 'absolute', right: '60px' }}
-        type="primary"
-        onClick={() => navigate('/classroom/create')}
-      >
-        Add Classroom
-      </Button>
-      : null : null}
+        <Button
+          style={{ position: 'absolute', right: '60px' }}
+          type="primary"
+          onClick={() => navigate('/classroom/create')}
+        >
+          Add Classroom
+        </Button>
+        : null : null}
 
       <div style={{ height: '180px' }}></div>
     </div>
@@ -129,6 +131,11 @@ const mapDispatchToProps = dispatch => {
     check: () => {
       dispatch(
         archiveActions.checkActiveYear()
+      )
+    },
+    getClasses: () => {
+      dispatch(
+        classActions.getClasses()
       )
     },
   }

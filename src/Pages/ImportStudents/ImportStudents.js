@@ -74,10 +74,7 @@ function ImportStudents(props) {
 
     const { Option } = Select;
 
-    console.log(props.classes);
-
     const handleFrom = (v) => {
-        console.log(v);
         props.getStudents({
             class_id: v
         })
@@ -86,8 +83,6 @@ function ImportStudents(props) {
     const handleTo = (v) => {
         setToClass(v);
     }
-
-    console.log(selected);
 
     const rowSelection = {
         onChange: (selectedRowKeys, selectedRows) => {
@@ -108,7 +103,7 @@ function ImportStudents(props) {
             });
             setTimeout(() => {
                 navigate('/students');
-            }, 500)
+            }, 50)
         }
         else if (toClass == null && selected.length > 0) {
             notification.error({
