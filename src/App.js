@@ -82,8 +82,18 @@ function App(props) {
     <Router>
       <Layout>
         <Routes>
-          <Route exact path="/" element={<Home />} />
-          <Route exact path="/login" element={<LogIn />} />
+          <Route element={<ProtectedRoute isAllowed={user == null}
+            redirectPath={
+              user && user.data.role === 0 || user && user.data.role === 1 ? '/dashboard' :
+                user && user.data.role === 2 ? '/teacher/home' :
+                  user && user.data.role === 3 ? '/parent/home' :
+                    user && user.data.role === 4 ? '/student/home' :
+                      '/login'
+            } />} >
+            <Route exact path="/" element={<Home />} />
+            <Route exact path="/login" element={<LogIn />} />
+          </Route>
+
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/dashboard" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
@@ -126,14 +136,8 @@ function App(props) {
             <Route exact path="/import" element={<ImportStudents />} />
           </Route>
 
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3 )} />} >
-            <Route exact path="/parent/home" element={<HomeParent />} />
-            <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
-            <Route exact path="/parent/complains" element={<ParentComplains />} />
-          </Route>  
-
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2 )}/> } >
-          <Route exact path="/teacher/home" element={<TeacherHome />} />
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2)} />} >
+            <Route exact path="/teacher/home" element={<TeacherHome />} />
             <Route exact path="/teacher/area" element={<TeacherPanel />} />
             <Route exact path="/teacher/classrooms/:id" element={<TeacherClassroomDetails />} />
             <Route exact path="/assignments/create" element={<AssignmentCreate />} />
@@ -144,12 +148,18 @@ function App(props) {
             <Route exact path="/teacher/marks/view" element={<TeacherViewMarks />} />
           </Route>
 
-          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 4 )} />} >
-          <Route exact path="/student/home" element={<StudentHome />} />
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3)} />} >
+            <Route exact path="/parent/home" element={<HomeParent />} />
+            <Route exact path="/parent/child/:id" element={<ChildrenDetails />} />
+            <Route exact path="/parent/complains" element={<ParentComplains />} />
+          </Route>
+
+          <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 4)} />} >
+            <Route exact path="/student/home" element={<StudentHome />} />
             <Route exact path="/student/assignments" element={<StudentAssignments />} />
             <Route exact path="/student/marks" element={<StudentMarks />} />
             <Route exact path="/student/schedule" element={<StudentSchedule />} />
-          </Route>  
+          </Route>
         </Routes>
       </Layout>
     </Router>
