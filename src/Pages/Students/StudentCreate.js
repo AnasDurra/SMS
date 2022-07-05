@@ -5,31 +5,40 @@ import { connect } from "react-redux";
 import * as classActions from './../../redux/classes/actions';
 import * as studentActions from './../../redux/Students/actions';
 import { useNavigate } from "react-router-dom";
+import * as busActions from '../../redux/buses/actions';
 
 function StudentCreate(props) {
     const navigate = useNavigate();
     const [form] = Form.useForm();
     const [radioValue, setRadioValue] = useState(1);
+    const [adrsType, setAdrsType] = useState('select');
     const { Option } = Select;
 
     useEffect(() => {
         props.getClasses();
+        props.getAddresses();
     }, [])
 
     let classes = props.classes;
+    let addrs = props.addresses;
 
     const changeRadio = (e) => {
         setRadioValue(e.target.value);
     }
 
+    const changeInput = () => {
+        setAdrsType('input');
+    }
+
     const onCreate = (values) => {
-        props.addStudent(values);
-        document.addEventListener('valid', function () {
-            navigate('/students');
-        })
+        console.log(values);
+        // props.addStudent(values);
+        // document.addEventListener('valid', function () {
+        //     navigate('/students');
+        // })
     }
     return (
-        (classes.length !== 0 ?
+        (classes.length !== 0 && addrs && addrs[0] ?
             <div>
                 <PageHeader onBack={() => navigate('/students')} title="Add Student" />
                 <Row>
@@ -44,7 +53,6 @@ function StudentCreate(props) {
                             }}
                         >
                             <Typography style={{ fontSize: '25px' }}>Student Data</Typography>
-                            {/* <div style={{height: '20px'}}></div> */}
                             <Divider />
                             <Form.Item
                                 name="name"
@@ -64,7 +72,24 @@ function StudentCreate(props) {
                             </Form.Item>
                             <Form.Item
                                 name="address"
-                                label="Address : "
+                                label={
+                                    <div>
+                                        <Row>
+                                            <Typography>
+                                                Address :
+                                            </Typography>
+                                            {adrsType === 'select' ?
+                                                <Button
+                                                    type="link"
+                                                    size="small"
+                                                    onClick={changeInput}
+                                                >
+                                                    not found?
+                                                </Button>
+                                                : null}
+                                        </Row>
+                                    </div>
+                                }
                                 rules={[
                                     {
                                         required: true,
@@ -76,7 +101,16 @@ function StudentCreate(props) {
                                     },
                                 ]}
                             >
-                                <Input />
+                                {adrsType === 'select' ?
+                                    <Select
+                                        placeholder="select address"
+                                        showSearch
+                                    >
+                                        {addrs[0].map((a) => {
+                                            return <Option key={a.address}>{a.address}</Option>
+                                        })}
+                                    </Select>
+                                    : <Input placeholder="enter address" />}
                             </Form.Item>
                             <Form.Item
                                 name="phone_num"
@@ -104,7 +138,9 @@ function StudentCreate(props) {
                                     },
                                 ]}
                             >
-                                <Select>
+                                <Select
+                                    placeholder="select class"
+                                >
                                     {classes.map(c => {
                                         return (
                                             <Option key={c.id} value={c.id}>{c.name}</Option>
@@ -213,6 +249,7 @@ function StudentCreate(props) {
 const mapStateToProps = state => {
     return {
         classes: state.classesReducer.classes,
+        addresses: state.busesReducer.addresses,
     }
 }
 
@@ -227,7 +264,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 studentActions.addStudent(paylaod)
             )
-        }
+        },
+        getAddresses: () => {
+            dispatch(
+                busActions.getAdresses()
+            )
+        },
     }
 
 }

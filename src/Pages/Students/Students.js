@@ -5,6 +5,7 @@ import { Table, Button, Input, Space, PageHeader } from "antd";
 import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
 import * as archiveActions from '../../redux/archive/actions';
+import * as classesActions from '../../redux/classes/actions';
 
 
 function Students(props) {
@@ -13,7 +14,20 @@ function Students(props) {
   useEffect(() => {
     props.getStudents();
     props.check();
-  }, [])
+    props.getClasses();
+  }, []);
+
+  let filterValues = [];
+
+  if (props.classes.length != 0) {
+    props.classes.map((c) => {
+      let a = c.name.split(" ");
+      filterValues = filterValues.concat({
+        text: c.name,
+        value: a[0]
+      })
+    });
+  }
 
   const toDetails = (record) => {
     navigate('/students/' + record.id, { state: record });
@@ -78,14 +92,7 @@ function Students(props) {
       title: 'Class Name',
       dataIndex: ['class', 'name'],
       key: 'className',
-      filters: [
-        { text: 'First Grade', value: 'First' },
-        { text: 'Second Grade', value: 'Second' },
-        { text: 'Third Grade', value: 'Third' },
-        { text: 'Fourth Grade', value: 'Fourth' },
-        { text: 'Fifth Grade', value: 'Fifth' },
-        { text: 'Sixth Grade', value: 'Sixth' },
-      ],
+      filters: filterValues,
       onFilter: (value, record) => record.class.name.indexOf(value) !== -1,
     },
     {
@@ -94,7 +101,7 @@ function Students(props) {
       key: 'phoneNumber',
       width: '20%',
       onCell: (record, rowIndex) => {
-        console.log(rowIndex);
+        // console.log(rowIndex);
       }
     }
   ];
@@ -129,6 +136,7 @@ const mapStateToProps = state => {
   return {
     students: state.studentsReducer.students,
     checkYear: state.archiveReducer.check,
+    classes: state.classesReducer.classes,
   }
 }
 
@@ -143,7 +151,12 @@ const mapDispatchToProps = dispatch => {
       dispatch(
         archiveActions.checkActiveYear()
       )
-    }
+    },
+    getClasses: () => {
+      dispatch(
+        classesActions.getClasses()
+      )
+    },
   }
 }
 
