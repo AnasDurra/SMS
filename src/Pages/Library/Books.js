@@ -44,7 +44,7 @@ function Books(props) {
                     <div style={{ padding: 8 }}>
                         <Input
                             style={{ marginBottom: 8, display: 'block' }}
-                            placeholder="Search For Student"
+                            placeholder="Search..."
                             value={selectedKeys[0]}
                             onChange={(e) => {
                                 setSelectedKeys(e.target.value ? [e.target.value] : []);
