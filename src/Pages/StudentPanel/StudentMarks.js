@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Divider, Table, Row, Col, PageHeader, Image } from 'antd';
+import { Divider, Table, Row, Col, PageHeader, Image, Typography } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import Spinner from '../../Components/Spinner';
@@ -34,26 +34,61 @@ function StudentMarks(props) {
             title: 'Activities',
             dataIndex: '1',
             key: 'A',
+            render: (v) => {
+                if(v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Quizzes',
             dataIndex: '2',
             key: 'B',
+            render: (v) => {
+                if(v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Midterm Exam',
             dataIndex: '3',
             key: 'C',
+            render: (v) => {
+                if(v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Final Exam',
             dataIndex: '4',
             key: 'D',
+            render: (v) => {
+                if(v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Sum',
             dataIndex: 'avg',
             key: 'E',
+            render: (v) => {
+                if(v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
     ];
 

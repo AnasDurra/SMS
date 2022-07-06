@@ -155,26 +155,61 @@ function ChildrenDetails(props) {
             title: 'Activities',
             dataIndex: '1',
             key: 'A',
+            render: (v) => {
+                if (v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Quizzes',
             dataIndex: '2',
             key: 'B',
+            render: (v) => {
+                if (v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Midterm Exam',
             dataIndex: '3',
             key: 'C',
+            render: (v) => {
+                if (v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Final Exam',
             dataIndex: '4',
             key: 'D',
+            render: (v) => {
+                if (v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
         {
             title: 'Sum',
             dataIndex: 'avg',
             key: 'E',
+            render: (v) => {
+                if (v == -1) {
+                    // return <Typography style={{position: 'absolute', right: '75px'}}>-</Typography>
+                    return <Typography>-</Typography>
+                }
+                return <Typography >{v}</Typography>
+            }
         },
     ];
 
@@ -183,79 +218,79 @@ function ChildrenDetails(props) {
             <div>
                 <Row justify="space-around">
                     <Col span={15}>
-                <Descriptions title={currentStudent.name + ' :'} layout="vertical" bordered>
-                    <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
-                    <Descriptions.Item span={3} label="Absents">
-                        <Row>
-                            <Col span={8}>
+                        <Descriptions title={currentStudent.name + ' :'} layout="vertical" bordered>
+                            <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
+                            <Descriptions.Item span={3} label="Absents">
+                                <Row>
+                                    <Col span={8}>
+                                        <Table
+                                            rowKey="id"
+                                            dataSource={currentStudent.student.absents ?? []}
+                                            columns={absentsColumns}
+                                            pagination={false}
+                                        />
+                                    </Col>
+                                    <Col offset={1} span={8} >
+                                        <Table
+                                            rowKey="id"
+                                            dataSource={currentStudent.student.absents_j ?? []}
+                                            columns={absentsColumnsJ}
+                                            pagination={false}
+                                        />
+                                    </Col>
+                                </Row>
+                            </Descriptions.Item>
+                            <Descriptions.Item span={3}>
+                                <Typography style={{ fontSize: '25px' }} >Bus Info : </Typography>
+                            </Descriptions.Item>
+                            {busInfo ?
+                                <Descriptions.Item span={3} label="Bus Supervisor Name">{busInfo.supervisor}</Descriptions.Item>
+                                : null
+                            }
+                            {busInfo ?
+                                <Descriptions.Item span={3} label="Bus Supervisor Phone Number">{busInfo.supervisor_num}</Descriptions.Item>
+                                : null
+                            }
+
+                            <Descriptions.Item span={3}>
+                                <Typography style={{ fontSize: '25px' }} >Teachers : </Typography>
+                            </Descriptions.Item>
+
+                            <Descriptions.Item span={3}>
                                 <Table
                                     rowKey="id"
-                                    dataSource={currentStudent.student.absents ?? []}
-                                    columns={absentsColumns}
+                                    columns={columns}
+                                    dataSource={classroom.teacher_subject ?? []}
+                                    // onRow={(record) => {
+                                    //     return {
+                                    //         onClick: event => console.log(record)
+                                    //     }
+                                    // }}
                                     pagination={false}
                                 />
-                            </Col>
-                            <Col offset={1} span={8} >
+                            </Descriptions.Item>
+
+                            <Descriptions.Item span={3}>
+                                <Typography style={{ fontSize: '25px' }} >Marks : </Typography>
+                            </Descriptions.Item>
+
+                            <Descriptions.Item span={3}>
                                 <Table
                                     rowKey="id"
-                                    dataSource={currentStudent.student.absents_j ?? []}
-                                    columns={absentsColumnsJ}
+                                    columns={marksColumns}
+                                    dataSource={props.marks ?? []}
+                                    // onRow={(record) => {
+                                    //     return {
+                                    //         onClick: event => console.log(record)
+                                    //     }
+                                    // }}
                                     pagination={false}
                                 />
-                            </Col>
-                        </Row>
-                    </Descriptions.Item>
-                    <Descriptions.Item span={3}>
-                        <Typography style={{ fontSize: '25px' }} >Bus Info : </Typography>
-                    </Descriptions.Item>
-                    {busInfo ?
-                        <Descriptions.Item span={3} label="Bus Supervisor Name">{busInfo.supervisor}</Descriptions.Item>
-                        : null
-                    }
-                    {busInfo ?
-                        <Descriptions.Item span={3} label="Bus Supervisor Phone Number">{busInfo.supervisor_num}</Descriptions.Item>
-                        : null
-                    }
+                            </Descriptions.Item>
+                        </Descriptions>
 
-                    <Descriptions.Item span={3}>
-                        <Typography style={{ fontSize: '25px' }} >Teachers : </Typography>
-                    </Descriptions.Item>
-
-                    <Descriptions.Item span={3}>
-                        <Table
-                            rowKey="id"
-                            columns={columns}
-                            dataSource={classroom.teacher_subject ?? []}
-                            // onRow={(record) => {
-                            //     return {
-                            //         onClick: event => console.log(record)
-                            //     }
-                            // }}
-                            pagination={false}
-                        />
-                    </Descriptions.Item>
-
-                    <Descriptions.Item span={3}>
-                        <Typography style={{ fontSize: '25px' }} >Marks : </Typography>
-                    </Descriptions.Item>
-
-                    <Descriptions.Item span={3}>
-                        <Table
-                            rowKey="id"
-                            columns={marksColumns}
-                            dataSource={props.marks ?? []}
-                            // onRow={(record) => {
-                            //     return {
-                            //         onClick: event => console.log(record)
-                            //     }
-                            // }}
-                            pagination={false}
-                        />
-                    </Descriptions.Item>
-                </Descriptions>
-
-                <div style={{ height: '50px' }}></div>
-                </Col>
+                        <div style={{ height: '50px' }}></div>
+                    </Col>
                 </Row>
             </div>
             : <Spinner />)
