@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Card, List, Row, Col, Typography } from 'antd';
+import { Card, List, Row, Col, Typography, Empty } from 'antd';
 import * as actions from '../../redux/assignments/actions';
 import { connect } from "react-redux";
 import Spinner from "../../Components/Spinner";
@@ -58,7 +58,13 @@ function StudentAssignments(props) {
                     </Col>
                 </Row>
             </div>
-            : <Spinner />)
+            : <Empty
+            image={Empty.PRESENTED_IMAGE_SIMPLE} 
+            imageStyle={{
+                height: 60,
+            }}
+            >
+            </Empty>)
     );
 }
 
