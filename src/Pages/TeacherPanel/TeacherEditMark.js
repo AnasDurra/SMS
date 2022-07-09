@@ -126,7 +126,7 @@ function TeacherEditMark(props) {
 
                             <Form.Item
                                 name="type_id"
-                                label="Types : "
+                                label="Type : "
                                 rules={[
                                     {
                                         required: true,
