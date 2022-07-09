@@ -1,12 +1,19 @@
 import { Row, Col, Form, Input, Button, Typography, Image, PageHeader } from 'antd';
-import React from "react";
+import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from 'react-router-dom';
 import * as userActions from '../../redux/user/actions';
+import * as archiveActions from '../../redux/archive/actions';
 
 function LogIn(props) {
     const [form] = Form.useForm();
     const navigate = useNavigate();
+
+    // useEffect(() => {
+    //     props.getYears();
+    //     props.getActiveYear();
+    //     props.check();
+    // }, []);
 
     const onFinish = (values) => {
         props.logIn(values);
@@ -14,7 +21,10 @@ function LogIn(props) {
             document.addEventListener('logged', function (event) {
                 const user = event.detail;
                 if (user.data.role === 0 || user.data.role === 1) {
-                    navigate('/students');
+                    setTimeout(() => {
+                        window.location.reload(true);
+                        navigate('/dashboard');
+                    }, 0.00000000000000000000000000000000000000001);
                 }
                 else if (user.data.role === 2) {
                     navigate('/teacher/home');
@@ -35,8 +45,7 @@ function LogIn(props) {
 
     return (
         <div>
-            <PageHeader onBack={() => navigate('/')} title="Home Page" />
-            <div style={{ height: '124px' }}></div>
+            <div style={{ height: '195px' }}></div>
             <Row justify="space-around" align="middle">
                 <Col offset={3} span={9}>
                     <Form
@@ -113,6 +122,21 @@ const mapDispatchToProps = dispatch => {
         logIn: (payload) => {
             dispatch(
                 userActions.logInUser(payload)
+            )
+        },
+        getYears: () => {
+            dispatch(
+                archiveActions.getYears()
+            )
+        },
+        getActiveYear: () => {
+            dispatch(
+                archiveActions.getActiveYear()
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         },
     }
