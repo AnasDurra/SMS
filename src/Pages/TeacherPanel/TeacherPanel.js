@@ -1,4 +1,4 @@
-import { Divider, Table, Row, Col, PageHeader } from 'antd';
+import { Divider, Table, Row, Col, PageHeader, Button, Space, Input } from 'antd';
 import PageLabel from "../../Components/PageLabel";
 import { React, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,7 @@ import * as teacherSubjectActions from '../../redux/teacherSubjects/actions';
 import * as teacherClassroomActions from '../../redux/teacherClassrooms/actions';
 import * as teacherActions from '../../redux/teachers/actions';
 import Spinner from '../../Components/Spinner';
+import { SearchOutlined } from "@ant-design/icons";
 
 function TeacherPanel(props) {
     const navigate = useNavigate();
@@ -34,7 +35,54 @@ function TeacherPanel(props) {
             title: 'Name',
             dataIndex: 'name',
             key: 'subjectName',
-        }];
+            sorter: (a, b) => a.name.length - b.name.length,
+            sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
+            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+            return (
+            <div style={{ padding: 8 }}>
+                <Input
+                style={{ marginBottom: 8, display: 'block' }}
+                placeholder="Search..."
+                value={selectedKeys[0]}
+                onChange={(e) => {
+                    setSelectedKeys(e.target.value ? [e.target.value] : []);
+                    confirm({ closed: false });
+                }}
+                onPressEnter={() => {
+                    confirm();
+                }}
+                onBlur={() => {
+                    confirm();
+                }}
+                />
+                <Space>
+                    <Button
+                        size="small"
+                        style={{ width: 90 }}
+                        type="primary"
+                        onClick={() => confirm()}
+                        icon={<SearchOutlined />}
+                    >
+                    Search
+                    </Button>
+                    <Button
+                        size="small"
+                        style={{ width: '90px' }}
+                        onClick={() => clearFilters({ confirm: true, closed: false })}
+                    >
+                        Reset
+                    </Button>
+                </Space>
+            </div>
+        )
+        },
+        filterIcon: () => {
+            return <SearchOutlined />
+        },
+        onFilter: (value, record) => {
+            return record.name.toLowerCase().includes(value.toLowerCase());
+        }
+    }];
 
     const teacherClassroomscolumns = [
         {
@@ -42,7 +90,52 @@ function TeacherPanel(props) {
             dataIndex: 'name',
             key: 'classroomName',
             sorter: (a, b) => a.name.length - b.name.length,
-            sortDirections: ['ascend', 'descend', 'ascend']
+            sortDirections: ['ascend', 'descend', 'ascend'],
+            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+                return (
+                <div style={{ padding: 8 }}>
+                    <Input
+                        style={{ marginBottom: 8, display: 'block' }}
+                        placeholder="Search..."
+                        value={selectedKeys[0]}
+                        onChange={(e) => {
+                        setSelectedKeys(e.target.value ? [e.target.value] : []);
+                        confirm({ closed: false });
+                        }}
+                        onPressEnter={() => {
+                        confirm();
+                        }}
+                        onBlur={() => {
+                        confirm();
+                        }}
+                    />
+                    <Space>
+                        <Button
+                        size="small"
+                        style={{ width: 90 }}
+                        type="primary"
+                        onClick={() => confirm()}
+                        icon={<SearchOutlined />}
+                        >
+                        Search
+                        </Button>
+                        <Button
+                        size="small"
+                        style={{ width: '90px' }}
+                        onClick={() => clearFilters({ confirm: true, closed: false })}
+                        >
+                        Reset
+                        </Button>
+                    </Space>
+                </div>
+            )
+            },
+            filterIcon: () => {
+                return <SearchOutlined />
+            },
+            onFilter: (value, record) => {
+                return record.name.toLowerCase().includes(value.toLowerCase());
+            }
         },
         {
             title: 'Capacity',

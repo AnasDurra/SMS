@@ -50,6 +50,8 @@ function TeacherEditMark(props) {
         }
         else {
             props.editMark(values);
+            console.log(values);
+            //values.student_id = student.id;
             navigate('/teacher/home');
         }
     }

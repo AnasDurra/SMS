@@ -279,6 +279,7 @@ function BasicLayout(props) {
             <Menu.Item key={"marksEdit"} onClick={() => navigate('/teacher/marks/edit')}>Edit Marks</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Assignments</Menu.Item>
             <Menu.Item key={"setAssignments"} onClick={() => navigate('/assignments/create')}>Set Assignments</Menu.Item>
+            <Menu.Item key={"objection"} onClick={() => navigate('/objection')}>Marks objection</Menu.Item>
           </Menu>
         </Header>
         <Content>
@@ -328,7 +329,9 @@ function BasicLayout(props) {
             <Menu.Item key={"home"} onClick={() => navigate('/student/home')}>Home</Menu.Item>
             <Menu.Item key={"schedule"} onClick={() => navigate('/student/schedule')}>Schedule</Menu.Item>
             <Menu.Item key={"marks"} onClick={() => navigate('/student/marks')}>Marks</Menu.Item>
+            <Menu.Item key={"objection"} onClick={() => navigate('/student/objection')}>Marks objection</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/student/assignments')}>Assignments</Menu.Item>
+            <Menu.Item key={"library"} onClick={() => navigate('/student/categories')}>Library</Menu.Item>
           </Menu>
         </Header>
         <Content>

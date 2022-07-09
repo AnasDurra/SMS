@@ -63,8 +63,8 @@ function Assignments(props) {
                     />
                 </Col>
             </Row>
-            {/* <Row>
-                <Col>
+            <Row>
+                {/* <Col>
                     <div style={{ height: '40px' }}></div>
                         <Button
                             type="primary"
@@ -75,8 +75,8 @@ function Assignments(props) {
                             onClick={() => navigate('/assignments/create')}
                         >Add Assignment</Button>
                     <div style={{ height: '200px' }}></div>
-                </Col>
-            </Row> */}
+                </Col> */}
+            </Row>
             <div style={{height: '400px'}}></div>
         </div>
         :<Empty
@@ -85,9 +85,9 @@ function Assignments(props) {
                 height: 60,
             }}
             >
-            {/* <Button type="primary"
+            <Button type="primary"
             onClick={() => navigate('/assignments/create')}
-        >Add Assignment</Button> */}
+        >Add Assignment</Button>
     </Empty>)
     );
 }

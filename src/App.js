@@ -61,6 +61,10 @@ import ComplainDetails from "./Pages/Complains/ComplainDetails";
 import Home from "./Pages/Home/Home";
 import Dashboard from "./Pages/Dashboard/Dashboard";
 import ImportStudents from "./Pages/ImportStudents/ImportStudents";
+import StudentOligation from "./Pages/StudentPanel/StudentObligation";
+import TeacherOligation from "./Pages/TeacherPanel/TeacherObligation";
+import StudentCategories from "./Pages/StudentPanel/StudentLibrary/StudentCategories";
+import StudentCategoriesDetalis from "./Pages/StudentPanel/StudentLibrary/StudentCategoriesDetalis";
 
 
 
@@ -146,6 +150,7 @@ function App(props) {
             <Route exact path="/teacher/marks/add" element={<TeacherAddMark />} />
             <Route exact path="/teacher/marks/edit" element={<TeacherEditMark />} />
             <Route exact path="/teacher/marks/view" element={<TeacherViewMarks />} />
+            <Route exact path="/objection" element={<TeacherOligation />} />
           </Route>
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3)} />} >
@@ -159,7 +164,10 @@ function App(props) {
             <Route exact path="/student/assignments" element={<StudentAssignments />} />
             <Route exact path="/student/marks" element={<StudentMarks />} />
             <Route exact path="/student/schedule" element={<StudentSchedule />} />
-          </Route>
+            <Route exact path="/student/objection" element={<StudentOligation />} />
+            <Route exact path="/student/categories" element={<StudentCategories />} />
+            <Route exact path="/student/categories/:id" element={<StudentCategoriesDetalis />} />
+          </Route>  
         </Routes>
       </Layout>
     </Router>
