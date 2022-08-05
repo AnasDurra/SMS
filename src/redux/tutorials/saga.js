@@ -1,0 +1,120 @@
+import { all, fork, takeEvery, call, put, takeLatest } from "redux-saga/effects";
+import * as actionTypes from './constants';
+import * as actions from './actions';
+import { handleError, handleResponse } from "../helpers";
+import AxiosInstance from "../axiosInstance";
+import authUtil from "../authUtil";
+
+const getTeacherTutorials = (payload) => {
+    return AxiosInstance().post('tutorials/teacher', payload);
+}
+
+const getSubjectTutorials = (payload) => {
+    return AxiosInstance().post('tutorials/class/subject', payload);
+}
+
+const viewTutorial = (payload) => {
+    return AxiosInstance().post('tutorials/view', payload);
+}
+
+const addTutorial = (payload) => {
+    // return AxiosInstance().post('tutorials/add', payload);
+    const token = authUtil();
+    return fetch('http://127.0.0.1:8000/api/tutorials/add', {
+        headers: {
+            // "Content-Type": "multipart/form-data",
+            'Authorization': token
+            // 'accept': '*/*'
+        },
+        method: 'POST',
+        body: payload
+    })
+}
+
+function* getTeacherTutorialsSaga({ payload }) {
+    try {
+        const response = yield call(getTeacherTutorials, payload);
+        yield put(actions.getTeacherTutorialsSuccess({
+            tutorials: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.getTeacherTutorialsFailed({
+            error: error
+        }));
+    }
+}
+
+function* getSubjectTutorialsSaga({ payload }) {
+    try {
+        const response = yield call(getSubjectTutorials, payload);
+        yield put(actions.getSubjectTutorialsSuccess({
+            tutorials: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.getSubjectTutorialsFailed({
+            error: error
+        }));
+    }
+}
+
+function* addTutorialSaga({ payload }) {
+    try {
+        const response = yield call(addTutorial, payload);
+        yield call(handleResponse, 'Added');
+        yield put(actions.addTutorialSuccess({
+            tutorial: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.addTutorialFailed({
+            error: error
+        }));
+    }
+}
+
+function* viewTutorialSaga({ payload }) {
+    try {
+        const response = yield call(viewTutorial, payload);
+        yield put(actions.viewTutorialSuccess({
+            tutorial: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.viewTutorialFailed({
+            error: error
+        }));
+    }
+}
+
+function* watchGetTeacherTutorials() {
+    yield takeEvery(actionTypes.GET_TEACHER_TUTORIALS, getTeacherTutorialsSaga);
+}
+
+function* watchGetSubjectTutorials() {
+    yield takeEvery(actionTypes.GET_SUBJECT_TUTORIALS, getSubjectTutorialsSaga);
+}
+
+function* watchAddTutorial() {
+    yield takeEvery(actionTypes.ADD_TUTORIAL, addTutorialSaga);
+}
+
+function* watchViewTutorial() {
+    yield takeEvery(actionTypes.VIEW_TUTORIAL, viewTutorialSaga);
+}
+
+function* TutorialssSaga() {
+    yield all([
+        fork(watchGetTeacherTutorials),
+        fork(watchGetSubjectTutorials),
+        fork(watchAddTutorial),
+        fork(watchViewTutorial),
+    ]);
+}
+
+export default TutorialssSaga;

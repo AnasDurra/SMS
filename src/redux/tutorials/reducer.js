@@ -1,0 +1,50 @@
+import * as actionTypes from './constants';
+
+const initialState = {
+    tutorials: [],
+    loading: false,
+    error: null
+}
+
+const tutorialsReducer = (state = initialState, action) => {
+    switch (action.type) {
+        case actionTypes.GET_TEACHER_TUTORIALS:
+            return { ...state, loading: true };
+        case actionTypes.GET_TEACHER_TUTORIALS_SUCCESS:
+            return { ...state, loading: false, tutorials: action.payload.tutorials };
+        case actionTypes.GET_TEACHER_TUTORIALS_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.DELETE_TUTORIAL:
+            return { ...state, loading: true };
+        case actionTypes.DELETE_TUTORIAL_SUCCESS:
+            const deleteTutorial = action.payload.tutorial;
+            return {
+                ...state,
+                loading: false,
+                tutorials: state.tutorials.filter(b => b.id !== deleteTutorial.id)
+            };
+        case actionTypes.DELETE_TUTORIAL_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.GET_SUBJECT_TUTORIALS:
+            return { ...state, loading: true };
+        case actionTypes.GET_SUBJECT_TUTORIALS_SUCCESS:
+            return { ...state, loading: false, tutorials: action.payload.tutorials };
+        case actionTypes.GET_SUBJECT_TUTORIALS_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.VIEW_TUTORIAL:
+            return { ...state, loading: true };
+        case actionTypes.VIEW_TUTORIAL_SUCCESS:
+            return { ...state, loading: false, tutorials: action.payload.tutorials };
+        case actionTypes.VIEW_TUTORIAL_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        default:
+            return state;
+
+    }
+}
+
+export default tutorialsReducer;
