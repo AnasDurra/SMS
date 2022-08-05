@@ -22,6 +22,7 @@ import ComplainSaga from './complains/saga';
 import ArchiveSaga from './archive/saga';
 import ImportSaga from './import/saga';
 import ObligationsSaga from './obligations/saga';
+import DashboardSaga from './dashboard/saga';
 
 export default function* rootSaga() {
 yield all([
@@ -48,5 +49,6 @@ yield all([
         ArchiveSaga(),
         ImportSaga(),
         ObligationsSaga(),
+        DashboardSaga(),
 ]);
 }

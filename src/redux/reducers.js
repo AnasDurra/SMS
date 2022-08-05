@@ -22,6 +22,7 @@ import complainsReducer from "./complains/reducer";
 import archiveReducer from "./archive/reducer";
 import importReducer from "./import/reducer";
 import obligationsReducer from "./obligations/reducer";
+import dashboardReducer from "./dashboard/reducer";
 
 export default combineReducers({
     subjectsReducer: subjectsReducer,
@@ -47,4 +48,5 @@ export default combineReducers({
     archiveReducer: archiveReducer,
     importReducer: importReducer,
     obligationsReducer: obligationsReducer,
+    dashboardReducer: dashboardReducer,
 });
