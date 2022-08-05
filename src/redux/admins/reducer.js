@@ -2,6 +2,7 @@ import * as actionTypes from './constants';
 
 const initialState = {
     admins: [],
+    tags: [],
     loading: false,
     error: null
 }
@@ -13,6 +14,13 @@ const adminsReducer = (state = initialState, action) => {
         case actionTypes.GET_ADMINS_SUCCESS:
             return { ...state, loading: false, admins: action.payload.admins };
         case actionTypes.GET_ADMINS_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.GET_TAGS:
+            return { ...state, loading: true };
+        case actionTypes.GET_TAGS_SUCCESS:
+            return { ...state, loading: false, tags: action.payload.tags };
+        case actionTypes.GET_TAGS_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
         case actionTypes.DELETE_ADMIN:

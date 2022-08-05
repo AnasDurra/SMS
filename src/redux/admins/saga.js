@@ -8,6 +8,10 @@ const getAdmins = () => {
     return AxiosInstance().get('admins/all');
 }
 
+const getTags = () => {
+    return AxiosInstance().get('admin/responsibilities/all');
+}
+
 const addAdmin = (payload) => {
     return AxiosInstance().post('admins/add', payload);
 }
@@ -29,6 +33,20 @@ function* getAdminsSaga() {
     }
     catch (error) {
         yield put(actions.getAdminsFailed({
+            error: error
+        }));
+    }
+}
+
+function* getTagsSaga() {
+    try {
+        const response = yield call(getTags);
+        yield put(actions.getTagsSuccess({
+            tags: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield put(actions.getTagsFailed({
             error: error
         }));
     }
@@ -86,6 +104,10 @@ function* watchGetAdmins() {
     yield takeEvery(actionTypes.GET_ADMINS, getAdminsSaga);
 }
 
+function* watchGetTags() {
+    yield takeEvery(actionTypes.GET_TAGS, getTagsSaga);
+}
+
 function* watchAddAdmin() {
     yield takeEvery(actionTypes.ADD_ADMIN, addAdminSaga);
 }
@@ -104,6 +126,7 @@ function* AdminsSaga() {
         fork(watchAddAdmin),
         fork(watchDeleteAdmin),
         fork(watchUpdateAdmin),
+        fork(watchGetTags),
     ]);
 }
 

@@ -1,5 +1,5 @@
-import { Button, Col, Form, Input, PageHeader, Row, Typography, Divider } from "antd";
-import React from "react";
+import { Button, Col, Form, Input, PageHeader, Row, Typography, Divider, Select } from "antd";
+import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import * as adminActions from '../../redux/admins/actions';
@@ -7,13 +7,21 @@ import * as adminActions from '../../redux/admins/actions';
 function AdminCreate(props) {
     const [form] = Form.useForm();
     const navigate = useNavigate();
+    const { Option } = Select;
+
+    useEffect(() => {
+        props.getTags();
+    }, []);
 
     const onCreate = (values) => {
         props.addAdmin(values);
         navigate('/admins');
-    }
+    };
+
+    const tags = props.tags;
 
     return (
+        (tags ?
         <div>
             <Row>
                 <PageHeader onBack={() => navigate('/admins')} title="Add Admin" />
@@ -78,6 +86,21 @@ function AdminCreate(props) {
                         >
                             <Input />
                         </Form.Item>
+                        <Form.Item
+                            name="responsibilities"
+                            label="Permissions : "
+                        >
+                            <Select
+                            mode="multiple"
+                                // placeholder="select permissions"
+                            >
+                                {tags.map(t => {
+                                    return (
+                                        <Option key={t.id} value={t.id}>{t.tag_name}</Option>
+                                    );
+                                })}
+                            </Select>
+                        </Form.Item>
                         <div style={{ height: '30px' }}></div>
                         <Button
                             type="primary"
@@ -104,13 +127,13 @@ function AdminCreate(props) {
                     </Form>
                 </Col>
             </Row>
-        </div>
+        </div> : null)
     );
 }
 
 const mapStateToProps = state => {
     return {
-
+        tags: state.adminsReducer.tags,
     }
 }
 
@@ -120,7 +143,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 adminActions.addAdmin(payload)
             )
-        }
+        },
+        getTags: () => {
+            dispatch(
+                adminActions.getTags()
+            )
+        },
     }
 }
 

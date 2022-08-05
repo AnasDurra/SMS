@@ -1,10 +1,12 @@
 import { DeleteOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
-import { Button, Input, PageHeader, Space, Table } from "antd";
+import { Button, Input, PageHeader, Space, Table, Tag } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import * as adminActions from '../../redux/admins/actions';
 import * as archiveActions from '../../redux/archive/actions';
+
+const colors = ['geekblue', 'green', 'red', 'cyan', 'orange'];
 
 function Admins(props) {
     const navigate = useNavigate();
@@ -12,9 +14,12 @@ function Admins(props) {
     useEffect(() => {
         props.getAdmins();
         props.check();
+        props.getTags();
     }, [])
 
     const admins = props.admins;
+
+    console.log(admins);
 
     const columns = [
         {
@@ -82,14 +87,26 @@ function Admins(props) {
             key: 'phoneNumber',
         },
         {
-            title: 'Username',
-            dataIndex: 'username',
-            key: 'userName',
-        },
-        {
-            title: 'Password',
-            dataIndex: 'password',
-            key: 'password',
+            title: 'Permissions',
+            key: 'permissions',
+            dataIndex: ['admin', 'responsibilities'],
+            width: '45%',
+            render: (responsibilities) => (
+                <>
+                    {responsibilities.map(c => {
+                        // let color = c.name.length > 5 ? 'geekblue' : 'green';
+                        let color = colors[Math.floor(Math.random() * colors.length)];
+                        if (c === 'loser') {
+                            color = 'volcano';
+                        }
+                        return (
+                            <Tag color={color} key={c.id}>
+                                {c.tag_name.toUpperCase()}
+                            </Tag>
+                        );
+                    })}
+                </>
+            ),
         },
         {
             title: 'Actions',
@@ -117,7 +134,6 @@ function Admins(props) {
     return (
         (admins && props.checkYear ?
             <div>
-                {/* <PageLabel name="All Admins" /> */}
                 <PageHeader title='Admins' />
                 <Table
                     rowKey="id"
@@ -144,6 +160,7 @@ const mapStateToProps = state => {
     return {
         admins: state.adminsReducer.admins,
         checkYear: state.archiveReducer.check,
+        tags: state.adminsReducer.tags,
     }
 }
 
@@ -152,6 +169,11 @@ const mapDispatchToProps = dispatch => {
         getAdmins: () => {
             dispatch(
                 adminActions.getAdmins()
+            )
+        },
+        getTags: () => {
+            dispatch(
+                adminActions.getTags()
             )
         },
         deleteAdmin: (payload) => {

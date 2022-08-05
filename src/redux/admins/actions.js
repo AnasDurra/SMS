@@ -58,3 +58,17 @@ export const updateAdminFailed = (payload) => ({
     type: actionTypes.UPDATE_ADMIN_FAILED,
     payload: payload
 });
+
+export const getTags = () => ({
+    type: actionTypes.GET_TAGS,
+});
+
+export const getTagsSuccess = (payload) => ({
+    type: actionTypes.GET_TAGS_SUCCESS,
+    payload: payload
+});
+
+export const getTagsFailed = (payload) => ({
+    type: actionTypes.GET_TAGS_FAILED,
+    payload: payload
+});

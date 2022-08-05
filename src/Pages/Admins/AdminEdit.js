@@ -1,5 +1,5 @@
-import { Button, Col, Form, Input, PageHeader, Row } from "antd";
-import React from "react";
+import { Button, Col, Form, Input, PageHeader, Row, Select } from "antd";
+import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import * as adminActions from '../../redux/admins/actions';
@@ -8,8 +8,19 @@ function AdminEdit(props) {
     const [form] = Form.useForm();
     const navigate = useNavigate();
     const location = useLocation();
+    const { Option } = Select;
 
     const currentAdmin = location.state;
+
+    const tags = props.tags;
+    let currentTags = []; 
+    currentAdmin.admin.responsibilities.map((t) => {
+        currentTags = currentTags.concat(t.id);
+    })
+
+    useEffect(() => {
+        props.getTags();
+    }, []);
 
     const onEdit = (values) => {
         values.id = currentAdmin.id;
@@ -82,6 +93,21 @@ function AdminEdit(props) {
                         >
                             <Input />
                         </Form.Item>
+                        <Form.Item
+                            initialValue={currentTags}
+                            name="responsibilities"
+                            label="Permissions : "
+                        >
+                            <Select
+                                mode="multiple"
+                            >
+                                {tags.map(t => {
+                                    return (
+                                        <Option key={t.id} value={t.id}>{t.tag_name}</Option>
+                                    );
+                                })}
+                            </Select>
+                        </Form.Item>
                         <div style={{ height: '40px' }}></div>
                         <Button
                             type="primary"
@@ -114,7 +140,7 @@ function AdminEdit(props) {
 
 const mapStateToProps = state => {
     return {
-
+        tags: state.adminsReducer.tags,
     }
 }
 
@@ -124,7 +150,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 adminActions.updateAdmin(payload)
             )
-        }
+        },
+        getTags: () => {
+            dispatch(
+                adminActions.getTags()
+            )
+        },
     }
 }
 

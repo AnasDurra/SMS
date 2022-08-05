@@ -8,6 +8,7 @@ import { connect } from "react-redux";
 import * as userActions from '../redux/user/actions';
 import * as complainsActions from '../redux/complains/actions';
 import * as archiveActions from '../redux/archive/actions';
+import * as adminActions from '../redux/admins/actions';
 
 
 function BasicLayout(props) {
@@ -22,6 +23,7 @@ function BasicLayout(props) {
       props.getYears();
       props.getActiveYear();
       props.check();
+      props.getTags();
     }
   }, []);
 
@@ -51,6 +53,13 @@ function BasicLayout(props) {
 
   const SubMenu = Menu.SubMenu;
   const { Option } = Select;
+
+  let tags = [];
+  if (user && (user.data.role === 0 || user.data.role === 1)) {
+    user.data.admin.responsibilities.map((t) => {
+      tags = tags.concat(t.id);
+    })
+  }
 
   const logOut = () => {
     props.userLogOut();
@@ -185,12 +194,14 @@ function BasicLayout(props) {
               : null : null}
           </SubMenu>
 
-          <Menu.Item key='15' onClick={() => navigate('/events')}>
-            <CalendarOutlined />
-            <span>Events</span>
-          </Menu.Item>
+          {tags.includes(1) ?
+            <Menu.Item key='15' onClick={() => navigate('/events')}>
+              <CalendarOutlined />
+              <span>Events</span>
+            </Menu.Item>
+            : null}
 
-          {props.checkYear ? props.checkYear.result == 1 ?
+          {tags.includes(4) ? props.checkYear ? props.checkYear.result == 1 ?
             <SubMenu
               key='sub7'
               title={
@@ -202,34 +213,38 @@ function BasicLayout(props) {
               <Menu.Item key='17' onClick={() => navigate('/categories')} >Categories</Menu.Item>
               <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
             </SubMenu>
-            : null : null}
+            : null : null : null}
 
-          <SubMenu
-            key='sub8'
-            title={
-              <span>
-                <CarOutlined />
-                <span>Transportation</span>
-              </span>
-            }>
-            <Menu.Item key='19' onClick={() => navigate('/buses')} >Buses</Menu.Item>
-            {props.checkYear ? props.checkYear.result == 1 ?
-              <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
-              : null : null}
-          </SubMenu>
+          {tags.includes(2) ?
+            <SubMenu
+              key='sub8'
+              title={
+                <span>
+                  <CarOutlined />
+                  <span>Transportation</span>
+                </span>
+              }>
+              <Menu.Item key='19' onClick={() => navigate('/buses')} >Buses</Menu.Item>
+              {props.checkYear ? props.checkYear.result == 1 ?
+                <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
+                : null : null}
+            </SubMenu>
+            : null}
 
-          <Menu.Item key='21' onClick={() => navigate('/complains')}>
-            <FileExclamationOutlined />
-            <span>Complains</span>
-            <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
-          </Menu.Item>
+          {tags.includes(3) ?
+            <Menu.Item key='21' onClick={() => navigate('/complains')}>
+              <FileExclamationOutlined />
+              <span>Complains</span>
+              <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
+            </Menu.Item>
+            : null}
 
           {props.checkYear ? props.checkYear.result == 1 && !!user && user.data.role === 0 ?
             <Menu.Item key='22' onClick={() => navigate('/import')}>
               <DownCircleOutlined />
               <span>Import</span>
             </Menu.Item>
-          : null : null}
+            : null : null}
 
 
         </Menu>
@@ -385,6 +400,7 @@ const mapStateToProps = state => {
     years: state.archiveReducer.years,
     activeYear: state.archiveReducer.activeYear,
     checkYear: state.archiveReducer.check,
+    tags: state.adminsReducer.tags,
   }
 }
 
@@ -408,6 +424,11 @@ const mapDispatchToProps = dispatch => {
     getActiveYear: () => {
       dispatch(
         archiveActions.getActiveYear()
+      )
+    },
+    getTags: () => {
+      dispatch(
+        adminActions.getTags()
       )
     },
     changeYearN: (payload) => {
