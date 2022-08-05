@@ -65,6 +65,16 @@ import StudentOligation from "./Pages/StudentPanel/StudentObligation";
 import TeacherOligation from "./Pages/TeacherPanel/TeacherObligation";
 import StudentCategories from "./Pages/StudentPanel/StudentLibrary/StudentCategories";
 import StudentCategoriesDetalis from "./Pages/StudentPanel/StudentLibrary/StudentCategoriesDetalis";
+import Tutorials from "./Pages/TeacherPanel/TeacherTutorials.js/Tutorials";
+import TutorialAdd from "./Pages/TeacherPanel/TeacherTutorials.js/TutorialAdd";
+import StudentSubjects from "./Pages/StudentPanel/StudentTutorials/StudentSubjects";
+import TutorialEdit from "./Pages/TeacherPanel/TeacherTutorials.js/TutorialEdit";
+import StudentClasses from "./Pages/StudentPanel/StudentTutorials/StudentClasses";
+import TeacherCategories from "./Pages/TeacherPanel/TeacherLibrary/TeacherCategories";
+import TeacherCategoriesDetalis from "./Pages/TeacherPanel/TeacherLibrary/TeacherCategoriesDetalis";
+import StudentTutorials from "./Pages/StudentPanel/StudentTutorials/StudentTutorials";
+import TutorialDetails from "./Pages/StudentPanel/StudentTutorials/TutorialDetalis";
+import TeacherProfile from "./Pages/TeacherPanel/TeacherProfile";
 
 
 
@@ -151,6 +161,12 @@ function App(props) {
             <Route exact path="/teacher/marks/edit" element={<TeacherEditMark />} />
             <Route exact path="/teacher/marks/view" element={<TeacherViewMarks />} />
             <Route exact path="/objection" element={<TeacherOligation />} />
+            <Route exact path="/tutorials" element={<Tutorials />} />
+            <Route exact path="/tutorial/add" element={<TutorialAdd />} />
+            <Route exact path="/tutorial/edit/:id" element={<TutorialEdit />} />
+            <Route exact path="/teacher/categories" element={<TeacherCategories />} />
+            <Route exact path="/teacher/categories/:id" element={<TeacherCategoriesDetalis />} />
+            <Route exact path="/teacher/profile" element={<TeacherProfile />} />
           </Route>
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3)} />} >
@@ -167,6 +183,10 @@ function App(props) {
             <Route exact path="/student/objection" element={<StudentOligation />} />
             <Route exact path="/student/categories" element={<StudentCategories />} />
             <Route exact path="/student/categories/:id" element={<StudentCategoriesDetalis />} />
+            <Route exact path="/student/classes/:id" element={<StudentSubjects />} />
+            <Route exact path="/student/classes" element={<StudentClasses />} />
+            <Route exact path="/student/toturials/:id" element={<StudentTutorials />} />
+            <Route exact path="/toturials/:id" element={<TutorialDetails />} />
           </Route>  
         </Routes>
       </Layout>

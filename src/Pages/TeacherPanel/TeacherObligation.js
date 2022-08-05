@@ -1,16 +1,18 @@
-import React, {useEffect} from "react";
-import { Button, Space, Card, List, Row, Col, Empty, Typography } from 'antd';
+import React, {useEffect , useState} from "react";
+import { Button, Space, Card, List, Row, Col, Empty, Typography, notification } from 'antd';
 import { useNavigate, useLocation } from "react-router-dom";
 import { connect } from "react-redux";
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import Spinner from "./../../Components/Spinner";
 import * as obligationActions from '../../redux/obligations/actions';
 import * as marksActions from '../../redux/teacherMarks/actions';
+import EditMarkModal from './EditMarkModal';
 
 function TeacherOligation(props) {
 
     const navigate = useNavigate();
     const location = useLocation();
+    const [isModalVisible, setIsModalVisible] = useState(false);
     
     const obligations = props.obligations;
     const types = props.types;
@@ -23,9 +25,22 @@ function TeacherOligation(props) {
         props.getTypes();
     }, []);
 
-    const toEdit = (record) => {
-        navigate('/teacher/marks/edit', { state: record });
-        console.log(record);
+    
+
+    const toEdit = (values) => {
+        if (values.value < 0 || values.value > 100) {
+            notification.error({
+                message: 'Invalid Input',
+                description: 'Please Check The Mark Value, It Must Be Between 0 and 100',
+                placement: "bottomRight"
+            })
+        }
+        else {
+            // values.mark_id = obligations.mark.id;
+            props.editMark(values);
+            // setIsModalVisible(false);
+            //console.log(values);
+        }
     }
 
     console.log(obligations);
@@ -46,7 +61,8 @@ function TeacherOligation(props) {
                                     <Card 
                                     style={{minWidth: 200}}
                                     actions={[
-                                        <EditOutlined key="edit" onClick={e => toEdit(item)}/>,
+                                        <EditOutlined key="edit" onClick={() => setIsModalVisible(true)}/>,
+                                        
                                         //<DeleteOutlined key="ellipsis" onClick={e => deleteAssignment(item.id)} />,
                                     ]}
                                     hoverable
@@ -64,6 +80,12 @@ function TeacherOligation(props) {
                                     </div>
                                 </List.Item>
                             )}
+                        />
+                        <EditMarkModal
+                            visible={isModalVisible}
+                            onEdit={toEdit}
+                            onCancel={() => setIsModalVisible(false)}
+                            //value={item.mark.id}
                         />
                     </Col>
                 </Row>
@@ -99,6 +121,11 @@ const mapDispatchToProps = dispatch => {
                 marksActions.getTypes()
             )
         },
+        editMark: (payload) => {
+            dispatch(
+                marksActions.editMarks(payload)
+            )
+        }
     }
 }
 

@@ -281,7 +281,9 @@ function BasicLayout(props) {
     <Layout>
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>
-          <Dropdown overlay={profile} placement="bottomRight" arrow>
+          <Dropdown overlay={profile} placement="bottomRight" arrow
+          onClick={() => navigate('/teacher/profile')}
+          >
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
           <Menu theme="dark"
@@ -290,11 +292,13 @@ function BasicLayout(props) {
             style={{ background: '#7595a8', padding: 0, margin: '0px 50px' }}>
             <Menu.Item key={"home"} onClick={() => navigate('/teacher/home')}>Home</Menu.Item>
             <Menu.Item key={"subjects_classrooms"} onClick={() => navigate('/teacher/area')}>My Area</Menu.Item>
+            <Menu.Item key={"library"} onClick={() => navigate('/teacher/categories')}>Library</Menu.Item>
             <Menu.Item key={"marks"} onClick={() => navigate('/teacher/marks/add')}>Set Marks</Menu.Item>
             <Menu.Item key={"marksEdit"} onClick={() => navigate('/teacher/marks/edit')}>Edit Marks</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/assignments')}>Assignments</Menu.Item>
             <Menu.Item key={"setAssignments"} onClick={() => navigate('/assignments/create')}>Set Assignments</Menu.Item>
             <Menu.Item key={"objection"} onClick={() => navigate('/objection')}>Marks objection</Menu.Item>
+            <Menu.Item key={"tutorials"} onClick={() => navigate('/tutorials')}>Tutorials</Menu.Item>
           </Menu>
         </Header>
         <Content>
@@ -347,6 +351,7 @@ function BasicLayout(props) {
             <Menu.Item key={"objection"} onClick={() => navigate('/student/objection')}>Marks objection</Menu.Item>
             <Menu.Item key={"assignments"} onClick={() => navigate('/student/assignments')}>Assignments</Menu.Item>
             <Menu.Item key={"library"} onClick={() => navigate('/student/categories')}>Library</Menu.Item>
+            <Menu.Item key={"classes"} onClick={() => navigate('/student/classes')}>Tutorials</Menu.Item>
           </Menu>
         </Header>
         <Content>
