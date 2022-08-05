@@ -128,7 +128,7 @@ function ClassroomCreate(props) {
                             name="addClassroom"
                             requiredMark={false}
                             wrapperCol={{
-                                span: 20
+                                span: 14
                             }}
                         >
                             <Typography style={{ fontSize: '25px' }}>ClassRoom Data</Typography>

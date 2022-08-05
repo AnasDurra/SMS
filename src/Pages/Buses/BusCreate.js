@@ -1,4 +1,4 @@
-import { Button, Col, Divider, Form, Input, InputNumber, notification, PageHeader, Row, Select } from "antd";
+import { Button, Col, Divider, Form, Input, InputNumber, notification, PageHeader, Row, Select, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -31,7 +31,7 @@ function BusCreate(props) {
         let ss = form.getFieldValue('students_id');
         let so = [];
         students.map(s => {
-            if(ss.includes(s.id)) {
+            if (ss.includes(s.id)) {
                 so = so.concat(s);
             }
         });
@@ -87,6 +87,8 @@ function BusCreate(props) {
                                 span: 14
                             }}
                         >
+                            <Typography style={{ fontSize: '25px' }}>Bus Data</Typography>
+                            <Divider />
                             <Form.Item
                                 name="name"
                                 label="Bus Name : "

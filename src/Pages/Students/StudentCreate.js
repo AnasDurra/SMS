@@ -49,7 +49,7 @@ function StudentCreate(props) {
                             name="addStudent"
                             requiredMark={false}
                             wrapperCol={{
-                                span: 20
+                                span: 14
                             }}
                         >
                             <Typography style={{ fontSize: '25px' }}>Student Data</Typography>

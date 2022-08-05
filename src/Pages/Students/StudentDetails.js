@@ -67,7 +67,7 @@ function StudentDetails(props) {
                         <DeleteOutlined
                             style={{ paddingLeft: '5px' }}
                             onClick={() => handleDeleteAbsent(record.id)} />
-                    : null : null}
+                        : null : null}
                     {props.checkYear ? props.checkYear.result == 1 ?
                         <Button
                             style={{ marginLeft: '8px' }}
@@ -76,7 +76,7 @@ function StudentDetails(props) {
                         >
                             Justify
                         </Button>
-                    : null : null}
+                        : null : null}
                 </div>
             )
         },
@@ -137,9 +137,6 @@ function StudentDetails(props) {
                             </Col>
                         </Row>
                     </Descriptions.Item>
-
-                    <Descriptions.Item span={3} label="Username">{currentStudent.username}</Descriptions.Item>
-                    <Descriptions.Item span={3} label="Password">{currentStudent.password}</Descriptions.Item>
 
                     <Descriptions.Item span={3} label={
                         <Row>

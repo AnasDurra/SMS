@@ -42,7 +42,7 @@ function TeacherCreate(props) {
                         name="addTeacher"
                         requiredMark={false}
                         wrapperCol={{
-                            span: 20
+                            span: 14
                         }}
                     >
                         <Typography style={{ fontSize: '25px' }}>Teacher Data</Typography>
