@@ -101,7 +101,7 @@ function Admins(props) {
                         }
                         return (
                             <Tag color={color} key={c.id}>
-                                {c.tag_name.toUpperCase()}
+                                {c.responsibility_name.toUpperCase()}
                             </Tag>
                         );
                     })}

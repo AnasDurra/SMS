@@ -125,7 +125,7 @@ function BusCreate(props) {
 
                             <Form.Item
                                 name="addresses"
-                                label="Adress : "
+                                label="Address : "
                                 rules={[
                                     {
                                         required: true,

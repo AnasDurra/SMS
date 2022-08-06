@@ -181,7 +181,7 @@ function BasicLayout(props) {
               : null : null}
           </SubMenu>
 
-          {props.checkYear ? props.checkYear.result == 1 ?
+          {tags.includes(5) ? props.checkYear ? props.checkYear.result == 1 ?
             <Menu.Item
               key='16'
               onClick={() => navigate('/absents')}
@@ -191,7 +191,7 @@ function BasicLayout(props) {
                 <span>Absents</span>
               </span>
             </Menu.Item>
-            : null : null}
+            : null : null : null}
 
           {tags.includes(1) ?
             <Menu.Item key='15' onClick={() => navigate('/events')}>
@@ -200,6 +200,14 @@ function BasicLayout(props) {
             </Menu.Item>
             : null}
 
+          {tags.includes(3) ?
+            <Menu.Item key='21' onClick={() => navigate('/complains')}>
+              <FileExclamationOutlined />
+              <span>Complains</span>
+              <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
+            </Menu.Item>
+            : null}
+            
           {tags.includes(4) ? props.checkYear ? props.checkYear.result == 1 ?
             <SubMenu
               key='sub7'
@@ -232,14 +240,6 @@ function BasicLayout(props) {
                 <Menu.Item key='20' onClick={() => navigate('/bus/create')} >Add Bus</Menu.Item>
                 : null : null}
             </SubMenu>
-            : null}
-
-          {tags.includes(3) ?
-            <Menu.Item key='21' onClick={() => navigate('/complains')}>
-              <FileExclamationOutlined />
-              <span>Complains</span>
-              <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
-            </Menu.Item>
             : null}
 
           {props.checkYear ? props.checkYear.result == 1 && !!user && user.data.role === 0 ?

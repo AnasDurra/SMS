@@ -96,7 +96,7 @@ function AdminCreate(props) {
                             >
                                 {tags.map(t => {
                                     return (
-                                        <Option key={t.id} value={t.id}>{t.tag_name}</Option>
+                                        <Option key={t.id} value={t.id}>{t.responsibility_name}</Option>
                                     );
                                 })}
                             </Select>

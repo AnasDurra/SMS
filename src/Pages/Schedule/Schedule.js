@@ -264,7 +264,7 @@ function Schedule(props) {
                 >
                     <Row>
                         <Col offset={4} span={4}  >
-                            <Typography>Wednesday:</Typography>
+                            <Typography>Thursday:</Typography>
                         </Col>
                         <Col offset={1} span={13} >
                             <Form.List name="thursday">
