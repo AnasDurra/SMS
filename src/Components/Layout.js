@@ -68,7 +68,9 @@ function BasicLayout(props) {
 
   const profile = (
     <Menu>
-      <Menu.Item key='profile1'>Profile</Menu.Item>
+      <Menu.Item key='profile1' onClick={() => navigate('/profile')}>
+          Profile
+      </Menu.Item>
       <Menu.Item key='profile2' onClick={logOut} >Log Out</Menu.Item>
     </Menu>
   );
@@ -284,9 +286,7 @@ function BasicLayout(props) {
     <Layout>
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>
-          <Dropdown overlay={profile} placement="bottomRight" arrow
-            onClick={() => navigate('/teacher/profile')}
-          >
+          <Dropdown overlay={profile} placement="bottomRight" arrow>
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
           <Menu theme="dark"

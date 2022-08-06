@@ -109,7 +109,7 @@ function App(props) {
             <Route exact path="/login" element={<LogIn />} />
           </Route>
 
-          <Route exact path="/profile3" element={<Profile />} />
+          <Route exact path="/profile" element={<Profile />} />
           
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/dashboard" element={<Dashboard />} />
