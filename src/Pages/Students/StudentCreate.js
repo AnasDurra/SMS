@@ -31,11 +31,10 @@ function StudentCreate(props) {
     }
 
     const onCreate = (values) => {
-        console.log(values);
-        // props.addStudent(values);
-        // document.addEventListener('valid', function () {
-        //     navigate('/students');
-        // })
+        props.addStudent(values);
+        document.addEventListener('valid', function () {
+            navigate('/students');
+        })
     }
     return (
         (classes.length !== 0 && addrs && addrs[0] ?
