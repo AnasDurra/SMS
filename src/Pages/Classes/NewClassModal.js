@@ -37,8 +37,8 @@ export default function NewClassModal({ visible, onCreate, onCancel }) {
                             message: 'Please input the class name',
                         },
                         {
-                            pattern: /^[a-zA-Z\s]+$/,
-                            message: 'Name can only include letters.',
+                            pattern: /^[a-zA-Z0-9\s]+$/,
+                            message: 'Name can only include letters and numbers.',
                         },
                     ]}
                 >

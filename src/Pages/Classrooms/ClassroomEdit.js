@@ -183,8 +183,8 @@ function ClassroomEdit(props) {
                                         message: 'ClassRoom Name is required',
                                     },
                                     {
-                                        pattern: /^[a-zA-Z\s]+$/,
-                                        message: 'ClassRoom Name can only include letters.',
+                                        pattern: /^[a-zA-Z0-9\s]+$/,
+                                        message: 'ClassRoom Name can only include letters and numbers.',
                                     },
                                 ]}
                             >

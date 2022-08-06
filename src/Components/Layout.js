@@ -119,28 +119,6 @@ function BasicLayout(props) {
               : null : null}
           </SubMenu>
 
-          {props.checkYear ? props.checkYear.result == 1 ?
-            <Menu.Item
-              key='16'
-              onClick={() => navigate('/absents')}
-            >
-              <span>
-                <FormOutlined />
-                <span>Absents</span>
-              </span>
-            </Menu.Item>
-            : null : null}
-
-          <Menu.Item
-            key='4'
-            onClick={() => navigate('/subjects')}
-          >
-            <span>
-              <BookOutlined />
-              <span>Subjects</span>
-            </span>
-          </Menu.Item>
-
           <SubMenu
             key='sub3'
             title={
@@ -155,10 +133,9 @@ function BasicLayout(props) {
               : null : null}
           </SubMenu>
 
-
-          <Menu.Item key='8' onClick={() => navigate('/classes')}>
-            <GroupOutlined />
-            <span>Classes</span>
+          <Menu.Item key='12' onClick={() => navigate('/parents')}>
+            <IdcardOutlined />
+            <span>Parents</span>
           </Menu.Item>
 
           <SubMenu
@@ -175,9 +152,19 @@ function BasicLayout(props) {
               : null : null}
           </SubMenu>
 
-          <Menu.Item key='12' onClick={() => navigate('/parents')}>
-            <IdcardOutlined />
-            <span>Parents</span>
+          <Menu.Item
+            key='4'
+            onClick={() => navigate('/subjects')}
+          >
+            <span>
+              <BookOutlined />
+              <span>Subjects</span>
+            </span>
+          </Menu.Item>
+
+          <Menu.Item key='8' onClick={() => navigate('/classes')}>
+            <GroupOutlined />
+            <span>Classes</span>
           </Menu.Item>
 
           <SubMenu
@@ -193,6 +180,18 @@ function BasicLayout(props) {
               <Menu.Item key='14' onClick={() => navigate('/classroom/create')}>Add Classroom</Menu.Item>
               : null : null}
           </SubMenu>
+
+          {props.checkYear ? props.checkYear.result == 1 ?
+            <Menu.Item
+              key='16'
+              onClick={() => navigate('/absents')}
+            >
+              <span>
+                <FormOutlined />
+                <span>Absents</span>
+              </span>
+            </Menu.Item>
+            : null : null}
 
           {tags.includes(1) ?
             <Menu.Item key='15' onClick={() => navigate('/events')}>
@@ -214,6 +213,10 @@ function BasicLayout(props) {
               <Menu.Item key='18' onClick={() => navigate('/books')} >Books</Menu.Item>
             </SubMenu>
             : null : null : null}
+
+
+
+
 
           {tags.includes(2) ?
             <SubMenu
@@ -255,7 +258,7 @@ function BasicLayout(props) {
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>
           <Select
-            style={{ position: 'absolute', right: '80px', top: '15px' }}
+            style={{ color: 'white', position: 'absolute', right: '80px', top: '15px' }}
             bordered={false}
             value={props.activeYear ?
               props.activeYear.year.toString() + '-' + (props.activeYear.year + 1).toString()
@@ -282,7 +285,7 @@ function BasicLayout(props) {
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>
           <Dropdown overlay={profile} placement="bottomRight" arrow
-          onClick={() => navigate('/teacher/profile')}
+            onClick={() => navigate('/teacher/profile')}
           >
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>

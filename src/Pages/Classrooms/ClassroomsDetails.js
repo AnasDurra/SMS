@@ -294,13 +294,14 @@ function ClassroomsDetails(props) {
                                 <Col offset={0}>
                                     <Typography>Schedule</Typography>
                                 </Col>
-                                {props.checkYear ? props.checkYear.result == 1 ?
-
+                                {schedule.length != 0 ? props.checkYear ? props.checkYear.result == 1 ?
                                     <Col offset={21}>
                                         <EditOutlined onClick={toEdit} />
-                                        <DeleteOutlined onClick={handleScheduleDelete} style={{ marginLeft: '16px' }} />
+                                        <DeleteConfirm confirm={handleScheduleDelete}>
+                                            <DeleteOutlined style={{ marginLeft: '16px' }} />
+                                        </DeleteConfirm>
                                     </Col>
-                                    : null : null}
+                                    : null : null : null}
                             </Row>
                         }>
                         {schedule.length !== 0 ?
