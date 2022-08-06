@@ -66,7 +66,7 @@ function StudentOligation(props) {
         (currentClass ?
         <div>
             <Row>
-                <PageHeader title="The obligation :" />
+                <PageHeader title="The objection :" />
                     <Col offset={2} span={20}>
                         <Form
                             form={form}
