@@ -17,6 +17,14 @@ const viewTutorial = (payload) => {
     return AxiosInstance().post('tutorials/view', payload);
 }
 
+const deleteTutorial = (payload) => {
+    return AxiosInstance().post('tutorials/delete', payload);
+}
+
+const editTutorial = (payload) => {
+    return AxiosInstance().post('tutorials/update', payload);
+}
+
 const addTutorial = (payload) => {
     // return AxiosInstance().post('tutorials/add', payload);
     const token = authUtil();
@@ -92,6 +100,37 @@ function* viewTutorialSaga({ payload }) {
     }
 }
 
+function* deleteTutorialSaga({ payload }) {
+    try {
+        const response = yield call(deleteTutorial, payload);
+        yield call(handleResponse, 'Deleted');
+        yield put(actions.deleteTutorialSuccess({
+            tutorials: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.deleteTutorialFailed({
+            error: error
+        }));
+    }
+}
+
+function* editTutorialSaga({ payload }) {
+    try {
+        const response = yield call(editTutorial, payload);
+        yield put(actions.editTutorialSuccess({
+            tutorials: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.editTutorialFailed({
+            error: error
+        }));
+    }
+}
+
 function* watchGetTeacherTutorials() {
     yield takeEvery(actionTypes.GET_TEACHER_TUTORIALS, getTeacherTutorialsSaga);
 }
@@ -108,12 +147,22 @@ function* watchViewTutorial() {
     yield takeEvery(actionTypes.VIEW_TUTORIAL, viewTutorialSaga);
 }
 
+function* watchDeleteTutorial() {
+    yield takeEvery(actionTypes.DELETE_TUTORIAL, deleteTutorialSaga);
+}
+
+function* watchEditTutorial() {
+    yield takeEvery(actionTypes.EDIT_TUTORIAL, editTutorialSaga);
+}
+
 function* TutorialssSaga() {
     yield all([
         fork(watchGetTeacherTutorials),
         fork(watchGetSubjectTutorials),
         fork(watchAddTutorial),
         fork(watchViewTutorial),
+        fork(watchDeleteTutorial),
+        fork(watchEditTutorial),
     ]);
 }
 

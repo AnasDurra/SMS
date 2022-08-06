@@ -74,7 +74,8 @@ import TeacherCategories from "./Pages/TeacherPanel/TeacherLibrary/TeacherCatego
 import TeacherCategoriesDetalis from "./Pages/TeacherPanel/TeacherLibrary/TeacherCategoriesDetalis";
 import StudentTutorials from "./Pages/StudentPanel/StudentTutorials/StudentTutorials";
 import TutorialDetails from "./Pages/StudentPanel/StudentTutorials/TutorialDetalis";
-import TeacherProfile from "./Pages/TeacherPanel/TeacherProfile";
+import Profile from "./Pages/Profile";
+import TeacherTutorialDetalis from "./Pages/TeacherPanel/TeacherTutorials.js/TeacherTutorialDetalis";
 
 
 
@@ -108,6 +109,8 @@ function App(props) {
             <Route exact path="/login" element={<LogIn />} />
           </Route>
 
+          <Route exact path="/profile3" element={<Profile />} />
+          
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/dashboard" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
@@ -164,9 +167,9 @@ function App(props) {
             <Route exact path="/tutorials" element={<Tutorials />} />
             <Route exact path="/tutorial/add" element={<TutorialAdd />} />
             <Route exact path="/tutorial/edit/:id" element={<TutorialEdit />} />
+            <Route exact path="/teacher/toturials/:id" element={<TeacherTutorialDetalis />} />
             <Route exact path="/teacher/categories" element={<TeacherCategories />} />
             <Route exact path="/teacher/categories/:id" element={<TeacherCategoriesDetalis />} />
-            <Route exact path="/teacher/profile" element={<TeacherProfile />} />
           </Route>
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 3)} />} >

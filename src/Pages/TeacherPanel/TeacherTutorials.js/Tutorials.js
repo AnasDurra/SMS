@@ -15,8 +15,6 @@ const Tutorials = (props) => {
     const classes = props.classes;
     const user = props.user;
 
-    console.log(tutorials);
-
     useEffect(() => {
         props.getClasses();
         props.getTeacherTutorials({
@@ -32,6 +30,10 @@ const Tutorials = (props) => {
         props.deleteTutorial({
             id: record.id
         })
+    }
+
+    const toDetails = (record) => {
+        navigate('/teacher/toturials/' + record.id, {state: record});
     }
 
     const columns = [
@@ -85,23 +87,23 @@ const Tutorials = (props) => {
                 return record.name.toLowerCase().includes(value.toLowerCase());
             }
         },
-        {
-            title: 'Actions',
-            key: 'downloadTutorial',
-            width: '15%',
-            render: (record) => (
-                <div>
-                    <EditOutlined
-                        style={{ paddingLeft: '10px' }}
-                        onClick={() => handleEdit(record)} 
-                    />
-                    <DeleteOutlined
-                        style={{ paddingLeft: '10px' }}
-                        //onClick={() => handleDelete(record)} 
-                    />
-                </div>
-            )
-        },
+        // {
+        //     title: 'Actions',
+        //     key: 'editTutorial',
+        //     width: '15%',
+        //     render: (record) => (
+        //         <div>
+        //             <EditOutlined
+        //                 style={{ paddingLeft: '10px' }}
+        //                 onClick={() => handleEdit(record)} 
+        //             />
+        //             <DeleteOutlined
+        //                 style={{ paddingLeft: '10px' }}
+        //                 onClick={() => handleDelete(record)} 
+        //             />
+        //         </div>
+        //     )
+        // },
     ];
     return ( 
         <div>
@@ -112,6 +114,11 @@ const Tutorials = (props) => {
                     columns={columns}
                     dataSource={tutorials ?? []}
                     rowKey="id"
+                    onRow={(record) => {
+                        return {
+                            onClick: event => toDetails(record)
+                        }
+                    }}
                     />
                     <div style={{ height: '100px' }}></div>
                     <Button

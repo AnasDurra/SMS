@@ -55,7 +55,7 @@ function TutorialAdd(props) {
             props.addTutorial(formData);
             setTimeout(() => {
                 navigate('/tutorials');
-                //window.location.reload(true);
+                window.location.reload(true);
             }, 100);
         }
     }
@@ -109,10 +109,6 @@ function TutorialAdd(props) {
                                     {
                                         required: true,
                                         message: 'The description is required',
-                                    },
-                                    {
-                                        pattern: /^[a-zA-Z0-9\s]+$/,
-                                        message: 'Description can only include letters and numbers.',
                                     },
                                 ]}
                             >

@@ -22,7 +22,7 @@ const tutorialsReducer = (state = initialState, action) => {
             return {
                 ...state,
                 loading: false,
-                tutorials: state.tutorials.filter(b => b.id !== deleteTutorial.id)
+                tutorials: state.tutorials.filter(t => t.id !== deleteTutorial.id)
             };
         case actionTypes.DELETE_TUTORIAL_FAILED:
             return { ...state, loading: false, error: action.payload.error };
@@ -39,6 +39,18 @@ const tutorialsReducer = (state = initialState, action) => {
         case actionTypes.VIEW_TUTORIAL_SUCCESS:
             return { ...state, loading: false, tutorials: action.payload.tutorials };
         case actionTypes.VIEW_TUTORIAL_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.EDIT_TUTORIAL:
+            return { ...state, loading: true };
+        case actionTypes.EDIT_TUTORIAL_SUCCESS:
+            const updatedTutorial = action.payload.tutorial;
+            return {
+                ...state,
+                loading: false,
+                tutorials: state.tutorials.map(t => t.id === updatedTutorial.id ? updatedTutorial : t)
+            };
+        case actionTypes.EDIT_TUTORIAL_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
         default:

@@ -74,3 +74,18 @@ export const viewTutorialFailed = (payload) => ({
     type: actionTypes.VIEW_TUTORIAL_FAILED,
     payload: payload
 })
+
+export const editTutorial = (payload) => ({
+    type: actionTypes.EDIT_TUTORIAL,
+    payload: payload
+})
+
+export const editTutorialSuccess = (payload) => ({
+    type: actionTypes.EDIT_TUTORIAL_SUCCESS,
+    payload: payload
+})
+
+export const editTutorialFailed = (payload) => ({
+    type: actionTypes.EDIT_TUTORIAL_FAILED,
+    payload: payload
+})
