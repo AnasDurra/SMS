@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Descriptions, Button, Table, Row, Col, Typography, Divider } from 'antd';
+import { Descriptions, Button, Table, Row, Col, Typography, Divider, PageHeader } from 'antd';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as studentActions from './../../redux/Students/actions';
@@ -29,6 +29,8 @@ function StudentDetails(props) {
 
     let currentStudent = null;
     currentStudent = allStudents.find(s => s.id === location.state.id);
+
+    console.log(currentStudent);
 
     const handleDelete = (id) => {
         props.deleteStudent({
@@ -110,11 +112,31 @@ function StudentDetails(props) {
     return (
         (currentStudent && studentParent ?
             <div>
-                <Descriptions title="Student Info : " layout="vertical" bordered>
+                <PageHeader onBack={() => navigate(-1)} title="Student Info :" />
+                <Descriptions layout="vertical" bordered>
                     <Descriptions.Item span={3} label="Student Name">{currentStudent.name}</Descriptions.Item>
-                    <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Address">{currentStudent.address}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Phone Number">{currentStudent.phone_num}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Class">{currentStudent.class.name}</Descriptions.Item>
+                    <Descriptions.Item span={3} label="Classroom">{currentStudent.classroom ? currentStudent.classroom.name : 'Not set yet.'}</Descriptions.Item>
+                    <Descriptions.Item span={3} label={
+                        <Row>
+                            <Typography>
+                                Classroom
+                            </Typography>
+                            <Button
+                                style={{ marginLeft: '15px' }}
+                                size="small"
+                                onClick={() => navigate('/classrooms/' + currentStudent.classroom.id, { state: currentStudent.classroom  })}
+                            >
+                                Show Classroom
+                            </Button>
+                        </Row>
+                    }>
+                        <Typography>
+                            {currentStudent.classroom ? currentStudent.classroom.name : 'Not set yet.'}
+                        </Typography>
+                    </Descriptions.Item>
                     <Descriptions.Item span={3} label="Absents">
                         <Row>
                             <Col span={8}>

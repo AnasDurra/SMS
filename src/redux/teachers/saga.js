@@ -33,6 +33,7 @@ const updateTeacher = (payload) => {
 function* getTeachersSaga() {
     try {
         const response = yield call(getTeachers);
+        console.log(response);
         yield put(actions.getTeachersSuccess({
             teachers: response.data,
         }));

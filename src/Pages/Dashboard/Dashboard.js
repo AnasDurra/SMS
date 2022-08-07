@@ -22,12 +22,6 @@ function Dashboard(props) {
         })
     }
 
-    console.log(yearsData);
-
-    console.log(yearsData);
-    console.log(studentsData);
-
-
     return (
         (props.statistics && yearsData.length != 0 ?
             <div>

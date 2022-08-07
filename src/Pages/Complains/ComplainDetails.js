@@ -21,8 +21,6 @@ function ComplainDetails(props) {
 
     const complain = location.state;
 
-    console.log(complain);
-
     useEffect(() => {
         props.getStudents();
         if (location.state.seen == 0) {

@@ -19,8 +19,6 @@ function Admins(props) {
 
     const admins = props.admins;
 
-    console.log(admins);
-
     const columns = [
         {
             title: 'Name',

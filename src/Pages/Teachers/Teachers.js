@@ -76,6 +76,7 @@ function Teachers(props) {
     }, []);
 
     let teachers = props.teachers;
+    console.log(teachers);
 
     const toDetails = (record) => {
         navigate('/teachers/' + record.id, { state: record });
