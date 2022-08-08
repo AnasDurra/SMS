@@ -13,7 +13,7 @@ function AdminEdit(props) {
     const currentAdmin = location.state;
 
     const tags = props.tags;
-    let currentTags = []; 
+    let currentTags = [];
     currentAdmin.admin.responsibilities.map((t) => {
         currentTags = currentTags.concat(t.id);
     })
@@ -93,21 +93,23 @@ function AdminEdit(props) {
                         >
                             <Input />
                         </Form.Item>
-                        <Form.Item
-                            initialValue={currentTags}
-                            name="responsibilities"
-                            label="Permissions : "
-                        >
-                            <Select
-                                mode="multiple"
+                        {currentAdmin.role != 0 ?
+                            <Form.Item
+                                initialValue={currentTags}
+                                name="responsibilities"
+                                label="Permissions : "
                             >
-                                {tags.map(t => {
-                                    return (
-                                        <Option key={t.id} value={t.id}>{t.responsibility_name}</Option>
-                                    );
-                                })}
-                            </Select>
-                        </Form.Item>
+                                <Select
+                                    mode="multiple"
+                                >
+                                    {tags.map(t => {
+                                        return (
+                                            <Option key={t.id} value={t.id}>{t.responsibility_name}</Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                            : null}
                         <div style={{ height: '40px' }}></div>
                         <Button
                             type="primary"

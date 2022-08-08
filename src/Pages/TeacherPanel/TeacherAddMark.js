@@ -40,7 +40,7 @@ function TeacherAddMark(props) {
             props.addMark({
                 info: toBeSent
             })
-            navigate('/teacher/home/id');
+            navigate('/teacher/home');
         }
     }
 

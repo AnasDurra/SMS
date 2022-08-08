@@ -62,7 +62,7 @@ function Dashboard(props) {
                     <Col span={12}>
                         <Card>
                             <Statistic
-                                title="Occupied Students"
+                                title="Classrooms Capacity"
                                 prefix={<TeamOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.full_to_empty.occupied_seats}
                                 suffix={'/ ' + props.statistics.full_to_empty.full_capacity}

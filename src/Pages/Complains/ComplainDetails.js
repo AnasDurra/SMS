@@ -1,5 +1,5 @@
-import { Descriptions, PageHeader, Table } from "antd";
-import React, { useEffect } from "react";
+import { Button, Descriptions, PageHeader, Table } from "antd";
+import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import * as complainsActions from '../../redux/complains/actions';
@@ -18,16 +18,12 @@ const columns = [
 function ComplainDetails(props) {
     const location = useLocation();
     const navigate = useNavigate();
+    const [seen, setSeen] = useState(location.state.seen);
 
     const complain = location.state;
 
     useEffect(() => {
         props.getStudents();
-        if (location.state.seen == 0) {
-            props.complainSeen({
-                id: complain.id
-            });
-        }
     }, []);
 
     let childs = [];
@@ -65,6 +61,24 @@ function ComplainDetails(props) {
                     />
                 </Descriptions.Item>
             </Descriptions>
+            <div style={{ height: '40px' }}></div>
+            {seen == 0 ?
+                <Button
+                    style={{ position: 'absolute', right: '150px' }}
+                    type="primary"
+                    onClick={() => {
+                        if (location.state.seen == 0) {
+                            props.complainSeen({
+                                id: complain.id
+                            });
+                            setSeen(1);
+                        }
+                    }}
+                >
+                    Handled
+                </Button>
+                : null}
+            <div style={{ height: '50px' }}></div>
         </div>
     );
 }
