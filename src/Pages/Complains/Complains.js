@@ -20,8 +20,6 @@ function Complains(props) {
     const parents = props.parents;
     const admins = props.admins;
 
-    console.log(complains);
-
     let columns = [];
     if (parents) {
         columns = [
