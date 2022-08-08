@@ -1,9 +1,10 @@
-import { Button, PageHeader, Table, Input, Space } from "antd";
+import { Button, PageHeader, Table, Input, Space, Row, Col } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import * as subjectActions from '../../redux/subjects/actions';
 import NewSubjectModal from "./NewSubjectModal";
-import { DeleteOutlined, SearchOutlined } from "@ant-design/icons";
+import UpdateSubjectModal from "./UpdateSubjectModal";
+import { DeleteOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
 import Spinner from "../../Components/Spinner";
 import * as archiveActions from '../../redux/archive/actions';
 
@@ -16,11 +17,12 @@ function Subjects(props) {
   let subjects = props.subjects;
 
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isUpdateModalVisible, setIsUpdateModalVisible] = useState(false);
+  const [recordToUpdate, setRecordToUpdate] = useState(null);
 
   const onCreate = (values) => {
     props.addSubject({
       name: values.name,
-      subfields_name: []
     });
     setIsModalVisible(false);
   }
@@ -29,6 +31,16 @@ function Subjects(props) {
     props.deleteSubject({
       id: record.id
     });
+  }
+
+  const onUpdate = (values) => {
+    console.log(values);
+    console.log(recordToUpdate);
+    props.updateSubject({
+      id: recordToUpdate.id,
+      name: values.name
+    });
+    setIsUpdateModalVisible(false);
   }
 
   const columns = [
@@ -85,17 +97,31 @@ function Subjects(props) {
       }
     },
     {
-      title: 'Delete',
-      key: 'subjectDelete',
+      title: 'Actions',
+      key: 'subjectActions',
       width: '40px',
       render: (record) => (
-        <div>
-          {props.checkYear ? props.checkYear.result == 1 ?
-            <DeleteOutlined
-              style={{ paddingLeft: '10px' }}
-              onClick={() => deleteSubject(record)} />
-            : null : null}
-        </div>
+        <Row>
+          <Col span={12}>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <DeleteOutlined
+                style={{ paddingLeft: '10px' }}
+                onClick={() => deleteSubject(record)} />
+              : null : null}
+          </Col>
+          <Col span={12}>
+            {props.checkYear ? props.checkYear.result == 1 ?
+              <EditOutlined
+                style={{ paddingLeft: '15px' }}
+                onClick={() => {
+                  setRecordToUpdate(record);
+                  setIsUpdateModalVisible(true);
+                }}
+              />
+              : null : null}
+          </Col>
+
+        </Row>
 
       )
     }
@@ -104,7 +130,6 @@ function Subjects(props) {
   return (
     (subjects ?
       <div>
-        {/* <PageLabel name='All Subjects' /> */}
         <PageHeader title='Subjects' />
         <Table
           rowKey='id'
@@ -128,6 +153,16 @@ function Subjects(props) {
           visible={isModalVisible}
           onCreate={onCreate}
           onCancel={() => setIsModalVisible(false)}
+        />
+
+        <UpdateSubjectModal
+          visible={isUpdateModalVisible}
+          onUpdate={onUpdate}
+          onCancel={() => {
+            setRecordToUpdate(null);
+            setIsUpdateModalVisible(false);
+          }}
+          record={recordToUpdate}
         />
       </div>
       : <Spinner />)
@@ -156,6 +191,11 @@ const mapDispatchToProps = dispatch => {
     deleteSubject: (payload) => {
       dispatch(
         subjectActions.deleteSubject(payload)
+      )
+    },
+    updateSubject: (payload) => {
+      dispatch(
+        subjectActions.updateSubject(payload)
       )
     },
     check: () => {

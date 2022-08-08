@@ -1,5 +1,5 @@
-import { Button, Col, Form, Input, message, notification, PageHeader, Row, Select, Upload } from "antd";
-import React, { useEffect , useState} from "react";
+import { Button, Col, Form, Input, notification, PageHeader, Row, Select, Upload } from "antd";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as teacherSubjectActions from '../../../redux/teacherSubjects/actions';
@@ -47,16 +47,17 @@ function TutorialAdd(props) {
         if (!filee) {
             notification.error({
                 message: 'Unable To Add a Tutorial',
-                description: 'you need to select a tutorial to upload' ,
+                description: 'you need to select a tutorial to upload',
                 placement: 'bottomRight'
             })
         }
         else {
+            console.log(formData);
             props.addTutorial(formData);
-            setTimeout(() => {
-                navigate('/tutorials');
-                window.location.reload(true);
-            }, 100);
+            // setTimeout(() => {
+            navigate('/tutorials');
+            // window.location.reload(true);
+            // }, 200);
         }
     }
 
@@ -112,7 +113,7 @@ function TutorialAdd(props) {
                                     },
                                 ]}
                             >
-                                <TextArea row={4}/>
+                                <TextArea row={4} />
                             </Form.Item>
 
                             <Form.Item
@@ -121,7 +122,7 @@ function TutorialAdd(props) {
                                 rules={[
                                     {
                                         required: true,
-                                        message: 'The clss is required',
+                                        message: 'The class is required',
                                     },
                                 ]}
                             >

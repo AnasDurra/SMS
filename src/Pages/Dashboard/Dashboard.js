@@ -4,6 +4,7 @@ import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie } from 'recharts';
 import * as dashboardActions from '../../redux/dashboard/actions';
+import Spinner from '../../Components/Spinner';
 
 function Dashboard(props) {
 
@@ -114,7 +115,7 @@ function Dashboard(props) {
 
                 </Row>
             </div>
-            : null)
+            : <Spinner />)
     );
 }
 

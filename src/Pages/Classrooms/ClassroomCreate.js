@@ -117,7 +117,7 @@ function ClassroomCreate(props) {
     }
 
     return (
-        (classes.includes !== 0 && students.length !== 0 && teachers.length !== 0 ?
+        (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?
             <div>
                 <PageHeader onBack={() => navigate('/classrooms')} title="Add Classroom" />
                 <Row>

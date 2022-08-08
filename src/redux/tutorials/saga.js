@@ -70,19 +70,21 @@ function* getSubjectTutorialsSaga({ payload }) {
 }
 
 function* addTutorialSaga({ payload }) {
-    try {
+    // try {
         const response = yield call(addTutorial, payload);
+        console.log(response.body);
         yield call(handleResponse, 'Added');
-        yield put(actions.addTutorialSuccess({
-            tutorial: response.data.data,
-        }));
-    }
-    catch (error) {
-        yield call(handleError, error);
-        yield put(actions.addTutorialFailed({
-            error: error
-        }));
-    }
+        window.location.reload(true);
+        // yield put(actions.addTutorialSuccess({
+        //     // tutorial: response.data.data,
+        // }));
+    // }
+    // catch (error) {
+    //     yield call(handleError, error);
+    //     yield put(actions.addTutorialFailed({
+    //         error: error
+    //     }));
+    // }
 }
 
 function* viewTutorialSaga({ payload }) {

@@ -34,11 +34,11 @@ export default function NewSubjectModal({ visible, onCreate, onCancel }) {
                     rules={[
                         {
                             required: true,
-                            message: 'Please input the title of collection!',
+                            message: 'Please input the subject name.',
                         },
                         {
                             pattern: /^[a-zA-Z0-9\s]+$/,
-                            message: 'Name can only include letters.',
+                            message: 'Name can only include letters and numbers.',
                         },
                     ]}
                 >

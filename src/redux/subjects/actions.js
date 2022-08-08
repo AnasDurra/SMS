@@ -43,3 +43,18 @@ export const deleteSubjectFailed = (payload) => ({
     type: actionTypes.DELETE_SUBJECT_FAILED,
     payload: payload
 });
+
+export const updateSubject = (payload) => ({
+    type: actionTypes.UPDATE_SUBJECT,
+    payload: payload
+});
+
+export const updateSubjectSuccess = (payload) => ({
+    type: actionTypes.UPDATE_SUBJECT_SUCCESS,
+    payload: payload
+});
+
+export const updateSubjectFailed = (payload) => ({
+    type: actionTypes.UPDATE_SUBJECT_FAILED,
+    payload: payload
+});
