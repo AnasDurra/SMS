@@ -16,6 +16,10 @@ const deleteSubject = (payload) => {
     return AxiosInstance().post('subjects/delete', payload);
 }
 
+const updateSubject = (payload) => {
+    return AxiosInstance().post('subjects/update', payload);
+}
+
 function* getSubjectsSaga() {
     try {
         const response = yield call(getSubjects);
@@ -59,6 +63,23 @@ function* deleteSubjectSaga({payload}) {
     }
 }
 
+function* updateSubjectSaga({payload}) {
+    try {
+        const response = yield call(updateSubject, payload);
+        console.log(response);
+        yield call(handleResponse, 'Updated');
+        yield put(actions.updateSubjectSuccess({
+            subject: response.data.data
+        }))
+    }
+    catch(error) {
+        yield call(handleError, error);
+        yield put(actions.updateSubjectFailed({
+            error: error
+        }))
+    }
+}
+
 function* watchGetSubjects() {
     yield takeEvery(actionTypes.GET_SUBJECTS, getSubjectsSaga);
 }
@@ -71,11 +92,16 @@ function* watchDeleteSubject() {
     yield takeEvery(actionTypes.DELETE_SUBJECT, deleteSubjectSaga);
 }
 
+function* watchUpdateSubject() {
+    yield takeEvery(actionTypes.UPDATE_SUBJECT, updateSubjectSaga);
+}
+
 function* SubjectsSaga() {
     yield all([
         fork(watchGetSubjects),
         fork(watchAddSubject),
         fork(watchDeleteSubject),
+        fork(watchUpdateSubject),
     ]);
 }
 

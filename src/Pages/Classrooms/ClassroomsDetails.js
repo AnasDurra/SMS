@@ -36,6 +36,7 @@ function ClassroomsDetails(props) {
     let currentClassroom = null;
     if (classRooms) {
         currentClassroom = classRooms.find(c => c.id === location.state.id);
+        console.log(currentClassroom);
     }
     let roomClass = null; //the actual class
     if (classes && currentClassroom) {
@@ -273,7 +274,7 @@ function ClassroomsDetails(props) {
                     </Descriptions.Item>
                     <Descriptions.Item span={3} label="Students">
                         <Table
-                            rowKey="user_id"
+                            rowKey="id"
                             columns={studentsColumn}
                             dataSource={currentClassroom.students ?? []}
                             onRow={(record) => {

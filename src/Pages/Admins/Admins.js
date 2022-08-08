@@ -19,8 +19,6 @@ function Admins(props) {
 
     const admins = props.admins;
 
-    console.log(admins);
-
     const columns = [
         {
             title: 'Name',
@@ -112,19 +110,24 @@ function Admins(props) {
             title: 'Actions',
             key: 'actions',
             render: (record) => {
+                console.log(record);
                 return (
                     <div>
-                        <DeleteOutlined
-                            style={{ marginRight: '17px' }}
-                            onClick={() => {
-                                props.deleteAdmin({
-                                    id: record.id
-                                })
-                            }}
-                        />
-                        <EditOutlined
-                            onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
-                        />
+                        {record.role != 0 ?
+                            <DeleteOutlined
+                                style={{ marginRight: '17px' }}
+                                onClick={() => {
+                                    props.deleteAdmin({
+                                        id: record.id
+                                    })
+                                }}
+                            />
+                            : null}
+                        {record.role != 0 ?
+                            <EditOutlined
+                                onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
+                            />
+                            : null}
                     </div>
                 )
             }

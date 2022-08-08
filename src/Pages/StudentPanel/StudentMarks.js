@@ -100,7 +100,7 @@ function StudentMarks(props) {
                         <PageHeader title="My Marks : "/>
                         <Divider />
                         <Table
-                            rowKey="id"
+                            rowKey="subject_name"
                             style={{ width: '800px' }}
                             columns={marksColumns}
                             dataSource={props.marks ?? []}

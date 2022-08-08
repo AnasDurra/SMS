@@ -4,6 +4,7 @@ import { React, useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie } from 'recharts';
 import * as dashboardActions from '../../redux/dashboard/actions';
+import Spinner from '../../Components/Spinner';
 
 function Dashboard(props) {
 
@@ -21,12 +22,6 @@ function Dashboard(props) {
             yearsData = yearsData.concat({year: (s.year) + '-' + (s.year+1), count: s.count});
         })
     }
-
-    console.log(yearsData);
-
-    console.log(yearsData);
-    console.log(studentsData);
-
 
     return (
         (props.statistics && yearsData.length != 0 ?
@@ -67,7 +62,7 @@ function Dashboard(props) {
                     <Col span={12}>
                         <Card>
                             <Statistic
-                                title="Occupied Students"
+                                title="Classrooms Capacity"
                                 prefix={<TeamOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.full_to_empty.occupied_seats}
                                 suffix={'/ ' + props.statistics.full_to_empty.full_capacity}
@@ -120,7 +115,7 @@ function Dashboard(props) {
 
                 </Row>
             </div>
-            : null)
+            : <Spinner />)
     );
 }
 
