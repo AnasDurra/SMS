@@ -32,7 +32,7 @@ function* getClassesSaga () {
     try {
         const response = yield call(getClasses);
         yield put(actions.getClassesSuccess({
-            classes: response.data
+            classes: response.data.data
         }));
     }
     catch(error) {

@@ -5,6 +5,7 @@ import { Table, Button, PageHeader, Input, Space } from "antd";
 import { useNavigate } from "react-router-dom";
 import NewClassModal from "./NewClassModal";
 import { SearchOutlined } from "@ant-design/icons";
+import Spinner from "../../Components/Spinner";
 import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
@@ -81,37 +82,39 @@ function Classes(props) {
 
   const classes = props.classes
   return (
-    <div>
-      <PageHeader title='Classes' />
-      <Table
-        rowKey='id'
-        dataSource={classes ?? []}
-        columns={columns}
-        pagination={{
-          defaultPageSize: 4,
-        }}
-        onRow={(record, rowIndex) => {
-          return {
-            onClick: event => toDetails(record)
-          };
-        }}
-      />
-      <div style={{ height: '60px' }}></div>
-      {props.checkYear ? props.checkYear.result == 1 ?
-        <Button
-          style={{ position: 'absolute', right: '60px' }}
-          type="primary"
-          onClick={() => setIsModalVisible(true)}
-        >Add Class</Button>
-        : null : null}
-      <div style={{ height: '200px' }}></div>
+    (classes.length !== 0 ?
+      <div>
+        <PageHeader title='Classes' />
+        <Table
+          rowKey='id'
+          dataSource={classes ?? []}
+          columns={columns}
+          pagination={{
+            defaultPageSize: 4,
+          }}
+          onRow={(record, rowIndex) => {
+            return {
+              onClick: event => toDetails(record)
+            };
+          }}
+        />
+        <div style={{ height: '60px' }}></div>
+        {props.checkYear ? props.checkYear.result == 1 ?
+          <Button
+            style={{ position: 'absolute', right: '60px' }}
+            type="primary"
+            onClick={() => setIsModalVisible(true)}
+          >Add Class</Button>
+          : null : null}
+        <div style={{ height: '200px' }}></div>
 
-      <NewClassModal
-        visible={isModalVisible}
-        onCreate={onCreate}
-        onCancel={() => setIsModalVisible(false)}
-      />
-    </div>
+        <NewClassModal
+          visible={isModalVisible}
+          onCreate={onCreate}
+          onCancel={() => setIsModalVisible(false)}
+        />
+      </div>
+      : <Spinner />)
   );
 }
 

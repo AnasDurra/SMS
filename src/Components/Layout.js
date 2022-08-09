@@ -1,5 +1,5 @@
 import { React, useEffect, useState } from 'react';
-import { Badge, Button, Dropdown, Layout, Menu, Select } from 'antd';
+import { Badge, Image, Dropdown, Layout, Menu, Select, Typography } from 'antd';
 import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
@@ -69,7 +69,7 @@ function BasicLayout(props) {
   const profile = (
     <Menu>
       <Menu.Item key='profile1' onClick={() => navigate('/profile')}>
-          Profile
+        Profile
       </Menu.Item>
       <Menu.Item key='profile2' onClick={logOut} >Log Out</Menu.Item>
     </Menu>
@@ -97,8 +97,17 @@ function BasicLayout(props) {
         width={256}
         style={{ position: 'fixed', overflow: 'auto', height: '93.3vh' }}
         onCollapse={() => setCollapse(!collapse)}>
-        <div style={{ height: '64px', textAlign: 'center' }}>
-          <h2 style={{ padding: '20px' }}>SMS</h2>
+        <div style={{ height: '90px', textAlign: 'center' }}>
+          {/* <h2 style={{ padding: '20px' }}>SMS</h2> */}
+          {!collapse ?
+            <Image
+              style={{ marginLeft: '0px', position: 'relative', bottom: '38px' }}
+              preview={false}
+              width={175}
+              height={160}
+              src="/brighttt.png"
+            />
+            : null}
         </div>
         <Menu theme='ligt' mode='inline' defaultSelectedKeys={['1']} >
 
@@ -209,7 +218,7 @@ function BasicLayout(props) {
               <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
             </Menu.Item>
             : null}
-            
+
           {tags.includes(4) ? props.checkYear ? props.checkYear.result == 1 ?
             <SubMenu
               key='sub7'
@@ -337,10 +346,15 @@ function BasicLayout(props) {
     </Layout>
   );
 
+  console.log(user);
+
   const studentLayout = (
     <Layout>
       <Layout>
         <Header style={{ background: '#7595a8', padding: 0 }}>
+          <Typography style={{ position: 'absolute', right: '120px', top: '0px' }}>
+            {user ? user.data.name : null}
+          </Typography>
           <Dropdown overlay={profile} placement="bottomRight" arrow>
             <Avatar style={{ position: 'absolute', right: '25px', top: '15px' }} size={32} icon={<UserOutlined />} />
           </Dropdown>

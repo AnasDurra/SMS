@@ -2,10 +2,10 @@ import { Button, Input, Table, Typography, Space, PageHeader } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../Components/PageLabel";
 import NewCategoryModal from "./NewCategoryModal";
 import * as categoreisActions from './../../redux/category/actions';
 import { SearchOutlined } from "@ant-design/icons";
+import Spinner from "../../Components/Spinner";
 
 const columns = [
     {
@@ -97,9 +97,8 @@ function Categoreis(props) {
 
 
     return (
-        (categories ?
+        (categories.length !== 0 ?
             <div>
-                {/* <PageLabel name="Categoreis" /> */}
                 <PageHeader title="Categories" />
                 <Table
                     rowKey="id"
@@ -126,7 +125,7 @@ function Categoreis(props) {
                 />
                 <div style={{ height: '100px' }}></div>
             </div>
-            : null)
+            : <Spinner />)
     );
 }
 

@@ -3,7 +3,7 @@ import { Button, Input, PageHeader, Table, Tag, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../Components/PageLabel";
+import Spinner from "../../Components/Spinner";
 import * as booksActions from './../../redux/books/actions';
 
 const colors = ['geekblue', 'green', 'red', 'cyan', 'orange'];
@@ -128,24 +128,25 @@ function Books(props) {
     ];
 
     return (
-        <div>
-            {/* <PageLabel name="All Books" /> */}
-            <PageHeader title='Books' />
-            <Table
-                columns={columns}
-                dataSource={books ?? []}
-                rowKey="id"
-            />
-            <div style={{ height: '100px' }}></div>
-            <Button
-                style={{ position: 'absolute', right: '60px' }}
-                type="primary"
-                onClick={() => navigate('/book/add')}
-            >
-                Add Book
-            </Button>
-            <div style={{ height: '100px' }}></div>
-        </div>
+        (books.length !== 0 ?
+            <div>
+                <PageHeader title='Books' />
+                <Table
+                    columns={columns}
+                    dataSource={books ?? []}
+                    rowKey="id"
+                />
+                <div style={{ height: '100px' }}></div>
+                <Button
+                    style={{ position: 'absolute', right: '60px' }}
+                    type="primary"
+                    onClick={() => navigate('/book/add')}
+                >
+                    Add Book
+                </Button>
+                <div style={{ height: '100px' }}></div>
+            </div>
+            : <Spinner />)
     );
 }
 

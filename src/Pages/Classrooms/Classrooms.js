@@ -3,6 +3,7 @@ import { Button, Input, PageHeader, Space, Table } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Spinner from '../../Components/Spinner';
 import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as archiveActions from '../../redux/archive/actions';
 import * as classActions from '../../redux/classes/actions';
@@ -85,32 +86,36 @@ function Classrooms(props) {
   }
 
   return (
-    <div>
-      <PageHeader title='ClassRooms' />
-      <Table
-        rowKey="id"
-        columns={columns}
-        dataSource={classRooms ?? []}
-        onRow={(record, rowIndex) => {
-          return {
-            onClick: event => toDetails(record)
-          };
-        }}
-      />
-      <div style={{ height: '100px' }}></div>
+    (
+      classRooms.length !== 0 ?
+        <div>
+          <PageHeader title='ClassRooms' />
+          <Table
+            rowKey="id"
+            columns={columns}
+            dataSource={classRooms ?? []}
+            onRow={(record, rowIndex) => {
+              return {
+                onClick: event => toDetails(record)
+              };
+            }}
+          />
+          <div style={{ height: '100px' }}></div>
 
-      {props.checkYear ? props.checkYear.result == 1 ?
-        <Button
-          style={{ position: 'absolute', right: '60px' }}
-          type="primary"
-          onClick={() => navigate('/classroom/create')}
-        >
-          Add Classroom
-        </Button>
-        : null : null}
+          {props.checkYear ? props.checkYear.result == 1 ?
+            <Button
+              style={{ position: 'absolute', right: '60px' }}
+              type="primary"
+              onClick={() => navigate('/classroom/create')}
+            >
+              Add Classroom
+            </Button>
+            : null : null}
 
-      <div style={{ height: '180px' }}></div>
-    </div>
+          <div style={{ height: '180px' }}></div>
+        </div>
+        : <Spinner />
+    )
   );
 }
 

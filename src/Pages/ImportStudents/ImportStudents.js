@@ -1,4 +1,4 @@
-import { Button, Checkbox, Col, Input, notification, PageHeader, Row, Select, Space, Table, Typography } from "antd";
+import { Button, Checkbox, Col, Input, notification, PageHeader, Result, Row, Select, Space, Table, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -131,66 +131,82 @@ function ImportStudents(props) {
     }
 
     return (
-        (props.lastYearClasses.length != 0 ?
-            <div>
-                <PageHeader title="Import Students:" />
-                <div style={{ height: '20px' }}></div>
-                <Row>
-                    <Col>
-                        <Typography>
-                            Import From:
-                        </Typography>
-                        <div style={{ height: '10px' }}></div>
-                        <Select
-                            style={{ width: '150px' }}
-                            onSelect={(v) => handleFrom(v)}
-                        >
-                            {props.lastYearClasses.map((c) => {
-                                return <Option key={c.id}>{c.name}</Option>
-                            })}
-                        </Select>
-                    </Col>
+        (!props.noData ?
+            (props.lastYearClasses.length != 0 ?
+                <div>
+                    <PageHeader title="Import Students:" />
+                    <div style={{ height: '20px' }}></div>
+                    <Row>
+                        <Col>
+                            <Typography>
+                                Import From:
+                            </Typography>
+                            <div style={{ height: '10px' }}></div>
+                            <Select
+                                style={{ width: '150px' }}
+                                onSelect={(v) => handleFrom(v)}
+                            >
+                                {props.lastYearClasses.map((c) => {
+                                    return <Option key={c.id}>{c.name}</Option>
+                                })}
+                            </Select>
+                        </Col>
 
-                    <Col offset={3}>
-                        <Typography>
-                            Import To:
-                        </Typography>
-                        <div style={{ height: '10px' }}></div>
-                        <Select
-                            style={{ width: '150px' }}
-                            onSelect={(v) => handleTo(v)}
+                        <Col offset={3}>
+                            <Typography>
+                                Import To:
+                            </Typography>
+                            <div style={{ height: '10px' }}></div>
+                            <Select
+                                style={{ width: '150px' }}
+                                onSelect={(v) => handleTo(v)}
+                            >
+                                {props.classes.map((c) => {
+                                    return <Option key={c.id}>{c.name}</Option>
+                                })}
+                            </Select>
+                        </Col>
+                    </Row>
+                    <div style={{ height: '50px' }}></div>
+                    <Table
+                        rowKey="user_id"
+                        rowSelection={{
+                            type: Checkbox,
+                            ...rowSelection,
+                        }}
+                        columns={studentsColumn}
+                        dataSource={props.students ?? []}
+                        style={{ width: '60%' }}
+                        pagination={{
+                            defaultPageSize: 10,
+                        }}
+                    />
+                    <div style={{ height: '100px' }}></div>
+                    <Button
+                        style={{ position: 'absolute', right: '230px', width: '100px' }}
+                        type="primary"
+                        onClick={handleSubmit}
+                    >
+                        Submit
+                    </Button>
+                    <div style={{ height: '73px' }}></div>
+                </div>
+                : <Spinner />)
+            : <div>
+                <Result
+                    title="There is no data to show"
+                    extra={
+                        <Button 
+                            type="primary" 
+                            key="console"
+                            onClick={() => navigate('/dashboard')}
                         >
-                            {props.classes.map((c) => {
-                                return <Option key={c.id}>{c.name}</Option>
-                            })}
-                        </Select>
-                    </Col>
-                </Row>
-                <div style={{ height: '50px' }}></div>
-                <Table
-                    rowKey="user_id"
-                    rowSelection={{
-                        type: Checkbox,
-                        ...rowSelection,
-                    }}
-                    columns={studentsColumn}
-                    dataSource={props.students ?? []}
-                    style={{ width: '60%' }}
-                    pagination={{
-                        defaultPageSize: 10,
-                    }}
+                            Go To Dashboard
+                        </Button>
+                    }
                 />
-                <div style={{ height: '100px' }}></div>
-                <Button
-                    style={{ position: 'absolute', right: '230px', width: '100px' }}
-                    type="primary"
-                    onClick={handleSubmit}
-                >
-                    Submit
-                </Button>
-                <div style={{ height: '73px' }}></div>
-            </div>
-            : <Spinner />)
+                <div style={{height: '300px'}}></div>
+            </div>)
     );
 }
 
@@ -200,6 +216,7 @@ const mapStateToProps = state => {
         students: state.importReducer.students,
         checkYear: state.archiveReducer.check,
         classes: state.classesReducer.classes,
+        noData: state.importReducer.noData,
     }
 }
 

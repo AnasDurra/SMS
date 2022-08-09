@@ -128,7 +128,7 @@ function Subjects(props) {
   ];
 
   return (
-    (subjects ?
+    (subjects.length !== 0 ?
       <div>
         <PageHeader title='Subjects' />
         <Table

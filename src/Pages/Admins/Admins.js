@@ -3,6 +3,7 @@ import { Button, Input, PageHeader, Space, Table, Tag } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Spinner from "../../Components/Spinner";
 import * as adminActions from '../../redux/admins/actions';
 import * as archiveActions from '../../redux/archive/actions';
 
@@ -155,7 +156,7 @@ function Admins(props) {
                     : null}
                 <div style={{ height: '160px' }}></div>
             </div>
-            : null)
+            : <Spinner />)
     );
 }
 
