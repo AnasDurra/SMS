@@ -1,6 +1,6 @@
-import { ArrowUpOutlined, CarOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined } from "@ant-design/icons";
-import { Card, Col, Divider, PageHeader, Progress, Row, Statistic } from "antd";
-import { React, useState, useEffect } from "react";
+import { CarOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined } from "@ant-design/icons";
+import { Card, Col, Divider, PageHeader, Row, Statistic } from "antd";
+import { React, useEffect } from "react";
 import { connect } from "react-redux";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie } from 'recharts';
 import * as dashboardActions from '../../redux/dashboard/actions';
@@ -12,14 +12,11 @@ function Dashboard(props) {
         props.getSta();
     }, []);
 
-    console.log(props.statistics);
-
     let yearsData = [];
-    let studentsData = [];
 
     if (props.statistics) {
         props.statistics.students_count_year.map(s => {
-            yearsData = yearsData.concat({year: (s.year) + '-' + (s.year+1), count: s.count});
+            yearsData = yearsData.concat({ year: (s.year) + '-' + (s.year + 1), count: s.count });
         })
     }
 
@@ -77,7 +74,7 @@ function Dashboard(props) {
                     <Col span={12}>
                         <Card>
                             <Statistic
-                                title="Busses Count"
+                                title="Busses"
                                 prefix={<CarOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.buses_count}
                                 valueStyle={{ color: '#3f8600' }}
@@ -89,7 +86,7 @@ function Dashboard(props) {
                     <Col span={25}>
                         {/* <ResponsiveContainer width="100%" height="100%"> */}
                         <Col>
-                            <PageHeader style={{ fontSize: '50px' }} title="Students Count : " />
+                            <PageHeader style={{ fontSize: '50px' }} title="Students : " />
                         </Col>
                         <BarChart
                             width={1200}

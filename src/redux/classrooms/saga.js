@@ -20,6 +20,10 @@ const updateClassroom = (payload) => {
     return AxiosInstance().post('classrooms/update', payload);
 }
 
+const downloadResults = (payload) => {
+    return AxiosInstance().post('classroom/result', payload);
+}
+
 function* getClassroomsSaga () {
     try {
         const response = yield call(getClasrooms);
@@ -82,6 +86,21 @@ function* updateClassroomSaga ({payload}) {
     }
 }
 
+function* downloadResultsSaga ({payload}) {
+    // try {
+        const response = yield call(downloadResults, payload);
+        console.log(response.data);
+        yield call(handleResponse, 'Downloaded');
+        yield put(actions.downloadResultsSuccess());
+    // }
+    // catch(error) {
+    //     yield call(handleError, error);
+    //     yield put(actions.updateClassroomFailed({
+    //         error: error
+    //     }));
+    // }
+}
+
 function* watchGetClassrooms () {
     yield takeEvery(actionTypes.GET_CLASSROOMS, getClassroomsSaga);
 }
@@ -98,12 +117,17 @@ function* watchUpdateClassroom () {
     yield takeEvery(actionTypes.UPDATE_CLASSROOM, updateClassroomSaga);
 }
 
+function* watchDownloadsResults () {
+    yield takeEvery(actionTypes.DOWNLOAD_RESULTS, downloadResultsSaga);
+}
+
 function* ClassroomsSaga() {
     yield all([
         fork(watchGetClassrooms),
         fork(watchDeleteClassroom),
         fork(watchAddClassroom),
         fork(watchUpdateClassroom),
+        fork(watchDownloadsResults),
     ]);
 }
 

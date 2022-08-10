@@ -1,6 +1,6 @@
 import { React, useEffect, useState } from 'react';
 import { Badge, Image, Dropdown, Layout, Menu, Select, Typography } from 'antd';
-import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, DashboardOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, ContainerOutlined, DashboardOutlined, DislikeOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -213,7 +213,7 @@ function BasicLayout(props) {
 
           {tags.includes(3) ?
             <Menu.Item key='21' onClick={() => navigate('/complains')}>
-              <FileExclamationOutlined />
+              <DislikeOutlined />
               <span>Complains</span>
               <Badge count={notSeenComplains.length} style={{ marginLeft: '10px' }} />
             </Menu.Item>
@@ -259,6 +259,16 @@ function BasicLayout(props) {
               <span>Import</span>
             </Menu.Item>
             : null : null}
+
+          <Menu.Item
+            key='23'
+            onClick={() => navigate('/certificates')}
+          >
+            <span>
+              <ContainerOutlined />
+              <span>Certificates</span>
+            </span>
+          </Menu.Item>
 
 
         </Menu>
@@ -345,8 +355,6 @@ function BasicLayout(props) {
       </Layout>
     </Layout>
   );
-
-  console.log(user);
 
   const studentLayout = (
     <Layout>

@@ -83,7 +83,7 @@ function TeacherClassroomDetails(props) {
                     <Col span={14}>
                         <PageHeader
                             onBack={() => navigate(-1)}
-                            title="Teacher Classroom Details"
+                            title="Classroom Details"
                         />
                         <Descriptions layout="vertical" bordered>
                             <Descriptions.Item span={3} label="Classroom Name">{currentClassroom.name}</Descriptions.Item>

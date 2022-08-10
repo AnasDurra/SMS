@@ -97,7 +97,7 @@ function Categoreis(props) {
 
 
     return (
-        (categories.length !== 0 ?
+        (categories ?
             <div>
                 <PageHeader title="Categories" />
                 <Table

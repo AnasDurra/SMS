@@ -76,6 +76,8 @@ import StudentTutorials from "./Pages/StudentPanel/StudentTutorials/StudentTutor
 import TutorialDetails from "./Pages/StudentPanel/StudentTutorials/TutorialDetalis";
 import Profile from "./Pages/Profile";
 import TeacherTutorialDetalis from "./Pages/TeacherPanel/TeacherTutorials.js/TeacherTutorialDetalis";
+import Certificates from "./Pages/Certificates/Certificates";
+import CertificatesClassrooms from "./Pages/Certificates/CertificatesClassrooms";
 
 
 
@@ -110,7 +112,7 @@ function App(props) {
           </Route>
 
           <Route exact path="/profile" element={<Profile />} />
-          
+
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 0 || user.data.role === 1)} />} >
             <Route exact path="/dashboard" element={<Dashboard />} />
             <Route exact path="/absents" element={<Absents />} />
@@ -151,6 +153,8 @@ function App(props) {
             <Route exact path="/complains" element={<Complains />} />
             <Route exact path="/complains/:id" element={<ComplainDetails />} />
             <Route exact path="/import" element={<ImportStudents />} />
+            <Route exact path="/certificates" element={<Certificates />} />
+            <Route exact path="/certificates/class/:id" element={<CertificatesClassrooms />} />
           </Route>
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2)} />} >
@@ -190,7 +194,7 @@ function App(props) {
             <Route exact path="/student/classes" element={<StudentClasses />} />
             <Route exact path="/student/toturials/:id" element={<StudentTutorials />} />
             <Route exact path="/toturials/:id" element={<TutorialDetails />} />
-          </Route>  
+          </Route>
         </Routes>
       </Layout>
     </Router>
