@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import * as complainsActions from '../../redux/complains/actions';
 import * as parentsActions from '../../redux/parents/actions';
 import * as adminActions from '../../redux/admins/actions';
+import Spinner from "../../Components/Spinner";
 
 function Complains(props) {
     const navigate = useNavigate();
@@ -119,19 +120,21 @@ function Complains(props) {
     }
 
     return (
-        <div>
-            <PageHeader title="Complains" />
-            <Table
-                dataSource={complains ?? []}
-                columns={columns}
-                rowKey="id"
-                onRow={(record, rowIndex) => {
-                    return {
-                        onClick: event => toDetails(record)
-                    };
-                }}
-            />
-        </div>
+        (complains.length !== 0 ?
+            <div>
+                <PageHeader title="Complains" />
+                <Table
+                    dataSource={complains ?? []}
+                    columns={columns}
+                    rowKey="id"
+                    onRow={(record, rowIndex) => {
+                        return {
+                            onClick: event => toDetails(record)
+                        };
+                    }}
+                />
+            </div>
+            : <Spinner />)
     );
 }
 

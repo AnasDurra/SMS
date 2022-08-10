@@ -4,6 +4,7 @@ import { connect } from "react-redux";
 import * as parentsActions from './../../redux/parents/actions';
 import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
+import Spinner from "../../Components/Spinner";
 
 const columns = [
   {
@@ -84,9 +85,8 @@ function Parents(props) {
 
 
   return (
-    (parents ?
+    (parents.length !== 0 ?
       <div>
-        {/* <PageLabel name={"Parents"} /> */}
         <PageHeader title='Parents' />
         <Table
           rowKey="id"
@@ -100,7 +100,7 @@ function Parents(props) {
         />
         <div style={{ height: '130px' }}></div>
       </div>
-      : null)
+      : <Spinner />)
   );
 }
 

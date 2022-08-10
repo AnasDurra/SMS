@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
 import * as archiveActions from '../../redux/archive/actions';
 import * as classesActions from '../../redux/classes/actions';
-
+import Spinner from "../../Components/Spinner";
 
 function Students(props) {
   const navigate = useNavigate();
@@ -106,8 +106,8 @@ function Students(props) {
     }
   ];
   return (
+    (students.length !== 0 ?
     <div>
-      {/* <PageLabel name='All Students' /> */}
       <PageHeader title='Students' />
       <Table
         rowKey='id'
@@ -129,6 +129,7 @@ function Students(props) {
         : null : null}
       <div style={{ height: '100px' }}></div>
     </div>
+    : <Spinner />)
   );
 }
 

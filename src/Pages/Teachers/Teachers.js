@@ -3,6 +3,7 @@ import { Button, PageHeader, Table, Input, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Spinner from "../../Components/Spinner";
 import * as actions from './../../redux/teachers/actions';
 import * as archiveActions from '../../redux/archive/actions';
 
@@ -76,36 +77,36 @@ function Teachers(props) {
     }, []);
 
     let teachers = props.teachers;
-    console.log(teachers);
 
     const toDetails = (record) => {
         navigate('/teachers/' + record.id, { state: record });
     }
 
     return (
-        <div>
-            {/* <PageLabel name="All Teachers" /> */}
-            <PageHeader title='Teachers' />
-            <Table
-                rowKey="id"
-                columns={columns}
-                dataSource={teachers ?? []}
-                onRow={(record, rowIndex) => {
-                    return {
-                        onClick: event => toDetails(record)
-                    };
-                }}
-            />
-            <div style={{ height: '100px' }}></div>
-            {props.checkYear ? props.checkYear.result == 1 ?
-                <Button
-                    style={{ position: 'absolute', right: '60px' }}
-                    type="primary"
-                    onClick={() => navigate('/teacher/create')}
-                >Add Teacher</Button>
-                : null : null}
-            <div style={{ height: '160px' }}></div>
-        </div>
+        (teachers.length !== 0 ?
+            <div>
+                <PageHeader title='Teachers' />
+                <Table
+                    rowKey="id"
+                    columns={columns}
+                    dataSource={teachers ?? []}
+                    onRow={(record, rowIndex) => {
+                        return {
+                            onClick: event => toDetails(record)
+                        };
+                    }}
+                />
+                <div style={{ height: '100px' }}></div>
+                {props.checkYear ? props.checkYear.result == 1 ?
+                    <Button
+                        style={{ position: 'absolute', right: '60px' }}
+                        type="primary"
+                        onClick={() => navigate('/teacher/create')}
+                    >Add Teacher</Button>
+                    : null : null}
+                <div style={{ height: '160px' }}></div>
+            </div>
+            : <Spinner />)
     );
 }
 

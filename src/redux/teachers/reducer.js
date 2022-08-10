@@ -2,6 +2,7 @@ import * as actionTypes from './constants';
 
 const initialState = {
     teachers: [],
+    noData: false,
     loading: false,
     error: null
 }
@@ -11,7 +12,11 @@ const teachersReducer = (state = initialState, action) => {
         case actionTypes.GET_TEACHERS:
             return {...state, loading: true};
         case actionTypes.GET_TEACHERS_SUCCESS:
-            return {...state, loading: false, teachers: action.payload.teachers};
+            let nd = false;
+            if(action.payload.teachers.length === 0) {
+                nd = true;
+            }
+            return {...state, loading: false, teachers: action.payload.teachers, noData: nd};
         case actionTypes.GET_TEACHERS_FAILED:
             return {...state, loading: false, error: action.payload.error};
         

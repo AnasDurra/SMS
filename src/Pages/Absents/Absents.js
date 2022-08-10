@@ -3,6 +3,7 @@ import { PageHeader, Table, Input, Button, Space } from "antd";
 import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Spinner from "../../Components/Spinner";
 import * as classRoomsActions from './../../redux/classrooms/actions';
 
 
@@ -83,8 +84,8 @@ function Absents(props) {
 
 
     return (
+        (classRooms.length !== 0 ?
         <div>
-            {/* <PageLabel name="Absents"  /> */}
             <PageHeader title="Select Classroom :" />
             <Table
                 rowKey="id"
@@ -97,6 +98,7 @@ function Absents(props) {
                 }}
             />
         </div>
+        : <Spinner />)
     );
 }
 
