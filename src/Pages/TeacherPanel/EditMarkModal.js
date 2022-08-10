@@ -1,7 +1,7 @@
 import { React } from "react";
 import { Modal, Form, Input } from 'antd';
 
-export default function EditMarkModal({ visible, onEdit, onCancel, value }) {
+export default function EditMarkModal({ visible, onEdit, onCancel, record }) {
     const [form] = Form.useForm();
     return (
         <Modal
@@ -27,10 +27,11 @@ export default function EditMarkModal({ visible, onEdit, onCancel, value }) {
                 layout="vertical"
                 name="editMark"
                 requiredMark={false}
+                style={{height: "100px"}}
             >
                 <Form.Item
-                    initialValue={value}
-                    name="mark"
+                    initialValue={record ? record.mark.value : null}
+                    name="value"
                     label="Mark"
                     rules={[
                         {
@@ -44,6 +45,15 @@ export default function EditMarkModal({ visible, onEdit, onCancel, value }) {
                 >
                     <Input />
                 </Form.Item>
+                <Form.Item
+                    initialValue={record ? record.student.id : null}
+                    name="student_id"/>
+                <Form.Item
+                    initialValue={record ? record.subject.id : null}
+                    name="subject_id"/>
+                <Form.Item
+                    initialValue={record ? record.type.id : null}
+                    name="type_id"/>
             </Form>
         </Modal>
     );

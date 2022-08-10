@@ -18,8 +18,6 @@ function Profile(props) {
     console.log(currentUser);
 
     const onUpdate = (values) => {
-        console.log(values);
-        console.log(recordToUpdate);
         props.updateUser({
             id: recordToUpdate.id,
             username: values.username,

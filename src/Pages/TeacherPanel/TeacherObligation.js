@@ -13,10 +13,15 @@ function TeacherOligation(props) {
     const navigate = useNavigate();
     const location = useLocation();
     const [isModalVisible, setIsModalVisible] = useState(false);
+    const [recordToUpdate, setRecordToUpdate] = useState(null);
     
     const obligations = props.obligations;
     const types = props.types;
-    console.log(obligations);
+
+    // let currentObjection = null;
+    // if (props.obligations.length) {
+    //     currentObjection = props.obligations.find(o => o.id === location.state);
+    // }
     
     useEffect(() => {
         const user = props.user;
@@ -35,14 +40,10 @@ function TeacherOligation(props) {
             })
         }
         else {
-            // values.mark_id = obligations.mark.id;
             props.editMark(values);
-            // setIsModalVisible(false);
-            //console.log(values);
+            setIsModalVisible(false);
         }
     }
-
-    console.log(obligations);
 
     return ( 
         (obligations.length !==0 ?
@@ -60,8 +61,11 @@ function TeacherOligation(props) {
                                     <Card 
                                     style={{minWidth: 200}}
                                     actions={[
-                                        <EditOutlined key="edit" onClick={() => setIsModalVisible(true)}/>,
-                                        
+                                        <EditOutlined key="edit"
+                                        onClick={() => {
+                                            setRecordToUpdate(item);
+                                            setIsModalVisible(true);
+                                        }}/>,
                                         //<DeleteOutlined key="ellipsis" onClick={e => deleteAssignment(item.id)} />,
                                     ]}
                                     hoverable
@@ -77,8 +81,11 @@ function TeacherOligation(props) {
                         <EditMarkModal
                             visible={isModalVisible}
                             onEdit={toEdit}
-                            onCancel={() => setIsModalVisible(false)}
-                            //value={item.mark.id}
+                            onCancel={() => {
+                                setRecordToUpdate(null);
+                                setIsModalVisible(false)
+                            }}
+                            record={recordToUpdate}
                         />
                     </Col>
                 </Row>

@@ -29,3 +29,18 @@ export const logOutUserFailed = (payload) => ({
     type: actionTypes.USER_LOG_OUT_FAILED,
     payload: payload
 })
+
+export const updateUser = (payload) => ({
+    type: actionTypes.USER_UPDATE,
+    payload: payload
+})
+
+export const updateUserSuccess = (payload) => ({
+    type: actionTypes.USER_UPDATE_SUCCESS,
+    payload: payload
+})
+
+export const updateUserFailed = (payload) => ({
+    type: actionTypes.USER_UPDATE_FAILED,
+    payload: payload
+})

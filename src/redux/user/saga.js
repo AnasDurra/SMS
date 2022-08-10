@@ -14,6 +14,10 @@ const logOut = (payload) => {
     return AxiosInstance().post('logout', payload);
 }
 
+const updateUser = (payload) => {
+    return AxiosInstance().post('update', payload);
+}
+
 function* logInUserSaga({payload}) {
     try {
         const response = yield call(logIn, payload);
@@ -50,6 +54,22 @@ function* logOutUserSaga({payload}) {
     }
 }
 
+function* updateUserSaga({payload}) {
+    try {
+        const response = yield call(updateUser, payload);
+        yield call(handleResponse, 'Updated');
+        yield put(actions.updateUserSuccess({
+            user: response.data,
+        }));
+    }
+    catch(error) {
+        yield call(handleResponse, error);
+        yield put(actions.updateUserFailed({
+            error: error
+        }));
+    }
+}
+
 
 function* watchLogInUser () {
     yield takeEvery(actionTypes.USER_LOG_IN, logInUserSaga);
@@ -59,10 +79,15 @@ function* watchLogOutUser () {
     yield takeEvery(actionTypes.USER_LOG_OUT, logOutUserSaga);
 }
 
+function* watchUpdateUser () {
+    yield takeEvery(actionTypes.USER_UPDATE, updateUserSaga);
+}
+
 function* UserSaga() {
     yield all([
         fork(watchLogInUser),
         fork(watchLogOutUser),
+        fork(watchUpdateUser),
     ]);
 }
 
