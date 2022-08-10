@@ -88,7 +88,7 @@ function StudentTutorials(props) {
     return ( 
         //(currentClass ?
             <div>
-                <Row style={{ paddingLeft: '20px'}}>
+                <Row style={{ paddingLeft: '20px'}} justify="space-around">
                     <Col span={15}>
                         <PageHeader 
                         onBack={() => navigate(-1)}

@@ -29,6 +29,7 @@ function* getObligationsSaga ({payload}) {
 function* sendObligationSaga ({payload}) {
     try {
         const response = yield call(sendObligation, payload);
+        yield call(handleResponse, 'Objection sent');
         yield put(actions.sendObligationSuccess({
             obligations: response.data,
         }));

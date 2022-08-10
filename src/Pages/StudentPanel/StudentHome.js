@@ -16,8 +16,8 @@ function StudentHome() {
                 <Col>
                 <Image
                     preview={false}
-                    width={350}
-                    src="/Exams-bro.png"
+                    width={450}
+                    src="/Calendar-pana.png"
                 />
                 </Col>
             </Row>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Typography, Row, Col, Button, Space, Input, PageHeader } from "antd";
+import { Table, Image, Row, Col, Button, Space, Input, PageHeader } from "antd";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
@@ -80,7 +80,7 @@ function StudentSubjects(props) {
     return (
         (currentClass ?
         <div>
-            <Row style={{ paddingLeft: '20px'}}>
+            <Row style={{ paddingLeft: '20px'}} justify="space-around">
                 <Col span={15}>
                     <PageHeader 
                     onBack={() => navigate(-1)}

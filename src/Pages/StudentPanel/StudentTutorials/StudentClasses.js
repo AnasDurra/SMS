@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Typography, Row, Col, Button, Space, Input, PageHeader } from "antd";
+import { Table, Image, Row, Col, Button, Space, Input, PageHeader } from "antd";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { SearchOutlined } from "@ant-design/icons";
@@ -78,7 +78,7 @@ function StudentClasses(props) {
     return (
         (classes !==0 ?
         <div>
-            <Row style={{ paddingLeft: '20px'}}>
+            <Row style={{ paddingLeft: '20px'}} justify="space-around">
                 <Col span={15}>
                     <PageHeader title="Classes :" />
                     <Table
@@ -91,6 +91,15 @@ function StudentClasses(props) {
                             };
                         }}
                         pagination={false}
+                    />
+                </Col>
+                </Row>
+                <Row justify="space-around">
+                <Col>
+                    <Image
+                        preview={false}
+                        width={400}
+                        src="/Online learning-pana.png"
                     />
                 </Col>
             </Row>
