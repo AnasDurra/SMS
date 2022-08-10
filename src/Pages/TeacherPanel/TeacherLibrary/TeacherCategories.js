@@ -1,4 +1,4 @@
-import { Button, Input, Table, Typography, Space, PageHeader } from "antd";
+import { Button, Input, Table, Typography, Space, PageHeader, Row, Col, Image } from "antd";
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -98,19 +98,30 @@ const TeacherCategories = (props) => {
     return ( 
         (categories ?
             <div>
-                {/* <PageLabel name="Categoreis" /> */}
-                <PageHeader title="Categories" />
-                <Table
-                    rowKey="id"
-                    columns={columns}
-                    dataSource={categories ?? []}
-                    onRow={(record, rowIndex) => {
-                        return {
-                            onClick: event => toDetails(record)
-                        };
-                    }}
-                />
-                <div style={{ height: '100px' }}></div>
+                <Row justify="space-around" align="middle">
+                    <Col span={12}>
+                        <PageHeader title="Categories" />
+                        <Table
+                            width="20px"
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={categories ?? []}
+                            onRow={(record, rowIndex) => {
+                                return {
+                                    onClick: event => toDetails(record)
+                                };
+                            }}
+                        />
+                    </Col>
+                    <Col span={9} push={1}>
+                        <Image
+                            preview={false}
+                            width={500}
+                            src="/Book lover-bro.png"
+                        />                
+                    </Col>
+                    <div style={{ height: '100px' }}></div>
+                </Row>
             </div>
             : null)
     );

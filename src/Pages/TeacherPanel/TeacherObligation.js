@@ -16,6 +16,7 @@ function TeacherOligation(props) {
     
     const obligations = props.obligations;
     const types = props.types;
+    console.log(obligations);
     
     useEffect(() => {
         const user = props.user;
@@ -23,9 +24,7 @@ function TeacherOligation(props) {
             teacher_id: user.data.id,
         });
         props.getTypes();
-    }, []);
-
-    
+    }, []); 
 
     const toEdit = (values) => {
         if (values.value < 0 || values.value > 100) {
@@ -66,13 +65,7 @@ function TeacherOligation(props) {
                                         //<DeleteOutlined key="ellipsis" onClick={e => deleteAssignment(item.id)} />,
                                     ]}
                                     hoverable
-                                    title={
-                                    <Row>
-                                        <Typography>
-                                            {item.student.name}
-                                        </Typography>
-                                    </Row>
-                                    }>
+                                    title={item.student.name}>
                                         Subject : {item.subject.name} <br />
                                         Type : {item.type.name} <br />
                                         Reason : {item.body}

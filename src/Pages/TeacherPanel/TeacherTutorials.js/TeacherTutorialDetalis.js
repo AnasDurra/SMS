@@ -37,7 +37,7 @@ function TeacherTutorialDetalis(props) {
                         <PageHeader title={currentTutorial.name}  onBack={() => navigate(-1)} />
                         <Descriptions bordered layout="vertical">
                             <Descriptions.Item span={3}>
-                                <video src={ "http://127.0.0.1:8000/tutorials/" + currentTutorial.file} type="video/mp4" controls width={800}/>
+                                <video src={ "http://127.0.0.1:8000/tutorials/" + currentTutorial.file} controls width={800}/>
                             </Descriptions.Item>
                             <Descriptions.Item span={3} label="Class">{currentTutorial.class.name}</Descriptions.Item>
                             <Descriptions.Item span={3} label="Subject">{currentTutorial.subject.name}</Descriptions.Item>

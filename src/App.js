@@ -74,7 +74,7 @@ import TeacherCategories from "./Pages/TeacherPanel/TeacherLibrary/TeacherCatego
 import TeacherCategoriesDetalis from "./Pages/TeacherPanel/TeacherLibrary/TeacherCategoriesDetalis";
 import StudentTutorials from "./Pages/StudentPanel/StudentTutorials/StudentTutorials";
 import TutorialDetails from "./Pages/StudentPanel/StudentTutorials/TutorialDetalis";
-import Profile from "./Pages/Profile";
+import Profile from "./Pages/Profile/Profile";
 import TeacherTutorialDetalis from "./Pages/TeacherPanel/TeacherTutorials.js/TeacherTutorialDetalis";
 import Certificates from "./Pages/Certificates/Certificates";
 import CertificatesClassrooms from "./Pages/Certificates/CertificatesClassrooms";

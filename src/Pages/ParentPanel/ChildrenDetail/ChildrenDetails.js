@@ -8,6 +8,7 @@ import * as busActions from '../../../redux/buses/actions';
 import * as classroomsActions from '../../../redux/classrooms/actions';
 import * as teacherActions from './../../../redux/teachers/actions';
 import * as parentsAction from '../../../redux/parents/actions';
+import * as scheduleActions from '../../../redux/schedule/actions';
 
 const absentsColumns = [
     {
@@ -39,6 +40,9 @@ function ChildrenDetails(props) {
         props.getMarks({
             student_id: location.state.id
         });
+        props.getSchedule({
+            classroom_id: location.state.classroom.id
+        })
     }, []);
 
     //Student Info
@@ -213,11 +217,64 @@ function ChildrenDetails(props) {
         },
     ];
 
+    const schedule = props.schedule;
+    let scheduleColumns = [];
+    if (schedule) {
+        scheduleColumns = [
+            {
+                title: 'Day',
+                dataIndex: 'day',
+                key: 'day',
+            },
+            {
+                title: 'First Session',
+                dataIndex: '1',
+                key: 'fs',
+            },
+            {
+                title: 'Second Session',
+                dataIndex: '2',
+                key: 'ss',
+            },
+            {
+                title: 'Third Session',
+                dataIndex: '3',
+                key: 'ts',
+            },
+            {
+                title: 'Fourth Session',
+                dataIndex: '4',
+                key: 'fos',
+            },
+            {
+                title: 'Fifth Session',
+                dataIndex: '5',
+                key: 'fis',
+            },
+            {
+                title: 'Sixth Session',
+                dataIndex: '6',
+                key: 'ss',
+            },
+            {
+                title: 'Seventh Session',
+                dataIndex: '7',
+                key: 'ses',
+            },
+            {
+                title: 'Eigth Session',
+                dataIndex: '8',
+                key: 'es',
+            },
+        ]
+    }
+
+
     return (
         (currentStudent && classroom ?
             <div>
                 <Row justify="space-around">
-                    <Col span={15}>
+                    <Col span={19}>
                         <Descriptions title={currentStudent.name + ' :'} layout="vertical" bordered>
                             <Descriptions.Item span={3} label="Class Name">{currentStudent.class.name}</Descriptions.Item>
                             <Descriptions.Item span={3} label="Absents">
@@ -287,6 +344,19 @@ function ChildrenDetails(props) {
                                     pagination={false}
                                 />
                             </Descriptions.Item>
+
+                            <Descriptions.Item span={3}>
+                                <Typography style={{ fontSize: '25px' }} >Schedule : </Typography>
+                            </Descriptions.Item>
+
+                            <Descriptions.Item span={3}>
+                                <Table
+                                    rowKey="id"
+                                    columns={scheduleColumns}
+                                    dataSource={schedule ?? []}
+                                    pagination={false}
+                                />
+                            </Descriptions.Item>
                         </Descriptions>
 
                         <div style={{ height: '50px' }}></div>
@@ -305,6 +375,7 @@ const mapStateToProps = state => {
         classrooms: state.classroomsReducer.classrooms,
         teachers: state.teachersReducer.teachers,
         marks: state.parentsReducer.marks,
+        schedule: state.scheduleReducer.schedule,
     }
 }
 
@@ -334,7 +405,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 parentsAction.getMarks(payload)
             )
-        }
+        },
+        getSchedule: (payload) => {
+            dispatch(
+                scheduleActions.getSchedule(payload)
+            )
+        },
     }
 
 }

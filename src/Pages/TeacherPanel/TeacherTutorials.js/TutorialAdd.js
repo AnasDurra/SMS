@@ -54,10 +54,17 @@ function TutorialAdd(props) {
         else {
             console.log(formData);
             props.addTutorial(formData);
+
             // setTimeout(() => {
             navigate('/tutorials');
             // window.location.reload(true);
             // }, 200);
+
+//             setTimeout(() => {
+//                 //navigate('/tutorials');
+//                 //window.location.reload(true);
+//             }, 100);
+// >>>>>>> Stashed changes
         }
     }
 
@@ -93,10 +100,6 @@ function TutorialAdd(props) {
                                     {
                                         required: true,
                                         message: 'The name is required',
-                                    },
-                                    {
-                                        pattern: /^[a-zA-Z0-9\s]+$/,
-                                        message: 'Name can only include letters and numbers.',
                                     },
                                 ]}
                             >

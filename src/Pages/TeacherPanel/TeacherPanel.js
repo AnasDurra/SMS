@@ -1,4 +1,4 @@
-import { Divider, Table, Row, Col, PageHeader, Button, Space, Input } from 'antd';
+import { Divider, Table, Row, Col, PageHeader, Button, Space, Input, Image } from 'antd';
 import PageLabel from "../../Components/PageLabel";
 import { React, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -158,6 +158,13 @@ function TeacherPanel(props) {
                             pagination={false}
                         />
                     </Col>
+                    <Col span={9} push={1}>
+                    <Image
+                        preview={false}
+                        width={400}
+                        src="/Professor-pana.png"
+                    />                
+                </Col>
                 </Row>
                 <Divider />
                 <Row justify="space-around" align="middle">
