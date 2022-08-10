@@ -58,3 +58,18 @@ export const updateClassroomFailed = (payload) => ({
     type: actionTypes.UPDATE_CLASSROOM_FAILED,
     payload: payload
 })
+
+export const downloadResults = (payload) => ({
+    type: actionTypes.DOWNLOAD_RESULTS,
+    payload: payload
+})
+
+export const downloadResultsSuccess = (payload) => ({
+    type: actionTypes.DOWNLOAD_RESULTS_SUCCESS,
+    payload: payload
+})
+
+export const downloadResultsFailed = (payload) => ({
+    type: actionTypes.DOWNLOAD_RESULTS_FAILED,
+    payload: payload
+})

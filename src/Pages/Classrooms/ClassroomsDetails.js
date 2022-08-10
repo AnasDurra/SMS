@@ -113,7 +113,7 @@ function ClassroomsDetails(props) {
                     const teacher = teachers.find(t => t.id === teacher_id);
                     return (
                         <Typography>
-                            {teacher.name}
+                            {teacher ? teacher.name : null}
                         </Typography>
                     );
                 },

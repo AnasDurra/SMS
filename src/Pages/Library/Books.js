@@ -128,7 +128,7 @@ function Books(props) {
     ];
 
     return (
-        (books.length !== 0 ?
+        (books !== 0 ?
             <div>
                 <PageHeader title='Books' />
                 <Table

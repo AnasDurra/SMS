@@ -1,4 +1,4 @@
-import {all, fork, takeEvery, call, put, takeLatest} from "redux-saga/effects";
+import { all, fork, takeEvery, call, put, takeLatest } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import { handleError, handleResponse } from "../helpers";
@@ -20,21 +20,25 @@ const updateClassroom = (payload) => {
     return AxiosInstance().post('classrooms/update', payload);
 }
 
-function* getClassroomsSaga () {
+const downloadResults = (payload) => {
+    return AxiosInstance().post('classroom/result', payload);
+}
+
+function* getClassroomsSaga() {
     try {
         const response = yield call(getClasrooms);
         yield put(actions.getCalssroomsSuccess({
             classrooms: response.data,
         }));
     }
-    catch(error) {
+    catch (error) {
         yield put(actions.getCalssroomsFailed({
             error: error
         }));
     }
 }
 
-function* deleteClassroomSaga ({payload}) {
+function* deleteClassroomSaga({ payload }) {
     try {
         const response = yield call(deleteClassroom, payload);
         yield call(handleResponse, 'Deleted');
@@ -42,7 +46,7 @@ function* deleteClassroomSaga ({payload}) {
             classroom: response.data,
         }));
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.deleteClassroomFailed({
             error: error
@@ -50,7 +54,7 @@ function* deleteClassroomSaga ({payload}) {
     }
 }
 
-function* addClassroomSaga ({payload}) {
+function* addClassroomSaga({ payload }) {
     try {
         const response = yield call(addClassroom, payload);
         yield call(handleResponse, 'Added');
@@ -58,7 +62,7 @@ function* addClassroomSaga ({payload}) {
             classroom: response.data.data,
         }));
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.addClassroomFailed({
             error: error
@@ -66,7 +70,7 @@ function* addClassroomSaga ({payload}) {
     }
 }
 
-function* updateClassroomSaga ({payload}) {
+function* updateClassroomSaga({ payload }) {
     try {
         const response = yield call(updateClassroom, payload);
         yield call(handleResponse, 'Updated');
@@ -74,7 +78,7 @@ function* updateClassroomSaga ({payload}) {
             classroom: response.data.data,
         }));
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.updateClassroomFailed({
             error: error
@@ -82,20 +86,31 @@ function* updateClassroomSaga ({payload}) {
     }
 }
 
-function* watchGetClassrooms () {
+function* downloadResultsSaga({ payload }) {
+    const response = yield call(downloadResults, payload);
+
+    yield call(handleResponse, 'Downloaded');
+    yield put(actions.downloadResultsSuccess());
+}
+
+function* watchGetClassrooms() {
     yield takeEvery(actionTypes.GET_CLASSROOMS, getClassroomsSaga);
 }
 
-function* watchDeleteClassroom () {
+function* watchDeleteClassroom() {
     yield takeEvery(actionTypes.DELETE_CLASSROOM, deleteClassroomSaga);
 }
 
-function* watchAddClassroom () {
+function* watchAddClassroom() {
     yield takeEvery(actionTypes.ADD_CLASSROOM, addClassroomSaga);
 }
 
-function* watchUpdateClassroom () {
+function* watchUpdateClassroom() {
     yield takeEvery(actionTypes.UPDATE_CLASSROOM, updateClassroomSaga);
+}
+
+function* watchDownloadsResults() {
+    yield takeEvery(actionTypes.DOWNLOAD_RESULTS, downloadResultsSaga);
 }
 
 function* ClassroomsSaga() {
@@ -104,6 +119,7 @@ function* ClassroomsSaga() {
         fork(watchDeleteClassroom),
         fork(watchAddClassroom),
         fork(watchUpdateClassroom),
+        fork(watchDownloadsResults),
     ]);
 }
 

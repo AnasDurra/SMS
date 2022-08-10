@@ -118,11 +118,11 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
-        updateUser: (payload) => {
-            dispatch(
-                usreActions.updateUser(payload)
-            )
-        }
+        // updateUser: (payload) => {
+        //     dispatch(
+        //         usreActions.updateUser(payload)
+        //     )
+        // }
     }
 }
 
