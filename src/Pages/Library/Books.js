@@ -128,7 +128,8 @@ function Books(props) {
     ];
 
     return (
-        (books !== 0 ?
+        // (!props.loading ? 
+        (!props.loading ?
             <div>
                 <PageHeader title='Books' />
                 <Table
@@ -147,12 +148,14 @@ function Books(props) {
                 <div style={{ height: '100px' }}></div>
             </div>
             : <Spinner />)
+            // : <Skeleton)
     );
 }
 
 const mapStateToProps = state => {
     return {
         books: state.booksReducer.books,
+        loading: state.booksReducer.loading,
     }
 }
 

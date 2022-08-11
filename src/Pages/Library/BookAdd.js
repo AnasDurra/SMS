@@ -38,10 +38,10 @@ function BookAdd(props) {
         }
         else {
             props.addBook(formData);
-            setTimeout(() => {
+            // setTimeout(() => {
                 navigate('/books');
-                window.location.reload(true);
-            }, 100);
+                // window.location.reload(true);
+            // }, 100);
         }
 
     }
@@ -150,6 +150,7 @@ function BookAdd(props) {
 const mapStateToProps = state => {
     return {
         categories: state.categoriesReducer.categories,
+        loading: state.booksReducer.loading,
     }
 }
 

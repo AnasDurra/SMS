@@ -66,7 +66,9 @@ function* downloadBookSaga({ payload }) {
 function* addBookSaga({ payload }) {
     try {
         const response = yield call(addBook, payload);
+        console.log(response);
         yield call(handleResponse, 'Added');
+        window.location.reload(true);
         yield put(actions.addBookSuccess({
             book: response.data.data
         }));

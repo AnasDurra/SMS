@@ -97,7 +97,7 @@ function Categoreis(props) {
 
 
     return (
-        (categories ?
+        (!props.loading ?
             <div>
                 <PageHeader title="Categories" />
                 <Table
@@ -132,6 +132,7 @@ function Categoreis(props) {
 const mapStateToProps = state => {
     return {
         categories: state.categoriesReducer.categories,
+        loading: state.categoriesReducer.loading,
     }
 }
 

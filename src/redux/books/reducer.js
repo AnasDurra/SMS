@@ -15,6 +15,13 @@ const booksReducer = (state = initialState, action) => {
         case actionTypes.GET_BOOKS_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
+        case actionTypes.ADD_BOOK:
+            return { ...state, loading: true };
+        case actionTypes.ADD_BOOK_SUCCESS:
+            return { ...state, loading: false };
+        case actionTypes.ADD_BOOK_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
         case actionTypes.DELETE_BOOK:
             return { ...state, loading: true };
         case actionTypes.DELETE_BOOK_SUCCESS:
