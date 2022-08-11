@@ -55,8 +55,9 @@ function TeacherOligation(props) {
                                 gutter: 16,
                             }}
                             dataSource={obligations ?? []}
-                            renderItem={(item) => (
-                                <List.Item>
+                            renderItem={(item) => {
+                                console.log(item);
+                                return <List.Item>
                                     <div style={{display:'flex', justifyContent:'space-between'}}>
                                     <Card 
                                     style={{minWidth: 200}}
@@ -76,7 +77,7 @@ function TeacherOligation(props) {
                                     </Card>
                                     </div>
                                 </List.Item>
-                            )}
+                            }}
                         />
                         <EditMarkModal
                             visible={isModalVisible}

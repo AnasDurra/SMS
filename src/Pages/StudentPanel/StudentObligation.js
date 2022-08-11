@@ -49,7 +49,7 @@ function StudentOligation(props) {
             const user = props.user;
             values.student_id = user.data.id;
             props.sendObligation(values);
-            navigate('/student/objection');
+            navigate('/student/home');
         }
     }
 
