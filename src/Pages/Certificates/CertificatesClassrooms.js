@@ -33,6 +33,7 @@ function CertificatesClassrooms(props) {
         props.downloadResults({
             classroom_id: record.id,
             moderator_id: props.user.data.id,
+            name: record.name
         });
     }
 

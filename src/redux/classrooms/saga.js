@@ -24,6 +24,10 @@ const downloadResults = (payload) => {
     return AxiosInstance().post('classroom/result', payload);
 }
 
+const actualDownload = (payload) => {
+    return AxiosInstance().get('http://127.0.0.1:8000/results/' + payload.name + '.zip')
+}
+
 function* getClassroomsSaga() {
     try {
         const response = yield call(getClasrooms);
@@ -88,7 +92,7 @@ function* updateClassroomSaga({ payload }) {
 
 function* downloadResultsSaga({ payload }) {
     const response = yield call(downloadResults, payload);
-
+    // yield call(actualDownload, payload);
     yield call(handleResponse, 'Downloaded');
     yield put(actions.downloadResultsSuccess());
 }
