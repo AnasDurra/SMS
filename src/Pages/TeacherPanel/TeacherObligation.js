@@ -56,7 +56,6 @@ function TeacherOligation(props) {
                             }}
                             dataSource={obligations ?? []}
                             renderItem={(item) => {
-                                console.log(item);
                                 return <List.Item>
                                     <div style={{display:'flex', justifyContent:'space-between'}}>
                                     <Card 
