@@ -116,6 +116,7 @@ function BasicLayout(props) {
             <span>Dashboard</span>
           </Menu.Item>
 
+          {user && user.data.role === 0 ?
           <SubMenu
             key='sub1'
             title={
@@ -129,6 +130,7 @@ function BasicLayout(props) {
               <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
               : null : null}
           </SubMenu>
+          : null}
 
           <SubMenu
             key='sub3'

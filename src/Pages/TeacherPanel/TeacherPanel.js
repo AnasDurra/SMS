@@ -6,8 +6,8 @@ import { connect } from "react-redux";
 import * as teacherSubjectActions from '../../redux/teacherSubjects/actions';
 import * as teacherClassroomActions from '../../redux/teacherClassrooms/actions';
 import * as teacherActions from '../../redux/teachers/actions';
-import Spinner from '../../Components/Spinner';
 import { SearchOutlined } from "@ant-design/icons";
+import OtherSpinner from '../../Components/OtherSpinner';
 
 function TeacherPanel(props) {
     const navigate = useNavigate();
@@ -166,9 +166,9 @@ function TeacherPanel(props) {
                     />                
                 </Col>
                 </Row>
-                <Divider />
+                {/* <Divider /> */}
                 <Row justify="space-around" align="middle">
-                    <Col span={12}>
+                    <Col span={12} pull={5} style={{marginRight: '28px'}}>
                         <PageHeader title="Classrooms :" />
                         <Table
                             rowKey="id"
@@ -184,7 +184,7 @@ function TeacherPanel(props) {
                     </Col>
                 </Row>
             </div>
-            : <Spinner />)
+            : <OtherSpinner />)
 
     );
 }

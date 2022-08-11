@@ -93,11 +93,18 @@ function Admins(props) {
             render: (responsibilities) => (
                 <>
                     {responsibilities.map(c => {
-                        // let color = c.name.length > 5 ? 'geekblue' : 'green';
-                        let color = colors[Math.floor(Math.random() * colors.length)];
-                        if (c === 'loser') {
-                            color = 'volcano';
-                        }
+                        let color = 'yellow';
+                        if (c.responsibility_name == 'events')
+                            color = colors[0];
+                        else if (c.responsibility_name == 'transportation')
+                            color = colors[1];
+                        else if (c.responsibility_name == 'complaints')
+                            color = colors[2];
+                        else if (c.responsibility_name == 'library')
+                            color = colors[3];
+                        else if (c.responsibility_name == 'absents')
+                            color = colors[4];
+
                         return (
                             <Tag color={color} key={c.id}>
                                 {c.responsibility_name.toUpperCase()}

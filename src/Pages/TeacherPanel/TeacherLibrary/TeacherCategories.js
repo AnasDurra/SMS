@@ -2,7 +2,6 @@ import { Button, Input, Table, Typography, Space, PageHeader, Row, Col, Image } 
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import PageLabel from "../../../Components/PageLabel";
 import * as categoreisActions from '../../../redux/category/actions';
 import { SearchOutlined } from "@ant-design/icons";
 

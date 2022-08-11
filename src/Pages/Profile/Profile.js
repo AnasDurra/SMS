@@ -33,7 +33,7 @@ function Profile(props) {
                 <Col>
                     <Card style={{ width: 800, padding: "20px" }} hoverable>
                         <Row>
-                            <Col span={12}>
+                            <Col span={2}>
                                 <EditOutlined
                                     style={{ paddingLeft: '670px', fontSize: "20px" }}
                                     onClick={() => {

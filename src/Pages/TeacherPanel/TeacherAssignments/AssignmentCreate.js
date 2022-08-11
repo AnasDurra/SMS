@@ -33,24 +33,24 @@ function AssignmetsCreate(props) {
     }
 
     const onCreate = (values) => {
-            const user = props.user;
-            values.teacher_id = user.data.id;
-            values.date = values.date.format("YYYY-MM-DD");
-            props.addAssignment(values);
-            navigate('/assignments');
+        const user = props.user;
+        values.teacher_id = user.data.id;
+        values.date = values.date.format("YYYY-MM-DD");
+        props.addAssignment(values);
+        navigate('/assignments');
     }
-    
+
     const onChange = (date, dateString) => {
         setSelectedDate(date.format("YYYY-MM-DD"));
         //datee = date.format("YYYY-MM-DD")
     }
-    
-    return ( 
-            <div>
-                <PageHeader onBack={() => navigate('/assignments')} title="Assignment" />
-                <Row justify="space-around" align="middle">
-                    <Col span={10}>
-                        <Form
+
+    return (
+        <div>
+            <PageHeader onBack={() => navigate('/assignments')} title="Assignment" />
+            <Row justify="space-around" align="middle">
+                <Col span={10}>
+                    <Form
                         form={form}
                         layout="vertical"
                         name="addAssignment"
@@ -58,10 +58,10 @@ function AssignmetsCreate(props) {
                         wrapperCol={{
                             span: 20
                         }}
-                        >
-                            <Typography style={{ fontSize: '25px' }}>Add Assignment</Typography>
-                            <Divider />
-                            <Form.Item
+                    >
+                        <Typography style={{ fontSize: '25px' }}>Add Assignment</Typography>
+                        <Divider />
+                        <Form.Item
                             name="classroom_id"
                             label="Select Classroom :"
                             rules={[
@@ -70,24 +70,24 @@ function AssignmetsCreate(props) {
                                     message: 'Please Select a Classroom',
                                 },
                             ]}
-                            >
-                                <Select
+                        >
+                            <Select
                                 onSelect={() => getValues(form.getFieldsValue())}
-                                >
-                                    {teacherClassrooms.map(c => {
-                                        return (
-                                            <Option key={c.id} value={c.id}>{c.name}</Option>
-                                        );
-                                    })}
-                                </Select>
-                            </Form.Item>
-                            <Form.Item
+                            >
+                                {teacherClassrooms.map(c => {
+                                    return (
+                                        <Option key={c.id} value={c.id}>{c.name}</Option>
+                                    );
+                                })}
+                            </Select>
+                        </Form.Item>
+                        <Form.Item
                             name="title"
                             label="Title"
-                            >
-                                <Input placeholder="assignment title..." />
-                            </Form.Item>
-                            <Form.Item
+                        >
+                            <Input placeholder="assignment title..." />
+                        </Form.Item>
+                        <Form.Item
                             name="content"
                             label="Content"
                             rules={[
@@ -96,10 +96,10 @@ function AssignmetsCreate(props) {
                                     message: 'Please input the content of the assignment',
                                 },
                             ]}
-                            >
-                                <TextArea rows={4} placeholder="assignment content..."  />
-                            </Form.Item>
-                            <Form.Item
+                        >
+                            <TextArea rows={4} placeholder="assignment content..." />
+                        </Form.Item>
+                        <Form.Item
                             name="date"
                             label="Date"
                             rules={[
@@ -108,37 +108,40 @@ function AssignmetsCreate(props) {
                                     message: 'Please input the date of the assignment',
                                 },
                             ]}
-                            >
-                            
+                        >
+
                             <DatePicker
-                                //defaultValue={moment}
+                                disabledDate={(current) => {
+                                    let customDate = moment().format("YYYY-MM-DD");
+                                    return current && current < moment(customDate, "YYYY-MM-DD");
+                                }}
                                 onSelect={onChange}
                             />
-                            </Form.Item>
-                            <div style={{ height: '60px' }}></div>
-                            <Button
-                                type="primary"
-                                style={{
-                                    position: 'absolute',
-                                    right: '100px',
-                                    width: '110px'
-                                }}
-                                onClick={() => {
-                                    form
-                                        .validateFields()
-                                        .then((values) => {
-                                            onCreate(values);
-                                        })
-                                        .catch((info) => {
-                                            console.log('Validate Failed:', info);
-                                        });
-                                }}
-                            >Submit</Button>
-                            <div style={{ height: '60px' }}></div>
-                        </Form>
-                    </Col>
-                </Row>
-            </div>
+                        </Form.Item>
+                        <div style={{ height: '60px' }}></div>
+                        <Button
+                            type="primary"
+                            style={{
+                                position: 'absolute',
+                                right: '100px',
+                                width: '110px'
+                            }}
+                            onClick={() => {
+                                form
+                                    .validateFields()
+                                    .then((values) => {
+                                        onCreate(values);
+                                    })
+                                    .catch((info) => {
+                                        console.log('Validate Failed:', info);
+                                    });
+                            }}
+                        >Submit</Button>
+                        <div style={{ height: '60px' }}></div>
+                    </Form>
+                </Col>
+            </Row>
+        </div>
     );
 }
 
@@ -155,17 +158,17 @@ const mapDispatchToProps = dispatch => {
         getTeachers: () => {
             dispatch(
                 teacherActions.getTeachers()
-        )
+            )
         },
         getTeacherClassrooms: (payload) => {
             dispatch(
                 teacherClassroomActions.getTeacherClassrooms(payload)
-        )
+            )
         },
         addAssignment: (payload) => {
             dispatch(
                 assignmentActions.addAssignment(payload)
-        )
+            )
         },
     }
 }
