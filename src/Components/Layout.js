@@ -1,6 +1,6 @@
 import { React, useEffect, useState } from 'react';
 import { Badge, Image, Dropdown, Layout, Menu, Select, Typography } from 'antd';
-import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, ContainerOutlined, DashboardOutlined, DislikeOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
+import { BookOutlined, CalendarOutlined, CarOutlined, CheckCircleOutlined, CheckSquareOutlined, ContainerOutlined, DashboardOutlined, DislikeOutlined, DownCircleOutlined, FileExclamationOutlined, FormOutlined, GroupOutlined, IdcardOutlined, PartitionOutlined, PlaySquareOutlined, ReadOutlined, SolutionOutlined, TeamOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -117,20 +117,20 @@ function BasicLayout(props) {
           </Menu.Item>
 
           {user && user.data.role === 0 ?
-          <SubMenu
-            key='sub1'
-            title={
-              <span>
-                <UsergroupAddOutlined />
-                <span>Admins</span>
-              </span>
-            }>
-            <Menu.Item key='2' onClick={() => navigate('/admins')} >All Admins</Menu.Item>
-            {props.checkYear ? props.checkYear.result == 1 ?
-              <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
-              : null : null}
-          </SubMenu>
-          : null}
+            <SubMenu
+              key='sub1'
+              title={
+                <span>
+                  <UsergroupAddOutlined />
+                  <span>Admins</span>
+                </span>
+              }>
+              <Menu.Item key='2' onClick={() => navigate('/admins')} >All Admins</Menu.Item>
+              {props.checkYear ? props.checkYear.result == 1 ?
+                <Menu.Item key='3' onClick={() => navigate('/admin/create')} >Add Admin</Menu.Item>
+                : null : null}
+            </SubMenu>
+            : null}
 
           <SubMenu
             key='sub3'
@@ -269,6 +269,16 @@ function BasicLayout(props) {
             <span>
               <ContainerOutlined />
               <span>Certificates</span>
+            </span>
+          </Menu.Item>
+
+          <Menu.Item
+            key='24'
+            onClick={() => navigate('/tutorial')}
+          >
+            <span>
+              <PlaySquareOutlined />
+              <span>Tutorials</span>
             </span>
           </Menu.Item>
 

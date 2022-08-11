@@ -26,7 +26,7 @@ function TeacherTutorialDetalis(props) {
             id: record
         })
         navigate('/tutorials');
-        window.location.reload(true);
+        // window.location.reload(true);
     }
 
     return ( 

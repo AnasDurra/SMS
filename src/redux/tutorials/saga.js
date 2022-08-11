@@ -25,6 +25,10 @@ const editTutorial = (payload) => {
     return AxiosInstance().post('tutorials/update', payload);
 }
 
+const getClassTutorials = (payload) => {
+    return AxiosInstance().post('tutorials/class', payload);
+}
+
 const addTutorial = (payload) => {
     // return AxiosInstance().post('tutorials/add', payload);
     const token = authUtil();
@@ -102,19 +106,20 @@ function* viewTutorialSaga({ payload }) {
 }
 
 function* deleteTutorialSaga({ payload }) {
-    try {
+    // try {
         const response = yield call(deleteTutorial, payload);
+        console.log(response);
         yield call(handleResponse, 'Deleted');
         yield put(actions.deleteTutorialSuccess({
-            tutorials: response.data.data,
+            tutorial: response.data.data,
         }));
-    }
-    catch (error) {
-        yield call(handleError, error);
-        yield put(actions.deleteTutorialFailed({
-            error: error
-        }));
-    }
+    // }
+    // catch (error) {
+    //     yield call(handleError, error);
+    //     yield put(actions.deleteTutorialFailed({
+    //         error: error
+    //     }));
+    // }
 }
 
 function* editTutorialSaga({ payload }) {
@@ -127,6 +132,21 @@ function* editTutorialSaga({ payload }) {
     catch (error) {
         yield call(handleError, error);
         yield put(actions.editTutorialFailed({
+            error: error
+        }));
+    }
+}
+
+function* getClassTutorialsSaga({ payload }) {
+    try {
+        const response = yield call(getClassTutorials, payload);
+        yield put(actions.getClassTutorialsSuccess({
+            classTutorials: response.data.data,
+        }));
+    }
+    catch (error) {
+        yield call(handleError, error);
+        yield put(actions.getClassTutorialsFailed({
             error: error
         }));
     }
@@ -156,6 +176,10 @@ function* watchEditTutorial() {
     yield takeEvery(actionTypes.EDIT_TUTORIAL, editTutorialSaga);
 }
 
+function* watchGetClassTutorials() {
+    yield takeEvery(actionTypes.GET_CLASS_TUTORIALS, getClassTutorialsSaga);
+}
+
 function* TutorialssSaga() {
     yield all([
         fork(watchGetTeacherTutorials),
@@ -164,6 +188,7 @@ function* TutorialssSaga() {
         fork(watchViewTutorial),
         fork(watchDeleteTutorial),
         fork(watchEditTutorial),
+        fork(watchGetClassTutorials),
     ]);
 }
 

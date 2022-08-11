@@ -2,6 +2,7 @@ import * as actionTypes from './constants';
 
 const initialState = {
     tutorials: [],
+    classTutorials: [],
     loading: false,
     error: null
 }
@@ -19,10 +20,12 @@ const tutorialsReducer = (state = initialState, action) => {
             return { ...state, loading: true };
         case actionTypes.DELETE_TUTORIAL_SUCCESS:
             const deleteTutorial = action.payload.tutorial;
+            console.log(state.tutorials);
             return {
                 ...state,
                 loading: false,
-                tutorials: state.tutorials.filter(t => t.id !== deleteTutorial.id)
+                tutorials: state.tutorials.filter(t => t.id !== deleteTutorial.id),
+                classTutorials: state.classTutorials.filter(t => t.id !== deleteTutorial.id)
             };
         case actionTypes.DELETE_TUTORIAL_FAILED:
             return { ...state, loading: false, error: action.payload.error };
@@ -37,7 +40,7 @@ const tutorialsReducer = (state = initialState, action) => {
         case actionTypes.VIEW_TUTORIAL:
             return { ...state, loading: true };
         case actionTypes.VIEW_TUTORIAL_SUCCESS:
-            return { ...state, loading: false, tutorials: action.payload.tutorials };
+            return { ...state, loading: false };
         case actionTypes.VIEW_TUTORIAL_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
@@ -51,6 +54,13 @@ const tutorialsReducer = (state = initialState, action) => {
                 tutorials: state.tutorials.map(t => t.id === updatedTutorial.id ? updatedTutorial : t)
             };
         case actionTypes.EDIT_TUTORIAL_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
+        case actionTypes.GET_CLASS_TUTORIALS:
+            return { ...state, loading: true };
+        case actionTypes.GET_CLASS_TUTORIALS_SUCCESS:
+            return { ...state, loading: false, classTutorials: action.payload.classTutorials };
+        case actionTypes.GET_CLASS_TUTORIALS_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
         default:

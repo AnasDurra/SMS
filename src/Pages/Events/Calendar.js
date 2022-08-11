@@ -14,7 +14,7 @@ function Cale(props) {
     useEffect(() => {
         props.getEvents();
         props.check();
-    }, [])
+    }, []);
 
     const events = props.events;
 

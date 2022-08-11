@@ -6,6 +6,7 @@ import * as studentsActions from './../../redux/Students/actions';
 import { useLocation, useNavigate } from "react-router-dom";
 import { EditOutlined } from "@ant-design/icons";
 import AlertFeedback from "../../Components/AlertFeedback";
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
     {
@@ -36,6 +37,7 @@ function ParentDetails(props) {
 
     useEffect(() => {
         props.getStudents();
+        props.check();
     }, []);
 
     let students = [];
@@ -106,75 +108,105 @@ function ParentDetails(props) {
 
     return (
         (students.length !== 0 ?
-            <div>
-                <PageHeader title="Parent Info :" onBack={() => navigate(-1)} />
-                <Descriptions layout="vertical" bordered>
-                    <Descriptions.Item span={3} label="Name">
-                        <Typography.Text
-                            editable={{
-                                onChange: changeName,
-                                tooltip: 'click to edit name',
-                                icon: <EditOutlined />
-                            }}
-                        >
-                            {currentParent.name}
-                        </Typography.Text>
-                        {nameError ? <AlertFeedback
-                            message="name should only contain letters"
-                        /> : null}
-                    </Descriptions.Item>
-                    <Descriptions.Item span={3} label="Address">
-                        <Typography.Text
-                            editable={{
-                                onChange: changeAddress,
-                                tooltip: 'click to edit address',
-                                icon: <EditOutlined />
-                            }}
-                        >
-                            {currentParent.address}
-                        </Typography.Text>
-                        {addressError ? <AlertFeedback
-                            message="address should only contain letters"
-                        /> : null}
-                    </Descriptions.Item>
-                    <Descriptions.Item span={3} label="Phone Number">
-                        <Typography.Text
-                            editable={{
-                                onChange: changeNumber,
-                                tooltip: 'click to edit phone number',
-                                icon: <EditOutlined />
-                            }}
-                        >
-                            {currentParent.phone_num}
-                        </Typography.Text>
-                        {phoneError ? <AlertFeedback
-                            message="phone should only contain digits"
-                        /> : null}
-                    </Descriptions.Item>
-                    <Descriptions.Item span={3} label="Children">
-                        <Table
-                            rowKey="id"
-                            style={{ width: '50%', }}
-                            columns={columns}
-                            dataSource={studentsIds}
-                            pagination={false}
-                            onRow={(record) => {
-                                return {
-                                    onClick: event => toDetails(record)
-                                }
-                            }}
-                        />
-                    </Descriptions.Item>
+            (props.checkYear ? props.checkYear.result == 1 ?
+                <div>
+                    <PageHeader title="Parent Info :" onBack={() => navigate(-1)} />
+                    <Descriptions layout="vertical" bordered>
+                        <Descriptions.Item span={3} label="Name">
+                            <Typography.Text
+                                editable={{
+                                    onChange: changeName,
+                                    tooltip: 'click to edit name',
+                                    icon: <EditOutlined />
+                                }}
+                            >
+                                {currentParent.name}
+                            </Typography.Text>
+                            {nameError ? <AlertFeedback
+                                message="name should only contain letters"
+                            /> : null}
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Address">
+                            <Typography.Text
+                                editable={{
+                                    onChange: changeAddress,
+                                    tooltip: 'click to edit address',
+                                    icon: <EditOutlined />
+                                }}
+                            >
+                                {currentParent.address}
+                            </Typography.Text>
+                            {addressError ? <AlertFeedback
+                                message="address should only contain letters"
+                            /> : null}
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Phone Number">
+                            <Typography.Text
+                                editable={{
+                                    onChange: changeNumber,
+                                    tooltip: 'click to edit phone number',
+                                    icon: <EditOutlined />
+                                }}
+                            >
+                                {currentParent.phone_num}
+                            </Typography.Text>
+                            {phoneError ? <AlertFeedback
+                                message="phone should only contain digits"
+                            /> : null}
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Children">
+                            <Table
+                                rowKey="id"
+                                style={{ width: '50%', }}
+                                columns={columns}
+                                dataSource={studentsIds}
+                                pagination={false}
+                                onRow={(record) => {
+                                    return {
+                                        onClick: event => toDetails(record)
+                                    }
+                                }}
+                            />
+                        </Descriptions.Item>
+                    </Descriptions>
+                </div>
+                :
+                <div>
+                    <PageHeader title="Parent Info :" onBack={() => navigate(-1)} />
+                    <Descriptions layout="vertical" bordered>
+                        <Descriptions.Item span={3} label="Name">
+                            <Typography.Text>
+                                {currentParent.name}
+                            </Typography.Text>
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Address">
+                            <Typography.Text>
+                                {currentParent.address}
+                            </Typography.Text>
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Phone Number">
+                            <Typography.Text>
+                                {currentParent.phone_num}
+                            </Typography.Text>
+                        </Descriptions.Item>
+                        <Descriptions.Item span={3} label="Children">
+                            <Table
+                                rowKey="id"
+                                style={{ width: '50%', }}
+                                columns={columns}
+                                dataSource={studentsIds}
+                                pagination={false}
+                                onRow={(record) => {
+                                    return {
+                                        onClick: event => toDetails(record)
+                                    }
+                                }}
+                            />
+                        </Descriptions.Item>
+                    </Descriptions>
+                </div>
 
-                    <Descriptions.Item span={3} label="Username">
-                        {currentParent.username}
-                    </Descriptions.Item>
-
-                    <Descriptions.Item span={3} label="Password">
-                        {currentParent.password}
-                    </Descriptions.Item>
-                </Descriptions>
-            </div>
+                : null)
             : null)
     );
 }
@@ -183,6 +215,7 @@ const mapStateToProps = state => {
     return {
         parents: state.parentsReducer.parents,
         students: state.studentsReducer.students,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -201,6 +234,11 @@ const mapDispatchToProps = dispatch => {
         getStudents: () => {
             dispatch(
                 studentsActions.getStudents()
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         }
     }

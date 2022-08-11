@@ -87,23 +87,6 @@ const Tutorials = (props) => {
                 return record.name.toLowerCase().includes(value.toLowerCase());
             }
         },
-        // {
-        //     title: 'Actions',
-        //     key: 'editTutorial',
-        //     width: '15%',
-        //     render: (record) => (
-        //         <div>
-        //             <EditOutlined
-        //                 style={{ paddingLeft: '10px' }}
-        //                 onClick={() => handleEdit(record)} 
-        //             />
-        //             <DeleteOutlined
-        //                 style={{ paddingLeft: '10px' }}
-        //                 onClick={() => handleDelete(record)} 
-        //             />
-        //         </div>
-        //     )
-        // },
     ];
     return ( 
         <div>

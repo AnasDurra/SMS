@@ -216,16 +216,25 @@ function ClassDetails(props) {
         <PageHeader
           onBack={() => navigate(-1)}
           title={
-            <Typography.Title
-              editable={{
-                onChange: changeName,
-                tooltip: 'click to edit class name',
-                icon: <EditOutlined style={{ fontSize: '15px' }} />
-              }}
-              style={{ fontSize: '18px', marginTop: '10px' }}
-            >
-              {currentClass.name}
-            </Typography.Title>
+            (props.checkYear ? props.checkYear.result == 1 ?
+              <Typography.Title
+                editable={{
+                  onChange: changeName,
+                  tooltip: 'click to edit class name',
+                  icon: <EditOutlined style={{ fontSize: '15px' }} />
+                }}
+                style={{ fontSize: '18px', marginTop: '10px' }}
+              >
+                {currentClass.name}
+              </Typography.Title>
+              :
+              <Typography.Title
+                style={{ fontSize: '18px', marginTop: '10px' }}
+              >
+                {currentClass.name}
+              </Typography.Title>
+              :
+              null)
           } />
 
         <Table

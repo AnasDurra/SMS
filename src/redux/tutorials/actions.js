@@ -89,3 +89,18 @@ export const editTutorialFailed = (payload) => ({
     type: actionTypes.EDIT_TUTORIAL_FAILED,
     payload: payload
 })
+
+export const getClassTutorials = (payload) => ({
+    type: actionTypes.GET_CLASS_TUTORIALS,
+    payload: payload
+})
+
+export const getClassTutorialsSuccess = (payload) => ({
+    type: actionTypes.GET_CLASS_TUTORIALS_SUCCESS,
+    payload: payload
+})
+
+export const getClassTutorialsFailed = (payload) => ({
+    type: actionTypes.GET_CLASS_TUTORIALS_FAILED,
+    payload: payload
+})

@@ -1,10 +1,11 @@
 import { SearchOutlined } from "@ant-design/icons";
 import { Button, Descriptions, PageHeader, Table, Typography, Space, Input } from "antd";
-import React from "react";
+import React, { useEffect } from "react";
 import { connect } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import DeleteConfirm from "../../Components/DeleteConfirm";
 import * as busActions from '../../redux/buses/actions';
+import * as archiveActions from '../../redux/archive/actions';
 
 const columns = [
     {
@@ -84,6 +85,10 @@ function BusDetails(props) {
     const location = useLocation();
     const navigate = useNavigate();
 
+    useEffect(() => {
+        props.check();
+    }, []);
+
     const currentBus = location.state;
 
     let addresses = [];
@@ -132,30 +137,34 @@ function BusDetails(props) {
             </Descriptions>
 
             <div style={{ height: '30px' }}></div>
-            <Button
-                style={{ position: 'absolute', right: '240px', width: '80px' }}
-                type="primary"
-                onClick={() =>
-                    navigate('/buses/' + currentBus.id + '/edit',
-                        { state: currentBus }
-                    )
-                }
-            >
-                Edit
-            </Button>
-            <DeleteConfirm confirm={() => handleDelete(currentBus.id)}>
+            {props.checkYear ? props.checkYear.result == 1 ?
                 <Button
-                    style={{
-                        position: 'absolute',
-                        right: '100px',
-                        background: '#ff4c4c',
-                        borderColor: '#ff4c4c',
-                    }}
+                    style={{ position: 'absolute', right: '240px', width: '80px' }}
                     type="primary"
+                    onClick={() =>
+                        navigate('/buses/' + currentBus.id + '/edit',
+                            { state: currentBus }
+                        )
+                    }
                 >
-                    Delete Bus
+                    Edit
                 </Button>
-            </DeleteConfirm>
+                : null : null}
+            {props.checkYear ? props.checkYear.result == 1 ?
+                <DeleteConfirm confirm={() => handleDelete(currentBus.id)}>
+                    <Button
+                        style={{
+                            position: 'absolute',
+                            right: '100px',
+                            background: '#ff4c4c',
+                            borderColor: '#ff4c4c',
+                        }}
+                        type="primary"
+                    >
+                        Delete Bus
+                    </Button>
+                </DeleteConfirm>
+                : null : null}
             <div style={{ height: '50px' }}></div>
         </div>
     );
@@ -164,6 +173,7 @@ function BusDetails(props) {
 const mapStateToProps = state => {
     return {
         buses: state.busesReducer.buses,
+        checkYear: state.archiveReducer.check,
     }
 }
 
@@ -177,6 +187,11 @@ const mapDispatchToProps = dispatch => {
         deleteBus: (payload) => {
             dispatch(
                 busActions.deleteBus(payload)
+            )
+        },
+        check: () => {
+            dispatch(
+                archiveActions.checkActiveYear()
             )
         }
     }

@@ -78,6 +78,9 @@ import Profile from "./Pages/Profile/Profile";
 import TeacherTutorialDetalis from "./Pages/TeacherPanel/TeacherTutorials.js/TeacherTutorialDetalis";
 import Certificates from "./Pages/Certificates/Certificates";
 import CertificatesClassrooms from "./Pages/Certificates/CertificatesClassrooms";
+import AdminTutorials from "./Pages/AdminTutorials/AdminTutorials";
+import ClassTutorials from "./Pages/AdminTutorials/ClassTutorials";
+import ClassTutorialsDetails from "./Pages/AdminTutorials/ClassTutorialDetails";
 
 
 
@@ -155,6 +158,9 @@ function App(props) {
             <Route exact path="/import" element={<ImportStudents />} />
             <Route exact path="/certificates" element={<Certificates />} />
             <Route exact path="/certificates/class/:id" element={<CertificatesClassrooms />} />
+            <Route exact path="/tutorial" element={<AdminTutorials />} />
+            <Route exact path="/tutorial/:id" element={<ClassTutorials />} />
+            <Route exact path="/class/tutorial/:id" element={<ClassTutorialsDetails />} />
           </Route>
 
           <Route element={<ProtectedRoute isAllowed={!!user && (user.data.role === 2)} />} >

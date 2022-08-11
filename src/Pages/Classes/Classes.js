@@ -80,7 +80,7 @@ function Classes(props) {
     setIsModalVisible(false);
   }
 
-  const classes = props.classes
+  const classes = props.classes;
   return (
     (classes.length !== 0 ?
       <div>
