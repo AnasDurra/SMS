@@ -3,7 +3,7 @@ import { Modal, Form, Input } from 'antd';
 
 export default function EditProfileModal({ visible, onUpdate, onCancel, record }) {
     const [form] = Form.useForm();
-    console.log(record);
+
     return (
         <Modal
             visible={visible}

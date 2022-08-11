@@ -38,7 +38,6 @@ function StudentOligation(props) {
     }
     
     const onCreate = (values) => {
-        console.log(values);
         if(error) {
             notification.error({
                 message: 'Invalid Input',

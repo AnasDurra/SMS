@@ -1,4 +1,4 @@
-import {all, fork, takeEvery, call, put} from "redux-saga/effects";
+import { all, fork, takeEvery, call, put } from "redux-saga/effects";
 import * as actionTypes from './constants';
 import * as actions from './actions';
 import { handleError, handleResponse } from "../helpers";
@@ -27,11 +27,11 @@ function* getSubjectsSaga() {
             subjects: response.data
         }));
     } catch (error) {
-        yield put(actions.getSubjectsFailed({error: error}));
+        yield put(actions.getSubjectsFailed({ error: error }));
     }
 }
 
-function* addSubjectSaga({payload}) {
+function* addSubjectSaga({ payload }) {
     try {
         const response = yield call(addSubject, payload);
         yield call(handleResponse, 'Added');
@@ -39,7 +39,7 @@ function* addSubjectSaga({payload}) {
             subject: response.data.data
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.addSubjectFailed({
             error: error
@@ -47,7 +47,7 @@ function* addSubjectSaga({payload}) {
     }
 }
 
-function* deleteSubjectSaga({payload}) {
+function* deleteSubjectSaga({ payload }) {
     try {
         const response = yield call(deleteSubject, payload);
         yield call(handleResponse, 'Deleted');
@@ -55,7 +55,7 @@ function* deleteSubjectSaga({payload}) {
             subject: response.data.subject
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.deleteSubjectFailed({
             error: error
@@ -63,16 +63,15 @@ function* deleteSubjectSaga({payload}) {
     }
 }
 
-function* updateSubjectSaga({payload}) {
+function* updateSubjectSaga({ payload }) {
     try {
         const response = yield call(updateSubject, payload);
-        console.log(response);
         yield call(handleResponse, 'Updated');
         yield put(actions.updateSubjectSuccess({
             subject: response.data.data
         }))
     }
-    catch(error) {
+    catch (error) {
         yield call(handleError, error);
         yield put(actions.updateSubjectFailed({
             error: error

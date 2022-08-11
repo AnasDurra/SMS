@@ -44,11 +44,10 @@ const subjectsReducer = (state = initialState, action) => {
             return { ...state, loading: true };
         case actionTypes.UPDATE_SUBJECT_SUCCESS:
             const updatedSubject = action.payload.subject;
-            console.log(updatedSubject);
             return {
                 ...state,
                 subjects: state.subjects.map(s => {
-                    if(s.id === updatedSubject.id)
+                    if (s.id === updatedSubject.id)
                         return updatedSubject;
                     else
                         return s;

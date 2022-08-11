@@ -26,10 +26,7 @@ function CertificatesClassrooms(props) {
         ac = classRooms.filter(c => c.class_id == clas.id);
     }
 
-    console.log(ac);
-
     const handleDownload = (record) => {
-        console.log(record);
         props.downloadResults({
             classroom_id: record.id,
             moderator_id: props.user.data.id,

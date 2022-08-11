@@ -73,7 +73,6 @@ function Certificates(props) {
 
 
     const toDetails = (record) => {
-        console.log(record);
         navigate('/certificates/class/' + record.id, { state: record });
     }
 
