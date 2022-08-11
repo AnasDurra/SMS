@@ -318,11 +318,6 @@ function ChildrenDetails(props) {
                                     rowKey="id"
                                     columns={columns}
                                     dataSource={classroom.teacher_subject ?? []}
-                                    // onRow={(record) => {
-                                    //     return {
-                                    //         onClick: event => console.log(record)
-                                    //     }
-                                    // }}
                                     pagination={false}
                                 />
                             </Descriptions.Item>
@@ -336,11 +331,6 @@ function ChildrenDetails(props) {
                                     rowKey="id"
                                     columns={marksColumns}
                                     dataSource={props.marks ?? []}
-                                    // onRow={(record) => {
-                                    //     return {
-                                    //         onClick: event => console.log(record)
-                                    //     }
-                                    // }}
                                     pagination={false}
                                 />
                             </Descriptions.Item>

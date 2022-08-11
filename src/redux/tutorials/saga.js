@@ -72,7 +72,6 @@ function* getSubjectTutorialsSaga({ payload }) {
 function* addTutorialSaga({ payload }) {
     // try {
         const response = yield call(addTutorial, payload);
-        console.log(response.body);
         yield call(handleResponse, 'Added');
         window.location.reload(true);
         // yield put(actions.addTutorialSuccess({

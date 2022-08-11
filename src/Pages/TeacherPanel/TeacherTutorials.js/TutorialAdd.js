@@ -43,7 +43,6 @@ function TutorialAdd(props) {
         formData.append('subject_id', values.subject_id);
         formData.append('teacher_id', user.data.id);
 
-        console.log(values);
         if (!filee) {
             notification.error({
                 message: 'Unable To Add a Tutorial',

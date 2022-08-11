@@ -3,7 +3,7 @@ import { Modal, Form, Input } from 'antd';
 
 export default function UpdateSubjectModal({ visible, onUpdate, onCancel, record }) {
     const [form] = Form.useForm();
-    console.log(record);
+
     return (
         <Modal
             visible={visible}

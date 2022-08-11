@@ -34,8 +34,6 @@ function AssignmentEdit(props) {
     let updateAssignment = location.state;
     let selectedClassroom = teacherClassrooms.find(c => c.id === classroomId);
 
-    console.log(updateAssignment);
-
     const getValues = (values) => {
         setClassroomId(values.classroom_id);
     }

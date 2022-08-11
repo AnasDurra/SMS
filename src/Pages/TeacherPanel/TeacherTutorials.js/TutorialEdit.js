@@ -1,5 +1,5 @@
 import { Button, Col, Form, Input, message, notification, PageHeader, Row, Select, Upload } from "antd";
-import React, { useEffect , useState} from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as teacherSubjectActions from '../../../redux/teacherSubjects/actions';
@@ -43,12 +43,9 @@ function TutorialEdit(props) {
         values.class_id = currentTutorial.class.id;
         values.subject_id = currentTutorial.subject.id;
 
-        console.log(values);
         props.editTutorial(values);
-        // setTimeout(() => {
-            navigate('/tutorials');
-            window.location.reload(true);
-        // } , 100 );
+        navigate('/tutorials');
+        window.location.reload(true);
     }
 
     const handleSelectedClass = (value) => {
@@ -59,7 +56,7 @@ function TutorialEdit(props) {
         setSelectedSubject(value);
     }
 
-    return ( 
+    return (
         (teacherClassrooms ?
             <div>
                 <Row>
@@ -104,7 +101,7 @@ function TutorialEdit(props) {
                                     },
                                 ]}
                             >
-                                <TextArea row={4}/>
+                                <TextArea row={4} />
                             </Form.Item>
 
                             <Form.Item
@@ -180,7 +177,7 @@ function TutorialEdit(props) {
                     </Col>
                 </Row>
             </div>
-        : null)
+            : null)
     );
 }
 

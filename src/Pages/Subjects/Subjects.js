@@ -34,8 +34,6 @@ function Subjects(props) {
   }
 
   const onUpdate = (values) => {
-    console.log(values);
-    console.log(recordToUpdate);
     props.updateSubject({
       id: recordToUpdate.id,
       name: values.name

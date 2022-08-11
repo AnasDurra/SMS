@@ -36,7 +36,6 @@ function ClassroomsDetails(props) {
     let currentClassroom = null;
     if (classRooms) {
         currentClassroom = classRooms.find(c => c.id === location.state.id);
-        console.log(currentClassroom);
     }
     let roomClass = null; //the actual class
     if (classes && currentClassroom) {

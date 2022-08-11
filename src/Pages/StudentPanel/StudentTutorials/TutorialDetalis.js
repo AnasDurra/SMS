@@ -19,8 +19,6 @@ const TutorialDetails = (props) => {
     }, []);
 
     let currentTutorial = location.state
-        console.log(currentTutorial);
-    
 
     return ( 
         (currentTutorial !==0 ?

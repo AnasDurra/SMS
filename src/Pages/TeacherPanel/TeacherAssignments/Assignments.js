@@ -19,8 +19,6 @@ function Assignments(props) {
 
     const assignments = props.assignments;
 
-    console.log(assignments);
-
     const toEdit = (record) => {
         navigate('/assignment/' + record.id + '/edit', { state: record });
     }

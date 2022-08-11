@@ -104,11 +104,6 @@ function StudentMarks(props) {
                             style={{ width: '800px' }}
                             columns={marksColumns}
                             dataSource={props.marks ?? []}
-                            // onRow={(record) => {
-                            // return {
-                            //     onClick: event => console.log(record)
-                            //     }
-                            // }}
                             pagination={false}
                         />
                     </Col>

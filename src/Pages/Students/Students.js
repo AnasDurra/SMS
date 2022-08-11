@@ -101,7 +101,7 @@ function Students(props) {
       key: 'phoneNumber',
       width: '20%',
       onCell: (record, rowIndex) => {
-        // console.log(rowIndex);
+
       }
     }
   ];

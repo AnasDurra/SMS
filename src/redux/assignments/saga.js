@@ -41,7 +41,6 @@ function* getAssignmentsSaga ({payload}) {
 function* addAssignmentSaga ({payload}) {
     try {
         const response = yield call(addAssignment, payload);
-        console.log(response);
         yield put(actions.addAssignmentSuccess({
             assignment: response.data.data,
         }));

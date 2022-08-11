@@ -15,7 +15,6 @@ function Profile(props) {
     const currentUser = user.data;
     const [isUpdateModalVisible, setIsUpdateModalVisible] = useState(false);
     const [recordToUpdate, setRecordToUpdate] = useState(null);
-    console.log(currentUser);
 
     const onUpdate = (values) => {
         props.updateUser({
