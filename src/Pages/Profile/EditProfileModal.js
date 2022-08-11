@@ -7,7 +7,7 @@ export default function EditProfileModal({ visible, onUpdate, onCancel, record }
     return (
         <Modal
             visible={visible}
-            title="Update Subject"
+            title="Update Profile"
             okText="Submit"
             cancelText="Cancel"
             onCancel={onCancel}

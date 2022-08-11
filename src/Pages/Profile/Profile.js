@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import Spinner from "../../Components/Spinner";
-import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined} from '@ant-design/icons';
-import * as usreActions from '../../redux/user/actions';
+import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined } from '@ant-design/icons';
+import * as userActions from '../../redux/user/actions';
 import EditProfileModal from "./EditProfileModal";
 
 function Profile(props) {
@@ -24,9 +24,10 @@ function Profile(props) {
             password: values.password
         });
         setIsUpdateModalVisible(false);
+        navigate('/login')
     }
 
-    return ( 
+    return (
         <div>
             <Row justify="space-around">
                 <Col>
@@ -36,8 +37,8 @@ function Profile(props) {
                                 <EditOutlined
                                     style={{ paddingLeft: '670px', fontSize: "20px" }}
                                     onClick={() => {
-                                    setRecordToUpdate(currentUser);
-                                    setIsUpdateModalVisible(true);
+                                        setRecordToUpdate(currentUser);
+                                        setIsUpdateModalVisible(true);
                                     }}
                                 />
                             </Col>
@@ -47,7 +48,7 @@ function Profile(props) {
                             <Image
                                 width={200}
                                 preview={false}
-                                style={{ borderRadius: "50%"}}
+                                style={{ borderRadius: "50%" }}
                                 src="/profile2.jpg"
                             />
                         </Row>
@@ -58,48 +59,48 @@ function Profile(props) {
                                     <Typography.Title level={2}>
                                         {currentUser.name}
                                     </Typography.Title>
-                                } 
+                                }
                             />
                         </Row>
 
                         <Row justify="space-around">
                             <div>
-                                <Typography.Title 
-                                level={5}
+                                <Typography.Title
+                                    level={5}
                                 >
-                                    <UserOutlined style={{paddingRight: "10px"}}/>
+                                    <UserOutlined style={{ paddingRight: "10px" }} />
                                     User Name : {currentUser.username}
                                 </Typography.Title>
 
-                                <Typography.Title 
-                                level={5}
+                                <Typography.Title
+                                    level={5}
                                 >
-                                    <NumberOutlined style={{paddingRight: "10px"}}/>
+                                    <NumberOutlined style={{ paddingRight: "10px" }} />
                                     Password : {currentUser.password}
                                 </Typography.Title>
 
-                                <Typography.Title 
-                                level={5}
+                                <Typography.Title
+                                    level={5}
                                 >
-                                    <PhoneOutlined style={{paddingRight: "10px"}}/>
+                                    <PhoneOutlined style={{ paddingRight: "10px" }} />
                                     Phone : {currentUser.phone_num}
                                 </Typography.Title>
 
-                                <Typography.Title 
-                                level={5}
+                                <Typography.Title
+                                    level={5}
                                 >
-                                    <HomeOutlined  style={{paddingRight: "10px"}}/>
+                                    <HomeOutlined style={{ paddingRight: "10px" }} />
                                     Address : {currentUser.address}
                                 </Typography.Title>
 
                                 <EditProfileModal
-                                visible={isUpdateModalVisible}
-                                onUpdate={onUpdate}
-                                onCancel={() => {
-                                    setRecordToUpdate(null);
-                                    setIsUpdateModalVisible(false);
-                                }}
-                                record={recordToUpdate}
+                                    visible={isUpdateModalVisible}
+                                    onUpdate={onUpdate}
+                                    onCancel={() => {
+                                        setRecordToUpdate(null);
+                                        setIsUpdateModalVisible(false);
+                                    }}
+                                    record={recordToUpdate}
                                 />
                             </div>
                         </Row>
@@ -118,11 +119,11 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
-        // updateUser: (payload) => {
-        //     dispatch(
-        //         usreActions.updateUser(payload)
-        //     )
-        // }
+        updateUser: (payload) => {
+            dispatch(
+                userActions.updateUser(payload)
+            )
+        }
     }
 }
 

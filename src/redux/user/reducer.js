@@ -25,6 +25,14 @@ const userReducer = (state = initialState, action) => {
         case actionTypes.USER_LOG_OUT_FAILED:
             return { ...state, loading: false, error: action.payload.error };
 
+        case actionTypes.USER_UPDATE:
+            return { ...state, loading: true };
+        case actionTypes.USER_UPDATE_SUCCESS:
+            localStorage.removeItem('user');
+            return { ...state, loading: false, user: null };
+        case actionTypes.USER_UPDATE_FAILED:
+            return { ...state, loading: false, error: action.payload.error };
+
 
         default:
             return state;

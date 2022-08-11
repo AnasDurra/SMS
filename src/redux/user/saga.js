@@ -59,7 +59,7 @@ function* updateUserSaga({payload}) {
         const response = yield call(updateUser, payload);
         yield call(handleResponse, 'Updated');
         yield put(actions.updateUserSuccess({
-            user: response.data,
+            user: response.data.data,
         }));
     }
     catch(error) {
