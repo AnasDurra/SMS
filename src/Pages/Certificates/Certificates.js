@@ -10,8 +10,8 @@ import * as classesActions from '../../redux/classes/actions';
 const classesColumns = [
     {
         title: 'Class Name',
-        dataIndex: 'name', //which attribute to show from the object
-        key: 'className', //column id
+        dataIndex: 'name',
+        key: 'className',
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
             return (
                 <div style={{ padding: 8 }}>

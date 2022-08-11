@@ -9,11 +9,11 @@ function LogIn(props) {
     const [form] = Form.useForm();
     const navigate = useNavigate();
 
-    // useEffect(() => {
-    //     props.getYears();
-    //     props.getActiveYear();
-    //     props.check();
-    // }, []);
+    useEffect(() => {
+        props.getYears();
+        props.getActiveYear();
+        props.check();
+    }, []);
 
     const onFinish = (values) => {
         props.logIn(values);
@@ -21,10 +21,10 @@ function LogIn(props) {
             document.addEventListener('logged', function (event) {
                 const user = event.detail;
                 if (user.data.role === 0 || user.data.role === 1) {
-                    setTimeout(() => {
-                        window.location.reload(true);
+                    // setTimeout(() => {
+                        // window.location.reload(true);
                         navigate('/dashboard');
-                    }, 0.00000000000000000000000000000000000000001);
+                    // }, 0.00000000000000000000000000000000000000001);
                 }
                 else if (user.data.role === 2) {
                     navigate('/teacher/home');

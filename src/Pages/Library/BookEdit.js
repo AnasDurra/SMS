@@ -1,10 +1,9 @@
-import { Button, Col, Divider, Form, Input, message, PageHeader, Row, Select, Upload } from "antd";
+import { Button, Col, Form, Input, PageHeader, Row, Select } from "antd";
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import * as categoreisActions from '../../redux/category/actions';
 import * as booksActions from '../../redux/books/actions';
-import { UploadOutlined } from "@ant-design/icons";
 
 function BookEdit(props) {
 
@@ -15,7 +14,7 @@ function BookEdit(props) {
 
     const currentBook = location.state;
     let bookCategories = [];
-    currentBook.categories.map(c => 
+    currentBook.categories.map(c =>
         bookCategories = bookCategories.concat(c.id)
     );
 
@@ -28,17 +27,14 @@ function BookEdit(props) {
     const onEdit = (values) => {
         const formData = new FormData();
         formData.append('name', values.name);
-        values.categories_id.map(c => 
+        values.categories_id.map(c =>
             formData.append('categories_id[]', c)
         );
         formData.append('id', currentBook.id);
 
         values.id = currentBook.id;
         props.editBook(values);
-        // setTimeout(() => {
-            navigate('/books');
-            // window.location.reload(true);
-        // } , 100 );
+        navigate('/books');
     }
     return (
         (categories ?
@@ -56,7 +52,6 @@ function BookEdit(props) {
                                 span: 14
                             }}
                         >
-                            {/* <Divider /> */}
                             <Form.Item
                                 initialValue={currentBook.name}
                                 name="name"

@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Form, Input, Button, Space, Typography, Row, Col, Select, PageHeader } from 'antd';
+import { Form, Button, Space, Typography, Row, Col, Select, PageHeader } from 'antd';
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -65,7 +65,6 @@ function Schedule(props) {
                 <PageHeader title="Create Schedule" onBack={() => navigate(-1)} />
                 <div style={{ height: '20px' }} ></div>
                 <Form.Item
-                    // label="Sunday"
                     name="sunday"
                 >
                     <Row>
@@ -115,7 +114,6 @@ function Schedule(props) {
 
 
                 <Form.Item
-                    // label="Monday"
                     name="monday"
                 >
                     <Row>
@@ -163,7 +161,6 @@ function Schedule(props) {
                 </Form.Item>
 
                 <Form.Item
-                    // label="Tuesday"
                     name="tuesday"
                 >
                     <Row>
@@ -211,8 +208,6 @@ function Schedule(props) {
                 </Form.Item>
 
                 <Form.Item
-                    // label="Wednesday"
-                    name="wednesday"
                 >
                     <Row>
                         <Col offset={4} span={4}  >
@@ -259,7 +254,6 @@ function Schedule(props) {
                 </Form.Item>
 
                 <Form.Item
-                    // label="Thursday"
                     name="thursday"
                 >
                     <Row>

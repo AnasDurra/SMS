@@ -69,8 +69,6 @@ const columns = [
 
 const addressColumns = [
     {
-        // title: 'Student Name',
-        // dataIndex: ['user', 'name'],
         key: 'studentName',
         sorter: (a, b) => a.name.length - b.name.length,
         sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default

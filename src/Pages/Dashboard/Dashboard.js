@@ -2,7 +2,7 @@ import { CarOutlined, PartitionOutlined, SolutionOutlined, TeamOutlined } from "
 import { Card, Col, Divider, PageHeader, Row, Statistic } from "antd";
 import { React, useEffect } from "react";
 import { connect } from "react-redux";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import * as dashboardActions from '../../redux/dashboard/actions';
 import Spinner from '../../Components/Spinner';
 
@@ -32,10 +32,7 @@ function Dashboard(props) {
                                 title="Classrooms"
                                 prefix={<PartitionOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.classrooms_count_current_year}
-                                // precision={2}
                                 valueStyle={{ color: '#3f8600' }}
-                            // prefix={<ArrowUpOutlined />}
-                            // suffix="classrooms"
                             />
                         </Card>
                     </Col>
@@ -46,10 +43,7 @@ function Dashboard(props) {
                                 title="Teachers"
                                 prefix={<SolutionOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.teachers_count_current_year}
-                                // precision={2}
                                 valueStyle={{ color: '#3f8600' }}
-                            // prefix={<ArrowUpOutlined />}
-                            // suffix="classrooms"
                             />
                         </Card>
                     </Col>
@@ -63,10 +57,7 @@ function Dashboard(props) {
                                 prefix={<TeamOutlined style={{ marginRight: '5px' }} />}
                                 value={props.statistics.full_to_empty.occupied_seats}
                                 suffix={'/ ' + props.statistics.full_to_empty.full_capacity}
-                                // precision={2}
                                 valueStyle={{ color: '#3f8600' }}
-                            // prefix={<ArrowUpOutlined />}
-                            // suffix="classrooms"
                             />
                         </Card>
                     </Col>
@@ -84,7 +75,6 @@ function Dashboard(props) {
 
 
                     <Col span={25}>
-                        {/* <ResponsiveContainer width="100%" height="100%"> */}
                         <Col>
                             <PageHeader style={{ fontSize: '50px' }} title="Students : " />
                         </Col>
@@ -107,7 +97,6 @@ function Dashboard(props) {
                             <CartesianGrid strokeDasharray="3 3" />
                             <Bar dataKey="count" fill="#8884d8" background={{ fill: '#eee' }} />
                         </BarChart>
-                        {/* </ResponsiveContainer> */}
                     </Col>
 
                 </Row>

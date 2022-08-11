@@ -1,4 +1,4 @@
-import { Button, Col, Divider, Form, Input, message, notification, PageHeader, Row, Select, Upload } from "antd";
+import { Button, Col, Form, Input, notification, PageHeader, Row, Select, Upload } from "antd";
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
@@ -24,7 +24,6 @@ function BookAdd(props) {
         const formData = new FormData();
         formData.append('file', filee);
         formData.append('name', values.name);
-        // formData.append('categories_id[]', values.categories_id);
         values.categories_id.map(c =>
             formData.append('categories_id[]', c)
         );
@@ -32,16 +31,13 @@ function BookAdd(props) {
         if (!filee) {
             notification.error({
                 message: 'Unable To Add a Book',
-                description: 'you need to select a book to upload' ,
+                description: 'you need to select a book to upload',
                 placement: 'bottomRight'
             })
         }
         else {
             props.addBook(formData);
-            // setTimeout(() => {
-                navigate('/books');
-                // window.location.reload(true);
-            // }, 100);
+            navigate('/books');
         }
 
     }

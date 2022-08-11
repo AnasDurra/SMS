@@ -109,7 +109,6 @@ function CategoryDetails(props) {
             render: (_, { categories }) => (
                 <>
                     {categories.map(c => {
-                        // let color = c.name.length > 5 ? 'geekblue' : 'green';
                         let color = colors[Math.floor(Math.random() * colors.length)];
                         if (c === 'loser') {
                             color = 'volcano';

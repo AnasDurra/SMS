@@ -111,7 +111,6 @@ function Admins(props) {
             title: 'Actions',
             key: 'actions',
             render: (record) => {
-                console.log(record);
                 return (
                     <div>
                         {record.role != 0 ?
@@ -124,11 +123,9 @@ function Admins(props) {
                                 }}
                             />
                             : null}
-                        {record.role != 0 ?
-                            <EditOutlined
-                                onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
-                            />
-                            : null}
+                        <EditOutlined
+                            onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
+                        />
                     </div>
                 )
             }

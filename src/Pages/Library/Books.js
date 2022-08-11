@@ -128,7 +128,6 @@ function Books(props) {
     ];
 
     return (
-        // (!props.loading ? 
         (!props.loading ?
             <div>
                 <PageHeader title='Books' />
@@ -148,7 +147,6 @@ function Books(props) {
                 <div style={{ height: '100px' }}></div>
             </div>
             : <Spinner />)
-            // : <Skeleton)
     );
 }
 

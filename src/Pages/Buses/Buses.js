@@ -11,8 +11,6 @@ const columns = [
         title: 'Bus Name',
         dataIndex: 'name',
         key: 'busName',
-        //   sorter: (a, b) => a.name.length - b.name.length,
-        //   sortDirections: ['ascend', 'descend', 'ascend'] //To prevent going to default
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
             return (
                 <div style={{ padding: 8 }}>
