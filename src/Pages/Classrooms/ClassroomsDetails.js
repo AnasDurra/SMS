@@ -279,7 +279,7 @@ function ClassroomsDetails(props) {
                             onRow={(record) => {
                                 return {
                                     onClick: event => {
-                                        navigate('/students/' + record.user_id, { state: record.student })
+                                        navigate('/students/' + record.id, { state: record })
                                     }
                                 }
                             }}

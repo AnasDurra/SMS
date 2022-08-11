@@ -21,6 +21,8 @@ function Complains(props) {
     const parents = props.parents;
     const admins = props.admins;
 
+    console.log(complains);
+
     let columns = [];
     if (parents) {
         columns = [
@@ -120,7 +122,7 @@ function Complains(props) {
     }
 
     return (
-        (complains.length !== 0 ?
+        (!props.loading ?
             <div>
                 <PageHeader title="Complains" />
                 <Table
@@ -144,6 +146,7 @@ const mapStateToProps = state => {
         parents: state.parentsReducer.parents,
         user: state.userReducer.user,
         admins: state.adminsReducer.admins,
+        loading: state.complainsReducer.loading
     }
 }
 

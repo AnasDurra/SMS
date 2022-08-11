@@ -69,10 +69,6 @@ function TeacherDetails(props) {
                             pagination={false}
                         />
                     </Descriptions.Item>
-
-                    <Descriptions.Item span={3} label="Username">{currentTeacher.username}</Descriptions.Item>
-                    <Descriptions.Item span={3} label="Password">{currentTeacher.password}</Descriptions.Item>
-
                 </Descriptions>
 
                 <div style={{ height: '30px' }}></div>

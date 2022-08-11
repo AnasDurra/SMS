@@ -73,11 +73,12 @@ const addressColumns = [
         key: 'studentName',
         sorter: (a, b) => a.name.length - b.name.length,
         sortDirections: ['ascend', 'descend', 'ascend'], //To prevent going to default
-        render: (record) => (
-            <Typography>
-                {record}
-            </Typography>
-        )
+        // render: (record) => (
+        //     <Typography>
+        //         {record}
+        //     </Typography>
+        // )
+        dataIndex: 'address'
     },
 ];
 
@@ -94,7 +95,9 @@ function BusDetails(props) {
     let addresses = [];
     currentBus.students.map(s => {
         if (!addresses.find(a => a === s.user.address)) {
-            addresses = addresses.concat(s.user.address);
+            addresses = addresses.concat({
+                address: s.user.address 
+            });
         }
     })
 
@@ -111,10 +114,10 @@ function BusDetails(props) {
             <Descriptions layout="vertical" bordered>
                 <Descriptions.Item span={3} label="Bus Name">{currentBus.name}</Descriptions.Item>
                 <Descriptions.Item span={3} label="Capacity">{currentBus.capacity}</Descriptions.Item>
-                <Descriptions.Item span={3} label="Address">
+                <Descriptions.Item span={3} label="Addresses">
                     <Table
                         showHeader={false}
-                        rowKey="user_id"
+                        rowKey="address"
                         style={{ width: '70%', }}
                         columns={addressColumns}
                         dataSource={addresses ?? []}

@@ -107,6 +107,8 @@ function StudentDetails(props) {
         studentParent = parents.find(p => p.id === currentStudent.parent.user_id);
     }
 
+
+
     return (
         (currentStudent && studentParent ?
             <div>
