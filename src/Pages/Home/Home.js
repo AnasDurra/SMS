@@ -1,6 +1,6 @@
 import { React, useState } from 'react';
-import { Layout, Row, Col, Typography, Button, Divider, Anchor } from 'antd';
-import { CarOutlined, BookOutlined, CalendarOutlined, DislikeOutlined, ScheduleOutlined, FileExclamationOutlined, FileDoneOutlined, YoutubeOutlined, HomeOutlined, LinkedinOutlined, FacebookOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
+import { Layout, Row, Col, Typography, Button, Divider, Anchor, Image } from 'antd';
+import { CarOutlined, BookOutlined, CalendarOutlined, DislikeOutlined, SnippetsOutlined, FileExclamationOutlined, FileDoneOutlined, YoutubeOutlined, HomeOutlined, LinkedinOutlined, FacebookOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import TextArea from 'antd/lib/input/TextArea';
 
@@ -51,29 +51,20 @@ function Home() {
                         <Row gutter={[32, 48]}>
                             <Col span={6}>
                                 <Title level={4}>
-                                    <CarOutlined /><br />
-                                    Transportation
-                                </Title>
-                                <Text>
-                                This system has a location for each student and parents can edit their location???.
-                                </Text>
-                            </Col>
-                            <Col span={6}>
-                                <Title level={4}>
                                     <BookOutlined /><br />
                                     Library
                                 </Title>
                                 <Text>
-                                ???.
+                                Admin can upload different categories of books then teacher and student can download it.
                                 </Text>
                             </Col>
                             <Col span={6}>
                                 <Title level={4}>
-                                    <CalendarOutlined /><br />
-                                    Events
+                                    <CarOutlined /><br />
+                                    Transportation
                                 </Title>
                                 <Text>
-                                We welcome you online students and their parents to our beautiful school.
+                                This system has a location for each student and admin can distribute the students to bus supervisors by region.
                                 </Text>
                             </Col>
                             <Col span={6}>
@@ -82,28 +73,19 @@ function Home() {
                                     Complains
                                 </Title>
                                 <Text>
-                                Export many important complains like complains of a teacher or schedule.
-                                </Text>
-                            </Col>
-
-                            <Col span={6}>
-                                <Title level={4}>
-                                    <ScheduleOutlined /><br />
-                                    Schedule
-                                </Title>
-                                <Text>
-                                Each class has a weekly schedule details can be updated by managers.
+                                Send many important complains like complains of a teacher or schedule.
                                 </Text>
                             </Col>
                             <Col span={6}>
                                 <Title level={4}>
                                     <FileExclamationOutlined /><br />
-                                    Marks Obligation
+                                    Marks Objection
                                 </Title>
                                 <Text>
-                                Students can send an obligation of a mark and the teacher can edit mark or reject it.
+                                Students can make an objection for their marks.
                                 </Text>
                             </Col>
+
                             <Col span={6}>
                                 <Title level={4}>
                                     <FileDoneOutlined /><br />
@@ -119,7 +101,25 @@ function Home() {
                                     Tutorials
                                 </Title>
                                 <Text>
-                                Teachers can upload a videos like a course about their subjects.
+                                Teachers can upload videos explaining some ideas for their subjects.
+                                </Text>
+                            </Col>
+                            <Col span={6}>
+                                <Title level={4}>
+                                    <SnippetsOutlined /><br />
+                                    Certificates
+                                </Title>
+                                <Text>
+                                Admin can make a certificates for each class.
+                                </Text>
+                            </Col>
+                            <Col span={6}>
+                                <Title level={4}>
+                                    <CalendarOutlined /><br />
+                                    Events
+                                </Title>
+                                <Text>
+                                Admin can put special events for school with dates.
                                 </Text>
                             </Col>
                         </Row>
@@ -130,7 +130,14 @@ function Home() {
                 <div className='contact-us'>
                 <Row gutter={[16, 16]}>
                     <Col span={8}>
-                    <Title level={4}> <HomeOutlined /> SMS</Title>
+                    <Title level={4}> 
+                        <Image
+                                preview={false}
+                                width={80}
+                                src="/brighttt.png"
+                        />
+                        Bright System
+                    </Title>
                     <Text>
                         Contact us with phone number or email.
                     </Text>
@@ -143,15 +150,15 @@ function Home() {
                         </Button><br />
                         <Button type="text">
                             <MailOutlined />
-                            SMS@yahoo.com
+                            birght@gmail.com
                         </Button><br />
                         <Button type="text">
                             <FacebookOutlined />
-                            School
+                            Bright System
                         </Button><br />
                         <Button type="text">
                             <LinkedinOutlined />
-                            SMS
+                            BrightSystem
                         </Button>
                     </Col>
                     <Col span={8}>
@@ -166,7 +173,7 @@ function Home() {
                 
                 <Footer style={{textAlign: 'center', background: 'rgba(117,149,168,0.01)'}}>
                 <Divider />
-                    Created by SMS team 2022 © All rights reserved
+                    Created by Bright team 2022 © All rights reserved
                 </Footer>
             </div>
         </Layout>
@@ -174,4 +181,5 @@ function Home() {
 }
 
 export default Home;
+
 
