@@ -8,68 +8,6 @@ import * as classRoomsActions from './../../redux/classrooms/actions';
 import * as archiveActions from '../../redux/archive/actions';
 import * as classActions from '../../redux/classes/actions';
 
-const columns = [
-  {
-    title: 'Name',
-    dataIndex: 'name',
-    key: 'classroomName',
-    sorter: (a, b) => a.name.length - b.name.length,
-    sortDirections: ['ascend', 'descend', 'ascend'],
-    filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
-      return (
-        <div style={{ padding: 8 }}>
-          <Input
-            style={{ marginBottom: 8, display: 'block' }}
-            placeholder="Search..."
-            value={selectedKeys[0]}
-            onChange={(e) => {
-              setSelectedKeys(e.target.value ? [e.target.value] : []);
-              confirm({ closed: false });
-            }}
-            onPressEnter={() => {
-              confirm();
-            }}
-            onBlur={() => {
-              confirm();
-            }}
-          />
-          <Space>
-            <Button
-              size="small"
-              style={{ width: 90 }}
-              type="primary"
-              onClick={() => confirm()}
-              icon={<SearchOutlined />}
-            >
-              Search
-            </Button>
-            <Button
-              size="small"
-              style={{ width: '90px' }}
-              onClick={() => clearFilters({ confirm: true, closed: false })}
-            >
-              Reset
-            </Button>
-          </Space>
-        </div>
-      )
-    },
-    filterIcon: () => {
-      return <SearchOutlined />
-    },
-    onFilter: (value, record) => {
-      return record.name.toLowerCase().includes(value.toLowerCase());
-    }
-  },
-  {
-    title: 'Capacity',
-    dataIndex: 'capacity',
-    key: 'capacity',
-    width: '20%',
-  }
-];
-
-
 function Classrooms(props) {
   const navigate = useNavigate();
 
@@ -81,9 +19,91 @@ function Classrooms(props) {
 
   const classRooms = props.classrooms;
 
+  console.log(classRooms);
+
   const toDetails = (record) => {
     navigate('/classrooms/' + record.id, { state: record });
   }
+
+  let filterValues = [];
+
+  if (props.classes.length != 0) {
+    props.classes.map((c) => {
+      let a = c.name.split(" ");
+      filterValues = filterValues.concat({
+        text: c.name,
+        value: a[0]
+      })
+    });
+  }
+
+  const columns = [
+    {
+      title: 'Name',
+      dataIndex: 'name',
+      key: 'classroomName',
+      sorter: (a, b) => a.name.length - b.name.length,
+      sortDirections: ['ascend', 'descend', 'ascend'],
+      filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
+        return (
+          <div style={{ padding: 8 }}>
+            <Input
+              style={{ marginBottom: 8, display: 'block' }}
+              placeholder="Search..."
+              value={selectedKeys[0]}
+              onChange={(e) => {
+                setSelectedKeys(e.target.value ? [e.target.value] : []);
+                confirm({ closed: false });
+              }}
+              onPressEnter={() => {
+                confirm();
+              }}
+              onBlur={() => {
+                confirm();
+              }}
+            />
+            <Space>
+              <Button
+                size="small"
+                style={{ width: 90 }}
+                type="primary"
+                onClick={() => confirm()}
+                icon={<SearchOutlined />}
+              >
+                Search
+              </Button>
+              <Button
+                size="small"
+                style={{ width: '90px' }}
+                onClick={() => clearFilters({ confirm: true, closed: false })}
+              >
+                Reset
+              </Button>
+            </Space>
+          </div>
+        )
+      },
+      filterIcon: () => {
+        return <SearchOutlined />
+      },
+      onFilter: (value, record) => {
+        return record.name.toLowerCase().includes(value.toLowerCase());
+      }
+    },
+    {
+      title: 'Class Name',
+      dataIndex: ['class', 'name'],
+      key: 'className',
+      filters: filterValues,
+      onFilter: (value, record) => record.class.name.indexOf(value) !== -1,
+    },
+    {
+      title: 'Capacity',
+      dataIndex: 'capacity',
+      key: 'capacity',
+      width: '20%',
+    }
+  ];
 
   return (
     (
@@ -123,6 +143,7 @@ const mapStateToProps = state => {
   return {
     classrooms: state.classroomsReducer.classrooms,
     checkYear: state.archiveReducer.check,
+    classes: state.classesReducer.classes,
   }
 }
 
