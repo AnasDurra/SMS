@@ -85,7 +85,7 @@ function Parents(props) {
 
 
   return (
-    (parents.length !== 0 ?
+    (!props.loading ?
       <div>
         <PageHeader title='Parents' />
         <Table
@@ -107,6 +107,7 @@ function Parents(props) {
 const mapStateToProps = state => {
   return {
     parents: state.parentsReducer.parents,
+    loading: state.parentsReducer.loading,
   }
 }
 

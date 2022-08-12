@@ -117,6 +117,8 @@ function ClassroomCreate(props) {
         }
     }
 
+    console.log(selectedClass);
+
     return (
         (!props.noClasses && !props.noStudents && !props.noTeachers ?
             (classes.length !== 0 && students.length !== 0 && teachers.length !== 0 ?

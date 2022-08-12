@@ -20,6 +20,8 @@ function Dashboard(props) {
         })
     }
 
+    console.log(props.statistics);
+
     return (
         (props.statistics && yearsData.length != 0 ?
             <div>
@@ -79,7 +81,7 @@ function Dashboard(props) {
                             <PageHeader style={{ fontSize: '50px' }} title="Students : " />
                         </Col>
                         <BarChart
-                            width={1200}
+                            width={900}
                             height={400}
                             data={yearsData}
                             margin={{

@@ -20,6 +20,8 @@ function Admins(props) {
 
     const admins = props.admins;
 
+    console.log(admins);
+
     const columns = [
         {
             title: 'Name',
@@ -120,7 +122,7 @@ function Admins(props) {
             render: (record) => {
                 return (
                     <div>
-                        {record.role != 0 ?
+                        {props.checkYear ? props.checkYear.result == 1 ? record.role != 0 ?
                             <DeleteOutlined
                                 style={{ marginRight: '17px' }}
                                 onClick={() => {
@@ -129,10 +131,13 @@ function Admins(props) {
                                     })
                                 }}
                             />
-                            : null}
-                        <EditOutlined
-                            onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
-                        />
+                            : null : null : null}
+                        {props.checkYear ? props.checkYear.result == 1 ?
+
+                            <EditOutlined
+                                onClick={() => navigate('/admin/' + record.id + '/edit', { state: record })}
+                            />
+                            : null : null}
                     </div>
                 )
             }

@@ -19,8 +19,6 @@ function Classrooms(props) {
 
   const classRooms = props.classrooms;
 
-  console.log(classRooms);
-
   const toDetails = (record) => {
     navigate('/classrooms/' + record.id, { state: record });
   }
@@ -107,7 +105,7 @@ function Classrooms(props) {
 
   return (
     (
-      classRooms.length !== 0 ?
+      !props.loading ?
         <div>
           <PageHeader title='ClassRooms' />
           <Table
@@ -142,6 +140,7 @@ function Classrooms(props) {
 const mapStateToProps = state => {
   return {
     classrooms: state.classroomsReducer.classrooms,
+    loading: state.classroomsReducer.loading,
     checkYear: state.archiveReducer.check,
     classes: state.classesReducer.classes,
   }

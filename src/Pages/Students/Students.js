@@ -106,7 +106,7 @@ function Students(props) {
     }
   ];
   return (
-    (students.length !== 0 ?
+    (!props.loading ?
     <div>
       <PageHeader title='Students' />
       <Table
@@ -136,6 +136,7 @@ function Students(props) {
 const mapStateToProps = state => {
   return {
     students: state.studentsReducer.students,
+    loading: state.studentsReducer.loading,
     checkYear: state.archiveReducer.check,
     classes: state.classesReducer.classes,
   }

@@ -118,7 +118,6 @@ function StudentDetails(props) {
                     <Descriptions.Item span={3} label="Address">{currentStudent.address}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Phone Number">{currentStudent.phone_num}</Descriptions.Item>
                     <Descriptions.Item span={3} label="Class">{currentStudent.class.name}</Descriptions.Item>
-                    <Descriptions.Item span={3} label="Classroom">{currentStudent.classroom ? currentStudent.classroom.name : 'Not set yet.'}</Descriptions.Item>
                     <Descriptions.Item span={3} label={
                         <Row>
                             <Typography>
