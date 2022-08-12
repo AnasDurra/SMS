@@ -51,16 +51,16 @@ function Assignments(props) {
                                             hoverable
                                             title={
                                                 <Row>
-                                                    {/* <Typography>{item.title + ' (' + item.classroom.name + ')'}</Typography> */}
-                                                    <Typography>{item.title}</Typography>
+                                             {/* <Typography>{item.title + ' (' + item.classroom.name + ')'}</Typography> */}
+                                                <Typography>{item.title}</Typography>
                                                     <Col offset={9}>
                                                         <Typography style={{ fontSize: '12px', marginLeft: '60px', marginTop: '5px' }} >{item.date}</Typography>
                                                     </Col>
                                                     <Col span={24}>
-                                                        <Typography>{'Classroom: ' + item.classroom.name}</Typography>
+                                                    <Typography>{'Classroom: ' + item.classroom.name}</Typography>
                                                     </Col>
                                                 </Row>
-                                            }>
+                                        }>
                                             {item.content}
                                         </Card>
                                     </div>
@@ -68,20 +68,6 @@ function Assignments(props) {
                             )}
                         />
                     </Col>
-                </Row>
-                <Row>
-                    {/* <Col>
-                    <div style={{ height: '40px' }}></div>
-                        <Button
-                            type="primary"
-                            style={{
-                                position: 'absolute',
-                                width: '150px',
-                            }}
-                            onClick={() => navigate('/assignments/create')}
-                        >Add Assignment</Button>
-                    <div style={{ height: '200px' }}></div>
-                </Col> */}
                 </Row>
                 <div style={{ height: '400px' }}></div>
             </div>

@@ -41,7 +41,8 @@ function AssignmentEdit(props) {
     const onEdit = (values) => {
         const user = props.user;
         values.teacher_id = user.data.id;
-        values.date = values.date.format("YYYY-MM-DD");
+        //values.date = values.date.format("YYYY-MM-DD");
+        values.date = selectedDate;
 
         values.id = updateAssignment.id;
         props.updateAssignment(values);
@@ -122,10 +123,7 @@ function AssignmentEdit(props) {
                         >
 
                             <DatePicker
-                                disabledDate={(current) => {
-                                    let customDate = moment().format("YYYY-MM-DD");
-                                    return current && current < moment(customDate, "YYYY-MM-DD");
-                                }}
+                                //defaultValue={moment}
                                 onSelect={onChange}
                             />
                         </Form.Item>

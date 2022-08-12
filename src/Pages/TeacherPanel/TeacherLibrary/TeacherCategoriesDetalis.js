@@ -1,4 +1,4 @@
-import { Button, Input, PageHeader, Table, Tag, Space } from 'antd';
+import { Button, Input, PageHeader, Table, Tag, Space, Row, Col, Image } from 'antd';
 import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -128,13 +128,24 @@ function CategoryDetails(props) {
     return (
         (category ?
             <div>
-                <PageHeader title={category.name} onBack={() => navigate(-1)} />
-                <Table
-                    rowKey="id"
-                    columns={columns}
-                    dataSource={category.books ?? []}
-                />
+                <Row justify="space-around" align="middle">
+                    <Col span={13}>
+                        <PageHeader title={category.name} onBack={() => navigate(-1)} />
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={category.books ?? []}
+                        />
+                    </Col>
+                    <Col span={8}>
+                        <Image
+                            preview={false}
+                            width={500}
+                            src="/Book lover-bro.png"
+                        />                
+                    </Col>
                 <div style={{ height: '50px' }}></div>
+                </Row>
             </div>
             : null)
     );

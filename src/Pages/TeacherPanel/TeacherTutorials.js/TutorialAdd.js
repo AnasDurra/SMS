@@ -14,7 +14,7 @@ function TutorialAdd(props) {
     const { Option } = Select;
     const navigate = useNavigate();
     const { TextArea } = Input;
-    const [selectedClass, setSelectedClass] = useState(null);
+    const [selectedClassroom, setSelectedClassroom] = useState(null);
     const [selectedSubject, setSelectedSubject] = useState(null);
 
     const teacherSubjects = props.teacherSubjects;
@@ -39,7 +39,7 @@ function TutorialAdd(props) {
         formData.append('file', filee);
         formData.append('name', values.name);
         formData.append('description', values.description);
-        formData.append('class_id', values.class_id);
+        formData.append('classroom_id', values.classroom_id);
         formData.append('subject_id', values.subject_id);
         formData.append('teacher_id', user.data.id);
 
@@ -67,8 +67,9 @@ function TutorialAdd(props) {
         }
     }
 
-    const handleSelectedClass = (value) => {
-        setSelectedClass(teacherClassrooms.find(c => c.id === value));
+
+    const handleSelectedClassroom = (value) => {
+        setSelectedClassroom(teacherClassrooms.find(c => c.id === value));
     }
 
     const handleSelectedSubject = (value) => {
@@ -119,7 +120,7 @@ function TutorialAdd(props) {
                             </Form.Item>
 
                             <Form.Item
-                                name="class_id"
+                                name="classroom_id"
                                 label="Class : "
                                 rules={[
                                     {
@@ -129,12 +130,12 @@ function TutorialAdd(props) {
                                 ]}
                             >
                                 <Select
-                                    placeholder={'select class'}
-                                    onSelect={handleSelectedClass}
+                                    placeholder={'select classroom'}
+                                    onSelect={handleSelectedClassroom}
                                 >
                                     {teacherClassrooms.map(c => {
                                         return (
-                                            <Option key={c.class_id} value={c.class_id}>{c.class_name}</Option>
+                                            <Option key={c.id} value={c.id}>{c.name}</Option>
                                         );
                                     })}
                                 </Select>
@@ -150,12 +151,12 @@ function TutorialAdd(props) {
                                     },
                                 ]}
                             >
-                                {selectedClass ?
+                                {selectedClassroom ?
                                     <Select
                                         placeholder={'select subject'}
                                         onSelect={handleSelectedSubject}
                                     >
-                                        {selectedClass.teacher_subject.map(s => {
+                                        {selectedClassroom.teacher_subject.map(s => {
                                             return (
                                                 <Option key={s.subject_id} value={s.subject_id}>{s.subject_name}</Option>
                                             );
@@ -167,7 +168,7 @@ function TutorialAdd(props) {
                                     >
                                         {teacherClassrooms.map(c => {
                                             return (
-                                                <Option key={c.class_id} value={c.class_id}>{c.class_name}</Option>
+                                                <Option key={c.id} value={c.id}>{c.name}</Option>
                                             );
                                         })}
                                     </Select>}

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import Spinner from "../../Components/Spinner";
-import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined } from '@ant-design/icons';
+import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined} from '@ant-design/icons';
 import * as userActions from '../../redux/user/actions';
 import EditProfileModal from "./EditProfileModal";
 
@@ -23,7 +23,8 @@ function Profile(props) {
             password: values.password
         });
         setIsUpdateModalVisible(false);
-        navigate('/login')
+        props.userLogOut();
+        navigate('/login'); 
     }
 
     return (
@@ -122,7 +123,12 @@ const mapDispatchToProps = dispatch => {
             dispatch(
                 userActions.updateUser(payload)
             )
-        }
+        },
+        userLogOut: () => {
+            dispatch(
+                userActions.logOutUser()
+            )
+        },
     }
 }
 

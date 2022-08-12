@@ -98,7 +98,7 @@ const TeacherCategories = (props) => {
         (categories ?
             <div>
                 <Row justify="space-around" align="middle">
-                    <Col span={12}>
+                    <Col span={13}>
                         <PageHeader title="Categories" />
                         <Table
                             width="20px"
@@ -112,7 +112,7 @@ const TeacherCategories = (props) => {
                             }}
                         />
                     </Col>
-                    <Col span={9} push={1}>
+                    <Col span={8}>
                         <Image
                             preview={false}
                             width={500}
