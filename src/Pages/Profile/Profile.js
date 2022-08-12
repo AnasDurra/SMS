@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import Spinner from "../../Components/Spinner";
-import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined} from '@ant-design/icons';
+import { HomeOutlined, PhoneOutlined, UserOutlined, NumberOutlined, EditOutlined, EyeOutlined, EyeInvisibleOutlined } from '@ant-design/icons';
 import * as userActions from '../../redux/user/actions';
 import EditProfileModal from "./EditProfileModal";
 
@@ -16,6 +16,8 @@ function Profile(props) {
     const [isUpdateModalVisible, setIsUpdateModalVisible] = useState(false);
     const [recordToUpdate, setRecordToUpdate] = useState(null);
 
+    const [passwordVisible, setPasswordVisible] = useState(0);
+
     const onUpdate = (values) => {
         props.updateUser({
             id: recordToUpdate.id,
@@ -24,7 +26,7 @@ function Profile(props) {
         });
         setIsUpdateModalVisible(false);
         props.userLogOut();
-        navigate('/login'); 
+        navigate('/login');
     }
 
     return (
@@ -72,12 +74,33 @@ function Profile(props) {
                                     User Name : {currentUser.username}
                                 </Typography.Title>
 
-                                <Typography.Title
-                                    level={5}
-                                >
-                                    <NumberOutlined style={{ paddingRight: "10px" }} />
-                                    Password : {currentUser.password}
-                                </Typography.Title>
+                                <Row>
+                                    <Typography.Title
+                                        level={5}
+                                    >
+                                        <NumberOutlined style={{ paddingRight: "10px" }} />
+                                        Password : {passwordVisible === 1 ? 
+                                                    currentUser.password :
+                                                    '****'}
+                                    </Typography.Title>
+                                    {passwordVisible === 0 ?
+                                        <EyeOutlined
+                                            style={{
+                                                marginLeft: '18px',
+                                                marginTop: '5px'
+                                            }}
+                                            onClick={() => setPasswordVisible(1)}
+                                        />
+                                        :
+                                        <EyeInvisibleOutlined
+                                            style={{
+                                                marginLeft: '18px',
+                                                marginTop: '5px'
+                                            }}
+                                            onClick={() => setPasswordVisible(0)}
+                                        />
+                                    }
+                                </Row>
 
                                 <Typography.Title
                                     level={5}
