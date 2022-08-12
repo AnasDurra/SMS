@@ -14,7 +14,7 @@ const columns = [
         dataIndex: 'name',
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
             return (
-                <div style={{ padding: 8 }}>
+                <div>
                     <Input
                         style={{ marginBottom: 8, display: 'block' }}
                         placeholder="Search For Student"
@@ -62,7 +62,7 @@ const columns = [
         title: 'Books Num',
         key: 'categoryBooks',
         dataIndex: 'books',
-        width: '10%',
+        width: '15%',
         render: (books) => {
             return (
                 <Typography
@@ -112,15 +112,15 @@ const StudentCategories = (props) => {
                             }}
                         />
                     </Col>
-                    <Col span={7 } push={1}>
+                    <Col span={7}>
                         <Image
                             preview={false}
                             width={400}
                             src="/Book lover-pana.png"
                         />                
                     </Col>
-                    <div style={{ height: '100px' }}></div>
                 </Row>
+                <div style={{ height: '50px' }}></div>
             </div>
             : null)
     );

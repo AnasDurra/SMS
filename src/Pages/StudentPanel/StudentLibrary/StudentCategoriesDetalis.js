@@ -1,4 +1,4 @@
-import { Button, Input, PageHeader, Table, Tag, Space } from 'antd';
+import { Button, Input, PageHeader, Table, Tag, Space, Row, Col, Image } from 'antd';
 import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -45,7 +45,7 @@ function CategoryDetails(props) {
             key: 'bookName',
             filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => {
                 return (
-                    <div style={{ padding: 8 }}>
+                    <div>
                         <Input
                             style={{ marginBottom: 8, display: 'block' }}
                             placeholder="Search For Book"
@@ -128,12 +128,23 @@ function CategoryDetails(props) {
     return (
         (category ?
             <div>
-                <PageHeader title={category.name} onBack={() => navigate(-1)} />
-                <Table
-                    rowKey="id"
-                    columns={columns}
-                    dataSource={category.books ?? []}
-                />
+                <Row justify="space-around" align="middle">
+                    <Col span={14}>
+                        <PageHeader title={category.name} onBack={() => navigate(-1)} />
+                        <Table
+                            rowKey="id"
+                            columns={columns}
+                            dataSource={category.books ?? []}
+                        />
+                    </Col>
+                    <Col span={7}>
+                        <Image
+                            preview={false}
+                            width={400}
+                            src="/Book lover-pana.png"
+                        />                
+                    </Col>
+                </Row>
                 <div style={{ height: '50px' }}></div>
             </div>
             : null)
